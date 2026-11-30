@@ -2,6 +2,34 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.9: AI, dashboard and ops CLI (2026-11-30)
+
+### Added
+- **AI assistant (off by default)**: Chipper gets an **Ask** box and answers questions about the parts in view. Pick a provider in Settings, AI: an OpenAI-compatible API (with your key, or none for a server that needs none), a signed-header custom API, or the Codex or GitHub Copilot command-line tool already signed in on this PC. Nothing is sent until you turn AI on and agree to the address or program shown. A question sends the question and a summary of the parts in view (counts, yield, bins, sites, the tests that fail most and the lowest Cpk); it never sends file names, lot, wafer or part IDs, or measured values. **Show what a question sends** shows the exact request.
+- **Chipper can change the app** (off by default, asks to agree again): open a page, change the theme, light or dark, the part filter or the dashboard, and rename the dataset in view after you confirm. Every change is checked first, at most five per answer, and one **Undo** puts them all back.
+- **Ask from Ctrl+K**: type a question in the search box and pick **Ask Chipper**.
+- **Models and reasoning effort**: **Load the models** lists the provider's models; pick a reasoning effort, or leave it to the model. Chipper's panel has the same pickers.
+- **Keys in Windows Credential Manager**: a key is never in the settings files, belongs to the provider at its whole address, and **Forget the key** removes it.
+- **Command-line tools locked down**: the Codex and Copilot CLIs run without a shell or window, in an empty folder, with every tool, MCP server, plugin and setting of yours turned off; Copilot gets an empty settings folder of its own and must be version 1.0.115 or later. The program's build (size and SHA-256) is part of what you agree to, so an update asks again.
+- **Dashboard** (experimental): a page of widgets built from the open file; add, take out, move and widen widgets, and the layout is kept.
+- **`stdf-cypher ops`**: the app's operations for scripts and AI agents, with JSON in and out (`ops list`, `ops describe NAME`, `ops run NAME FILES... -s key=value`), including part history across files.
+- **`stdf-cypher skill`**: prints an agent skill that teaches an AI agent these operations; `--out DIR` writes it to an agent's skills folder.
+
+### Changed
+- Site Map keeps its labels readable with many sites: every cell shows "Site N" or the number alone, values show in every cell or none (the hover and the table keep them), and the map redraws when its width changes.
+- Abnormal Test's `inside` default is the same in the page and the operation.
+- The manual and README match the program: every page, Settings section and command form was checked.
+- The update check orders betas before their release.
+
+### Fixed
+- Site Map cell labels overlapped at 64 sites.
+- Leaving a page could leave window listeners and charts behind; pages now clean up when left.
+
+### Known gaps
+- AI providers work on Windows only, and only on the PC that runs stdf-cypher (not for visitors of `serve --host`).
+- Codex adds its own instructions (`AGENTS.md` in its folder) and the run folder to every run; this is shown in Settings.
+- Abnormal Part's **Use as filter** fills the filter box without applying it: press Enter in the box.
+
 ## v0.4.8: WebView2 window, shared test columns, charts that fit (2026-11-27)
 
 ### Added

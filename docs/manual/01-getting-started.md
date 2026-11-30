@@ -5,14 +5,15 @@
 Download `stdf-cypher-<version>-windows-x64.zip` from the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases), extract it anywhere and double-click `stdf-cypher.exe`.
 There is no installer and no admin rights are needed.
 
-The program is not signed, so Windows may show a SmartScreen warning the first time it runs a downloaded copy: choose **More info**, then **Run anyway**.
-Or unblock the zip before extracting it: right-click it, **Properties**, tick **Unblock**, or run `Unblock-File` on it in PowerShell.
+The program is not signed, so Windows may show a warning the first time it runs a downloaded copy.
+Choose **More info**, then **Run anyway**.
+To unblock the zip before extracting it, right-click it, open **Properties** and tick **Unblock**.
 
-The app opens in its own window on WebView2, the Edge engine that ships with Windows 10 and 11; closing the window quits the app.
+The app opens in its own window using the system web runtime.
+Closing the window quits the app.
 File dialogs belong to the window, CSV and PNG files go to Downloads, and Help links and other sites open in your default browser.
-Opening another STDF file from Explorer while the app runs adds it to the open window.
-Without the WebView2 runtime it opens an Edge or Chrome `--app` window instead, and without either your default browser; it works the same way.
-Set the `STDF_CYPHER_BROWSER` environment variable to a Chromium browser's path to use that browser instead of WebView2.
+If the embedded window cannot open, the app tries a supported browser in window mode, then the default browser.
+Set `STDF_CYPHER_BROWSER` to a compatible browser executable to use its window instead of the embedded one.
 Windows briefly shows a console window before the app hides it.
 
 ## Open files
@@ -44,7 +45,7 @@ You can make more with `stdf-cypher synthetic-sample` (see [Command line](08-com
 1. Open a file. Home lists it under **Open datasets** and offers **Next steps**.
 2. Open **Lot Summary** for the runs and yields, or **Overview** for bins and fail pareto.
 3. Click a test in the fail pareto to open it in **Test Explorer**.
-4. Type a part filter at the top of the side panel, such as `site in (1,2)`, and every page follows it.
+4. Use **+ Filter** at the top of the side panel to add a filter such as `site in (1,2)`.
 
 ## Several windows
 
@@ -54,7 +55,8 @@ Recent files and saved cases are shared between windows.
 
 ## Quit
 
-Close the window. The app exits by itself a few seconds later.
+Close the window.
+The app exits by itself a few seconds later.
 
 ## The dashboard in a browser
 

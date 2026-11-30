@@ -94,8 +94,8 @@ See [Pages](04-pages.md#merge-split--export).
 
 ## Order of opened files
 
-**Order of opened files** on Home sorts files by test start time (the default) or by file name.
-This sets the run order on Part Trace.
+**Order of opened files** on Home sorts files by test start time (the default, with file time as a fallback), by file name, or as given.
+Part Trace starts with the runs from Compare, which follows the File list in automatic mode.
 
 ## Renaming
 

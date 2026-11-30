@@ -24,8 +24,8 @@ Widths are kept between launches.
 ### Quick settings
 
 Under the pages are the theme picker, the light and dark switch (the half-circle button) and the **Experimental** box.
-The Experimental box turns the experimental pages and themes on or off in one click.
-Settings, Experimental features, picks which pages it takes along.
+The Experimental box turns the selected experimental pages and side-panel widgets on or off in one click.
+Settings, Experimental features, picks which ones it takes along.
 
 ## Banner
 
@@ -40,9 +40,12 @@ Ctrl+K, or **Search** at the top of the side panel (the magnifier on its rail), 
 - recent filters, to apply again;
 - Chipper's facts about the data in scope, when experimental features are on;
 - actions, such as switching light and dark or hiding the side panel;
-- sections of this manual.
+- sections of this manual;
+- **Ask Chipper:** what you typed, last, when AI is set up (Settings, AI); start with `? ` to put it first.
 
 Use the arrow keys and Enter, or click a result.
+Only picking **Ask Chipper** sends anything: it opens Chipper, which asks there.
+Enter alone never picks it, so a typo with no other match sends nothing: press the down arrow first, click it, or start with `? `.
 
 ## Side panel
 
@@ -58,12 +61,14 @@ The chips:
 
 Click a chip's **×** to take that filter out (it brightens on hover); **Clear all** takes every one out.
 With no filter in use there is no chip.
-A filter can also come from a page (**Use as filter**, **Filter to these**) or from Search's recent filters; Search also switches good parts only on or off.
+A filter can also come from **Filter to these** or from Search's recent filters.
+Search also switches good parts only on or off.
 
 Under them are small widgets:
 
 - **Chipper** (experimental): a helper that shows facts about the data, tips about the app and sections of this manual (**Read more** opens them).
   With no files open, Chipper says how to open some, with **Open files** and **Open a folder**.
+  With AI on (Settings, AI), an **Ask** box under Chipper answers questions about the parts in view; the answer is shown as plain text.
   Urgent messages come first, marked **CHECK THIS**: a resource under its limit, and wafer, X, Y settings that look wrong for the open data (most parts missing them, empty placeholder values, many parts on few die positions, or a WXY test that disagrees), with a button to Settings.
 - **Marked parts**, while a part is marked: each one as a chip. A mark crosses the part on every chart, in every file it is in, and leaves the other parts as they are: it highlights, it does not filter. Click a part's name to show it on another page, **×** to unmark it; **Undo**, **Find in files** and **Clear all** are under them. After the last one goes, the widget stays on that page with **Undo**. Test Explorer and Compare say how many marked parts their chart shows.
   When the marks hold more than one kind of ID (wafer, X, Y and part text, say), **Name by** picks the one each part is named by, on its chip and on the charts, for example CWXY or ULT; a part without that ID keeps its first. Right-click a chip for the same choice, to copy its IDs, find it in the files, show it on another page or unmark it.
@@ -91,7 +96,9 @@ Pages with charts have a bar of options above them; every chart follows, and the
 - **Legend** of a chart that compares layers (sites, files, groups; not the box plot, whose axis names each box): **Right** or **Left** over the plot, **Below** the axis, or **Off**. Each chart keeps its own: a card keeps one for each chart type, so its histogram can have the legend at the left and its probability plot below. Set it in the card's **Settings**, or right-click the legend. It is kept when you copy or save the chart.
   With more than eight files or groups, Right and Left leave the legend out, since it would cover the plot; the statistics beside the charts name each one, and Below still shows it.
   A chart with its own legend in rows above the plot lists more than twelve layers beside the plot instead, scrolling when the list is taller than the chart, so the rows never cover the title.
-  Past eight layers the colours repeat, so layers 9 to 16 are drawn with square marks and dotted lines, and 17 to 24 with diamonds and dashes.
+  Test Explorer and Compare also distinguish layers 9 to 16 with square marks and dotted series lines, and layers 17 to 24 with diamonds and dashed series lines.
+  The pattern repeats every 24 layers.
+  Dashed lines in the limit colour mark the test's limits, and a dotted diagonal on a scatter of the same test marks equal values.
   **Legend names**, when the layers are files or groups: shortened (a long file name is cut in the middle), full names, lot and step (from each file's MIR or the lot details set on Home), or Dataset 1, 2, … Sites and bins keep their names. Compare's box plot names its boxes the same way.
 - **Lines** between the points of a chart of parts (a trend, a scatter, a trajectory): **Show** or **Hide**, with their width and opacity. Until you pick, a trajectory has its lines and a trend does not.
 
@@ -126,7 +133,8 @@ On Test Explorer, Compare and Site Map the boxes around the charts are panels yo
 
 - The dock buttons in a panel's head put it on the left, on the right or at the bottom.
 - Drag a side's inner edge, or the bottom's top edge, to resize it; a double click gives the default size back.
-- **–** in a panel's head minimizes it to its title bar, in its place, and the other panels of its side take the room; a click on the title bar, or **+**, opens it again.
+- The minus button in a panel's head minimizes it to its title bar, and the other panels on that side take the room.
+  Click the title bar or **+** to open it again.
 - A side whose panels are all minimized becomes a narrow strip with their titles; a click opens them all.
 
 Where each panel sits, its size and whether it is minimized are kept for each page.
@@ -151,7 +159,7 @@ Widths, highlights and the columns' order are kept for each table that keeps its
 
 ### Test tables
 
-Every table of tests offers the same common columns under **Columns**, in the same order, around the page's own:
+Test tables draw from the same common columns under **Columns**, in the same order, around the page's own:
 
 - First the test's facts: **Test order**, **Test #**, **Test name**, **Units**, **Low limit** and **High limit**.
   **Test order** is 1 for the first test the file runs, then 2, and so on, whatever the test numbers, so test 10000 can come before test 6000; sort by it to read the tests in flow order, or filter it (`<100`) for the start of the flow.
@@ -159,7 +167,8 @@ Every table of tests offers the same common columns under **Columns**, in the sa
 - Then the page's own columns.
 - Then what the parts selected did on the test: **N**, **Mean**, **Sigma**, **Min**, **Max**, **Median**, **Cpk**, **Fails**, **Fail %**, **HBin**, **SBin**, **Alarms** (the parts whose result carried the tester's alarm flag) and **Instr. alarms** (the instrument alarm records in the datalog that name the test's number).
   They follow the page's filter and the dataset the table is about (each run on Kill & Catch); filter the alarm columns with `>0` for the tests that raised any.
-  Compare, which spans several files, offers the facts only.
+  Pages choose which columns to offer.
+  Compare, for example, offers Test # and Test name alongside its own shift and fail columns.
 
 A page's own column of the same name keeps its own meaning (Abnormal Test's **N** counts the results it compared), and a page column with another meaning (Site Map's **All sites %**) replaces the common one.
 

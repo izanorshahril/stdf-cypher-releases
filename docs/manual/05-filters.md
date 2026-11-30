@@ -1,7 +1,8 @@
 # Part filter
 
 One expression language picks parts everywhere: in **+ Filter** at the top of the side panel, on pages that take a filter, and in the `-f` option of the commands.
-That filter applies to every page and export; the side panel shows it as chips, each with a **×** to take it out, and the status bar shows it whole.
+The side panel shows the filter as chips, each with a **×** to take it out, and the status bar shows it whole.
+Pages and exports that work on the whole file or count whole runs say so.
 
 ## Syntax
 
@@ -38,6 +39,6 @@ A test fails when its TEST_FLG fail bit is set or its value is outside the limit
 ## Tips
 
 - Wafer, X and Y from tests are written as one ID with letters, `W12X-2Y25`, because `|` reads as "or".
-- The Scope widget in the side panel and the search keep the last ten filters.
-- **Filter to these** on an Insight, and **Use as filter** on Abnormal Part, write the filter for you.
+- Search keeps the last ten filters for reuse.
+- **Filter to these** on an Insight applies the filter for you.
 - A filter with a mistake makes the page show the error in its place; correct it, or click Clear.

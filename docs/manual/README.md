@@ -1,9 +1,10 @@
 # STDF Cypher manual
 
 STDF Cypher reads STDF v4 test data and shows it in a desktop app, a local dashboard or a self-contained HTML report.
-Everything runs on your PC and the app sends your data nowhere.
+Analysis runs on your PC.
+The optional AI features send requests only after you enable them and agree to the destination.
 
-This manual is also in the app: press F1, click **Help** at the top of the side panel, or open **Help** at the bottom of the side bar.
+In the app, press F1 or use the help button at the top of the side bar or side panel to open the current page's section.
 
 ## Contents
 
@@ -14,5 +15,5 @@ This manual is also in the app: press F1, click **Help** at the top of the side 
 5. [Part filter](05-filters.md): the filter language, with examples.
 6. [Look and themes](06-look.md): themes, fonts, accent, effects, chart colours and shaded cells.
 7. [Settings](07-settings.md): part identification, labels, die coordinates and the other shared settings.
-8. [Command line](08-command-line.md): every command and its options.
+8. [Command line](08-command-line.md): commands, options and examples.
 9. [Troubleshooting](09-troubleshooting.md): common problems, where files are kept and how to report a bug.

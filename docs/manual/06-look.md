@@ -1,26 +1,25 @@
 # Look and themes
 
 Pick a theme at the bottom of the side bar, from the right-click menu, or on Settings, Look.
+Each theme in the side bar's and the right-click menu's list shows its colours beside its name, so you can compare them without trying each one.
 The half-circle button switches light and dark for every theme.
 
 ## Themes
 
 | Theme | Look | Starts in |
 |---|---|---|
-| Workaholic | Navy, sky blue and yellow. The theme on first start. | light, blue accent |
-| Struggling | Burgundy and magenta. | light, pink accent |
-| CyberGeek (experimental) | Dot matrix, neon and glow; bars filled with dots and dotted lines. | dark, green accent |
+| WorkLife | Navy, sky blue and yellow. The theme on first start. | light, blue accent |
+| WorkHeart | Burgundy and magenta. | light, pink accent |
+| CyberGeek | Dot matrix, neon and glow; bars filled with dots and dotted lines. | dark, green accent |
 | RetroNerd | Pastel pop, ink outlines and hard 8-bit shadows. | light |
 | ProMaxUltra | Frosted glass, metal edges and gloss. | dark |
+| GemilangAuAgPd | Gold, silver and palladium, with metal edges. | dark |
 | NoirCyreel | Black, white and greys. | dark |
-| GemilangAuAgPd (experimental) | Gold, silver and palladium, with metal edges. | dark |
-| Industry (legacy) | Steel blue and charcoal. | dark |
-| Chillax (legacy) | Neutral greys and blue. | light |
 
 Each theme keeps its own light or dark mode and accent: change them while a theme is on, and the theme comes back that way.
 **Reset this theme's colours** (right-click, Theme) puts back the mode and accent it starts in.
-Legacy themes may be removed in a later version.
-Switching experimental features off shows Workaholic until they come back on; your choice is kept.
+WorkLife was called Workaholic and WorkHeart Struggling; a choice kept from then still finds them.
+The Industry and Chillax themes are gone: a copy that used one starts in WorkLife.
 
 ## Look settings
 
@@ -30,12 +29,12 @@ Whatever you leave alone follows the theme, and every page changes at once.
 
 ### Type
 
-The text and the headings (page titles, the banner and big numbers) each take one of:
+Set the text and headings (page titles, the banner and big numbers) separately.
 
-- a Nerd font (the default, when one is installed on the PC);
-- Cypher Sans, the system UI font, used when no Nerd font is installed;
-- Cypher Dot, the app's own dot-matrix font, the headings of CyberGeek;
-- Cascadia Mono.
+- An installed icon-capable monospace font is the default when available.
+- Cypher Sans uses the system UI font and is the fallback when no icon-capable font is installed.
+- Cypher Dot is the app's own dot-matrix font, used for CyberGeek headings.
+- A system monospace font is also available.
 
 ### Accent
 

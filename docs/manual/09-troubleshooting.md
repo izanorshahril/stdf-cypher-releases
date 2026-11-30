@@ -12,10 +12,11 @@ Deleting `%APPDATA%\stdf-cypher` resets the app to its first-start state.
 ## Common problems
 
 **The window opens in a browser tab.**
-Neither Edge nor Chrome was found, so the default browser is used. Everything works the same.
+When the embedded window and the dedicated browser window are unavailable, the app opens in the default browser.
 
 **"The STDF Cypher app has stopped."**
-The app's server has ended, for example after the window was closed in another way. Start the app again.
+The app's server has ended, for example after the window was closed in another way.
+Start the app again.
 
 **A page shows an error in red.**
 Read the message: it is often the part filter. Clear the filter and try again. Other pages keep working.
@@ -43,4 +44,5 @@ Open an issue on the [project's issues page](https://github.com/izanorshahril/st
 - Windows version;
 - what you did, what you expected and what happened.
 
-Never attach STDF data from a test floor. If a file is needed, try to show the problem with `stdf-cypher synthetic-sample` first.
+Never attach STDF data from a test floor.
+If a file is needed, try to show the problem with `stdf-cypher synthetic-sample` first.

@@ -7,12 +7,15 @@ Each page that uses a setting shows its value with a link back here.
 
 The number of threads for loading several files and for reading one file (0 is one per core, the default).
 The `--threads` option and the `STDF_CYPHER_THREADS` variable set the same thing for the commands.
+**Opening options on Home…** takes you to the file order, retest handling and combine options.
 
 **Build the lot result of a file group that follows the recipe** (on by default) adds a group's lot result by itself (see [Files and datasets](03-files.md#lot-results)).
 
 ## Lot recipe
 
 The MIR fields runs must share to belong to one lot: lot, step, flow and program by default.
+Tick at least one of lot, sublot, product, program, rev, step, step name, flow, temp, tester, tester type, engineering ID and operator.
+The **Default: lot, step, flow and program** button restores that set.
 Lot Summary puts such runs in one table, and a Files group gets one lot result for them.
 A site that keeps the step's name in OPER_FRQ can match by lot, program and step name instead.
 Engineering runs (MODE_COD E) are left out either way.
@@ -35,9 +38,10 @@ One ordered list of the ways to find a part:
 
 The first one a file has is the default on pages that match by one ID.
 Change the order with the arrows; the test numbers are set in the list.
-A checkbox keeps the identification tests out of rankings, signatures and first-fail picks.
+Leave a test blank if the program does not log it, or untick **trace** to leave it out of tracing only.
+**Ignore the identification tests in analytics** keeps them out of rankings, signatures and first-fail picks and is on by default.
 
-The WXY test is checked against the raw wafer, X and Y tests, or against die X and Y when **Check WXY against** is set to die.
+**Check WXY against** starts at the raw wafer, X and Y tests and can use die X and Y instead.
 Its digits read as wafer, then X and Y padded to three digits: `17113138` is wafer 17, X 113, Y 138.
 
 Each page keeps its own choice of ID, and each ID in a picker shows how many parts of the file have it.
@@ -51,7 +55,7 @@ Two IDs cannot share a name, in any letter case.
 
 ## Labels
 
-How wafer, X, Y and a test are written on every page, in the Excel reports and in CSV files.
+How wafer, X, Y and a test are written on the pages, in XLSX workbooks and in CSV files.
 Fill in what goes before, between and after each field, or type the template directly with `{w}`, `{x}`, `{y}`, `{num}` and `{name}`.
 A check under it says what is wrong, and examples show the result and whether it reads back.
 An empty template is the default.
@@ -59,7 +63,8 @@ An empty template is the default.
 ## Die coordinates from tests
 
 The X and Y offset tests (defaults `80103` and `80104`) added to the X and Y tests rebuild die X and Y for Wafer Map, Bad Candidate and the Datalog.
-The offset can also be subtracted, and flip X and flip Y turn the map.
+**Offset** starts at addition and can subtract instead.
+**flip X** and **flip Y** turn the map and start off.
 Identification does not use the offsets: the chip ID (CWXY) reads its tests as logged.
 On Wafer Map, **Apply OXY** (on by default) adds them; untick it for an older program that logs X and Y already offset.
 **Offsets from** takes fixed numbers instead of tests, for a device whose program does not log the offsets, or logs them wrong: type the X and Y offset, the same for every part (for example 12 and -3).
@@ -79,35 +84,100 @@ It is the filter field `loadboard`, and a factor in colour-by, ANOVA and Bad Can
 ## Experiments
 
 Touchdown and loop per part, estimated from the file (off by default).
-Touchdown numbers start at 1 or 0, and loops are counted by part ID, part text, whichever repeats more, or not at all.
+Touchdown numbers start at 1 by default and can start at 0.
+Loops are counted by whichever repeats more by default, or you can choose part ID, part text or no loops.
 Records then shows a touchdown summary and two columns, and Edit & Trim can select by touchdown.
 The estimate is not validated on real tester files.
 
 ## Pages
 
-Every page and tab with a tick box; untick one you do not use and it leaves the side bar.
+Untick a page or tab to remove it from the side bar.
+Pages that depend on it leave with it, and Home, Help and Settings are always available.
 
 ## Experimental features
 
-Which experimental pages and themes the **Experimental** box in the side bar takes along.
+**Experimental features on** is the same switch as the **Experimental** box in the side bar and starts on.
+All listed experimental pages and side-panel widgets follow it by default.
+Untick a listed item to let it stay on when Experimental is off, subject to the Pages settings.
 
 ## Look
 
 Theme, mode, type, accent, effects, chart colours, gradients and shaded cells (see [Look and themes](06-look.md)).
+
+## AI
+
+Off unless you turn it on; until then nothing is sent anywhere.
+With **Use AI** on, Chipper gets an **Ask** box and answers questions about the parts in view through a provider you choose: an OpenAI-compatible API (with your key, or none for a server that needs none), a signed-header custom API (application name, service, token and nonce headers, time in seconds or milliseconds, an optional persona), or the Codex or GitHub Copilot command-line tool already signed in on this PC.
+A profile with a retired provider starts with AI off until you pick another.
+**Address** and **Model** start at the provider's own; an address must be `https://` (`http://` only for a server on this PC).
+The operating system's credential store holds the **Key**, and the Settings page cannot read it back.
+**Forget the key** removes it and turns AI off.
+If another window saved AI settings first, **Forget the key** keeps the key and reloads the current settings so you can check them before trying again.
+If the settings cannot be saved or Credential Manager refuses the deletion, **Forget the key** reports the failure and keeps the key.
+A key belongs to the provider at its whole address (scheme, server, port and path, with the path's letter case): a new address needs its key again, so a key is never sent to a server, or another service on the same server, it was not given for.
+Keys stored by 0.4.9-b9 and earlier were kept per server and port, and are asked for again once.
+**This server needs no key** (OpenAI-compatible only) sends questions without an `Authorization` header, for a server on this PC or a gateway of its own; without it, a missing key stops the question rather than being taken for none needed.
+**Longest reply, tokens** starts at 1,024 for API providers.
+Use **Save** before agreeing or testing a changed configuration.
+**Load the models** asks the saved provider for its models (the server's `/models` list, or the command-line tool's own list; no question is sent), to pick one in the **Model** box; you can also type one.
+It works with **Use AI** on and saved, and waits for **Save** while the provider, address or key shown differ from the saved ones; a model id that holds the key is left out of the list.
+The reasoning-effort list asks for an effort (none to ultra), or leaves it to the model; a provider that does not take one ignores it.
+Chipper's panel has the same model box and effort list under **Ask**, and **↻ models**; changing them there needs no new agreement.
+A question sends the question and a summary of the parts in view: the number of parts and the yield, the bins, the sites, the tests that fail most and the lowest Cpk, by test name, with their counts (a wafer is not named).
+It never sends file names, lot or wafer IDs, part IDs or measured values.
+Nothing is sent until you tick **I agree to send these to** the address shown, and changing the provider or its address asks again.
+**Show what a question sends** shows the exact request (the key left out), and **Test the connection** sends only "Reply with the word OK.".
+**Let Chipper change the app** (off by default) lets an answer open a page, change the theme, light or dark, the part filter or the dashboard (add, take out, move or widen a widget), and rename the dataset in view, which you confirm first.
+A question then also sends the names of the pages and themes and the dashboard's widgets; turning it on asks you to agree again.
+Every change is checked before it is made (an action Chipper cannot take, a page or test that does not exist, a filter that does not read is refused and listed under the answer), at most five per answer, and one **Undo** under the answer puts all of them back.
+**Codex CLI signed in on this PC** uses the command-line tool's existing sign-in.
+There are no address or key fields for it, and stdf-cypher never reads the tool's sign-in.
+**GitHub Copilot CLI signed in on this PC** does the same with `copilot.exe`: it runs as an ACP server with no tools at all and none of your instructions files, and the question goes on its input, never on its command line; it is stopped if it reports a tool call.
+It requires version 1.0.115 or later, which the app checks before listing models or MCP servers, checking sign-in, or asking a question.
+If the version is older or cannot be verified, update the CLI before trying again.
+It runs with an empty settings folder that is removed after the run, so the tool skips your custom settings and hooks.
+The run disables automatic updates and session synchronisation.
+It uses the operating system's credential store for sign-in.
+A CLI that keeps its sign-in only in its own settings folder appears as signed out.
+Policies and models set centrally by your organisation still apply.
+Each MCP server it lists (a plugin's or its own) is turned off by name, and the list is read again to check: if one stays on, nothing is sent.
+**Look for Codex or GitHub Copilot signed in on this PC** asks each tool (opening Settings runs nothing): `codex login status`, and a Copilot session made and closed without a question; it says whether each is signed in and how many models it offers, with **Use it** to pick one, or tells you to run `codex login` or `copilot login` in a terminal.
+The page names the program (`codex.exe`), never its folder, so a screenshot of it does not show your Windows user name.
+A question runs `codex.exe` from PATH without a shell or a window, in an empty folder of its own, with the question on its input; its tools are off (no commands or code, no shell, apps, plugins, browser or web search, a read-only sandbox, no settings, rules or history of yours), and it is stopped, with anything it started, after three minutes.
+Every feature the CLI lists is turned off but its sign-in and proxy, so a tool a newer CLI adds is off too; if the list cannot be read, or lacks the switches for commands and the shell, nothing is sent.
+Each MCP server of any of its configurations is turned off and checked the same way.
+The CLI adds what it adds to any run of its own: its instructions, yours from its folder (`AGENTS.md`), and the folder it runs in.
+**Show what a question sends** shows the program, its arguments and the whole input; agreeing names the program and its build (its size and a SHA-256 of its bytes, read from the file as it is run), so another program, or an update of the same one, asks you to agree again.
+A program name that leads to a script or any other file than a program is refused.
+Turning **Let Chipper change the app** off keeps the agreement for questions; turning it on again asks again.
+If the settings change while a question is out (here or in another window, even AI turned off and on again), it is not sent if it has not gone yet, its answer changes nothing, and a rename you confirm later checks them again; once one does not hold, the rest of that answer is not done either.
+An answer that comes after you went to another page (or left it and came back, or opened another of its tabs), or shut Chipper, changes nothing; the answer is still shown.
+A window that shows AI settings older than the ones saved (another window changed them) saves nothing, agrees to nothing and asks nothing until it shows the new ones, which it then does.
+With AI off or not agreed, Chipper's **Ask** box is greyed with a link here.
+If the provider answers with a redirect to another address, the request stops there and says so: set that address and agree again.
+An answer that comes back after you opened another file, or changed the dashboard, does nothing; it lists what it would have done.
+If a step cannot be undone (its dataset was closed), the others are, and that step stays under the answer to try again.
+AI works only on the PC that runs stdf-cypher: a dashboard served to the network (`serve --host`) does not offer it to visitors.
+It works in the window stdf-cypher opens, or from the link `serve` prints when it starts (it ends in `#o=` and a key the page keeps for its tab); the plain address, or a link passed on through a tunnel, shows the dashboard without AI.
+AI providers work on Windows for now.
 
 ## Updates
 
 **Check for a new version**: automatically each time the app opens (the default), or only when you click **Check now**.
 The check reads the latest release of the public releases page and nothing else; nothing about this PC or its files is sent.
 When a newer version is out, a prompt offers the download page, **Later** or **Don't ask again**; the version beside the app's name shines with a dot, and this section says which version is out, until you install it.
+**Download page** opens the public releases page.
 **Ask me when a new version is out** turns the prompts back on after Don't ask again.
 Offline, the automatic check stays silent and this section notes in red that the last check failed; **Check now** says why.
 
 ## Charts and status bar
 
-- **Axis range** of charts: within limits, results, or both (adaptive).
-- **Histogram**: the default histogram scale. Each chart card has its own settings button with the bin size, and on pages without cards each histogram has a bin-size slider.
-- **Show resource monitor in the status bar**. Hiding it also stops its sampling.
-- **Warn when free falls under**: the low limit for CPU, memory, GPU and disk (5% by default).
+- **Axis range** starts at both (adaptive) and also offers within limits or results.
+- **Bars of separate files or lots** start at % of group and **Bars of one lot (sites, CMODs)** start at counts.
+  Either can use % of group or counts.
+- **Show resource monitor in the status bar** is on by default.
+  Hiding it also stops its sampling.
+- **Warn when free falls under** sets a separate threshold from 0 to 50% for CPU, memory, GPU and disk, each starting at 5%.
 
-**Reset to defaults**, at the bottom of the page, resets every setting on it.
+**Reset to defaults** restores the shared app settings, including part IDs, offsets and label templates.
+The loading-thread setting, chart options, theme and AI settings have their own controls.
