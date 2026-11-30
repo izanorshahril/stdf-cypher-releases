@@ -109,7 +109,12 @@ Theme, mode, type, accent, effects, chart colours, gradients and shaded cells (s
 Off unless you turn it on; until then nothing is sent anywhere.
 With **Use AI** on, Chipper gets an **Ask** box and answers questions about the parts in view through a provider you choose: an OpenAI-compatible API (with your key, or none for a server that needs none), a signed-header custom API (application name, service, token and nonce headers, time in seconds or milliseconds, an optional persona), or the Codex or GitHub Copilot command-line tool already signed in on this PC.
 A profile with a retired provider starts with AI off until you pick another.
-**Address** and **Model** start at the provider's own; an address must be `https://` (`http://` only for a server on this PC).
+**Address** and **Model** start at the provider's own.
+API addresses can use `https://` or `http://`, including for a server on your company network.
+**Connect directly (no proxy)** (beside **Address**, off by default, for OpenAI-compatible and signed-header custom APIs) skips the system proxy for that provider.
+Use it when a company proxy script would otherwise send requests for an internal model server, along with your API key, to the corporate proxy; addresses on this PC (`localhost`, `127.0.0.1`, `[::1]`) always connect directly.
+Changing this option asks you to agree again.
+If an internal `https://` server uses a company certificate, install the root or server certificate in Windows' certificate store: stdf-cypher checks certificates against Windows' store and does not provide a way to turn certificate checks off.
 The operating system's credential store holds the **Key**, and the Settings page cannot read it back.
 **Forget the key** removes it and turns AI off.
 If another window saved AI settings first, **Forget the key** keeps the key and reloads the current settings so you can check them before trying again.
@@ -121,11 +126,14 @@ Keys stored by 0.4.9-b9 and earlier were kept per server and port, and are asked
 Use **Save** before agreeing or testing a changed configuration.
 **Load the models** asks the saved provider for its models (the server's `/models` list, or the command-line tool's own list; no question is sent), to pick one in the **Model** box; you can also type one.
 It works with **Use AI** on and saved, and waits for **Save** while the provider, address or key shown differ from the saved ones; a model id that holds the key is left out of the list.
+For HTTP addresses, agree to the address before loading models.
 The reasoning-effort list asks for an effort (none to ultra), or leaves it to the model; a provider that does not take one ignores it.
 Chipper's panel has the same model box and effort list under **Ask**, and **↻ models**; changing them there needs no new agreement.
 A question sends the question and a summary of the parts in view: the number of parts and the yield, the bins, the sites, the tests that fail most and the lowest Cpk, by test name, with their counts (a wafer is not named).
 It never sends file names, lot or wafer IDs, part IDs or measured values.
-Nothing is sent until you tick **I agree to send these to** the address shown, and changing the provider or its address asks again.
+Questions can be sent after you tick **I agree to send these to** the address shown.
+Changing the provider, any part of its address (scheme, host, port or path) or **Connect directly (no proxy)** asks you to agree again.
+For HTTP, Settings and Chipper show the full address and explain that the API key and question summary travel unencrypted on the network.
 **Show what a question sends** shows the exact request (the key left out), and **Test the connection** sends only "Reply with the word OK.".
 **Let Chipper change the app** (off by default) lets an answer open a page, change the theme, light or dark, the part filter or the dashboard (add, take out, move or widen a widget), and rename the dataset in view, which you confirm first.
 A question then also sends the names of the pages and themes and the dashboard's widgets; turning it on asks you to agree again.
@@ -135,13 +143,14 @@ There are no address or key fields for it, and stdf-cypher never reads the tool'
 **GitHub Copilot CLI signed in on this PC** does the same with `copilot.exe`: it runs as an ACP server with no tools at all and none of your instructions files, and the question goes on its input, never on its command line; it is stopped if it reports a tool call.
 It requires version 1.0.115 or later, which the app checks before listing models or MCP servers, checking sign-in, or asking a question.
 If the version is older or cannot be verified, update the CLI before trying again.
-It runs with an empty settings folder that is removed after the run, so the tool skips your custom settings and hooks.
+It runs with an empty settings folder (`COPILOT_HOME`) that is removed after the run, so the tool skips your custom settings and hooks.
 The run disables automatic updates and session synchronisation.
-It uses the operating system's credential store for sign-in.
-A CLI that keeps its sign-in only in its own settings folder appears as signed out.
+With an isolated settings folder, Copilot signs in for stdf-cypher through the GitHub CLI (`gh auth login` in a terminal with the same GitHub account) or through the `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN` environment variables.
+Those three variables are forwarded to Copilot runs only (never to Codex runs) when set, and stdf-cypher never reads or logs their values.
+Running `copilot login` alone is not enough for stdf-cypher yet, because stdf-cypher does not read Copilot's own settings folder.
 Policies and models set centrally by your organisation still apply.
 Each MCP server it lists (a plugin's or its own) is turned off by name, and the list is read again to check: if one stays on, nothing is sent.
-**Look for Codex or GitHub Copilot signed in on this PC** asks each tool (opening Settings runs nothing): `codex login status`, and a Copilot session made and closed without a question; it says whether each is signed in and how many models it offers, with **Use it** to pick one, or tells you to run `codex login` or `copilot login` in a terminal.
+**Look for Codex or GitHub Copilot signed in on this PC** asks each tool (opening Settings runs nothing): `codex login status`, and a Copilot session made and closed without a question; it says whether each is signed in and how many models it offers, with **Use it** to pick one, or tells you to run `codex login` for Codex or `gh auth login` (or set one of those GitHub token variables) for Copilot.
 The page names the program (`codex.exe`), never its folder, so a screenshot of it does not show your Windows user name.
 A question runs `codex.exe` from PATH without a shell or a window, in an empty folder of its own, with the question on its input; its tools are off (no commands or code, no shell, apps, plugins, browser or web search, a read-only sandbox, no settings, rules or history of yours), and it is stopped, with anything it started, after three minutes.
 Every feature the CLI lists is turned off but its sign-in and proxy, so a tool a newer CLI adds is off too; if the list cannot be read, or lacks the switches for commands and the shell, nothing is sent.

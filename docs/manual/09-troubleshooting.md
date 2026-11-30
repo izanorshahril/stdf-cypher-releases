@@ -36,6 +36,10 @@ A file cut off inside a part keeps that part without a bin; the Overview counts 
 **The app is slow on a large file.**
 Raise the threads in Settings, Opening files (0 uses every core). The status bar's resource monitor shows what the app uses.
 
+**GitHub Copilot CLI says "not signed in" even though `copilot` works in a terminal.**
+stdf-cypher runs Copilot with an empty temporary settings folder (`COPILOT_HOME`) so your custom hooks and settings are skipped, and `copilot login` alone is not enough for stdf-cypher yet.
+Run `gh auth login` in a terminal with the same GitHub account (or set `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN`), then click **Look for Codex or GitHub Copilot signed in on this PC** again.
+
 ## Report a bug
 
 Open an issue on the [project's issues page](https://github.com/izanorshahril/stdf-cypher-releases/issues) (Help, **Report a problem**) with:

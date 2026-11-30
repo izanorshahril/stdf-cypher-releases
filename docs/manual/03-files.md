@@ -79,7 +79,7 @@ Settings, Opening files, turns the automatic build off.
 ## Lot details
 
 A file with a missing or wrong lot, step, program, CMOD or mode in its MIR can still join its lot.
-**Lot details** on Home lists every open file with these five values: a grey value is the file's own, and a value you type replaces it in the app.
+**Lot details** on Home lists every open file with these five values: each box starts with the file's own value, which you can select and copy, and a value you change replaces it in the app (the box is outlined; empty it or use **Reset** for the file's own again).
 The STDF file is not changed, but every page reads the new values: Overview, Lot Summary, the File pane, merging and the part filter (`lot = ...`).
 **Edit lot details** in a dataset's right-click menu opens Home at that file.
 After a change, a lot result the change undoes (a CMOD changed, say) is built again.

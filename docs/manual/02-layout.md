@@ -144,6 +144,9 @@ Where each panel sits, its size and whether it is minimized are kept for each pa
 Every table works the same way, on every page:
 
 - **CSV** saves the rows shown as a file, and **Copy** puts them on the clipboard to paste into a sheet; the search and the column filters apply, and so do the columns shown.
+- **Test #** matches part of a test number, so `10` finds `10`, `100`, `1001` and `2100`.
+  Use `=10` for an exact test number, `>1000` for a comparison or `100..200` for a range.
+  Numeric measurements such as **Fail %**, **Cpk** and **N** use exact matching for a number typed by itself.
 - A click on a header sorts by that column, again reverses it.
 - Drag a header's right edge to make the column wider or narrower; a double click fits it again.
 - A right click on a header: **Highlight cells…** frames the cells that pass a rule written as a column filter (`>1.33`, `<=5`, `1..2`, `!text`), **Clear the highlight**, **Fit the width**, and, where the table has a **Columns** menu, **Move left**, **Move right** and **Hide this column**.

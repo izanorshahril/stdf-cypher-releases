@@ -2,6 +2,29 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.10: Untraced parts, Abnormal Part marks, Test # filter (2026-11-30)
+
+### Added
+- **Untraced parts on Part Trace**: each run lists its parts without the chosen trace ID (PRR part ID, site, bins, first failing test, tests run, and any ID fields that were logged), with a count that adds up, for example "Run 2: 5 parts = 3 failed before + 1 first seen here + 1 untraced". A part of a later run that is untraced or first seen there is marked "may be one of run 1's N untraced parts"; it is a hint, and parts are never joined by it.
+- **Untraced candidates on Kill & Catch**: when caught parts cannot be traced to the earlier run, the earlier run's untraced parts are the candidates, and the earlier tests are ranked on them the way Abnormal Test ranks them, to show which test could have killed them.
+- **Abnormal Part marks parts**: mark the selected parts, or all shown; each part shows its ID by the trace ID chosen in Settings, or "No ID".
+- **AI servers on the company network**: an OpenAI-compatible or signed-header address may use `http://`, with a plain warning that the key and the question travel unencrypted; **Connect directly (no proxy)** skips the system proxy for such a server. Either asks to agree again.
+- `stdf-cypher synthetic-sample --stop-before-id N` (and `--first-stop-before-id N` for a retest file) makes parts that fail before the ID tests, to try the untraced-part views without real data.
+
+### Changed
+- The **Test #** column filter finds the digits it contains, like the Test filter: `10` finds 10, 100, 1001 and 2100. `=10`, `>1000` and ranges still work.
+- **Lot details** on Home show the file's own lot, step, program, CMOD and mode as text in each box, so they can be selected, copied or edited; a changed value is outlined.
+- GitHub Copilot in stdf-cypher signs in through the GitHub CLI: if Settings says Copilot is not signed in, run `gh auth login` in a terminal with the same account. `GH_TOKEN`, `GITHUB_TOKEN` and `COPILOT_GITHUB_TOKEN` are passed to Copilot runs only.
+
+### Fixed
+- Abnormal Part's **Use as filter** applies the filter at once.
+- Chipper could refuse every change with "the file in view changed" after dropping only non-STDF files.
+- `part_history` keeps its row limit.
+
+### Known gaps
+- AI providers work on Windows only, and only on the PC that runs stdf-cypher (not for visitors of `serve --host`).
+- A Copilot sign-in made only with `copilot login` is not found yet: use `gh auth login`.
+
 ## v0.4.9: AI, dashboard and ops CLI (2026-11-30)
 
 ### Added

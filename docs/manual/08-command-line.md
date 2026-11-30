@@ -54,7 +54,7 @@ Use `--filter-a` and `--filter-b` to scope `compare` and put the filter in each 
 | `part-trace FILES... -o out.xlsx` | Each part's history across files in an XLSX workbook |
 | `endurance FILE -o out.xlsx` | Endurance check of a looped file |
 | `loop-compare OLD NEW -o out.xlsx` | 25x loop compare of an old and a new test program |
-| `synthetic-sample OUT` | A made-up STDF file for demos and tests |
+| `synthetic-sample OUT` | A made-up STDF file for demos and tests. `--stop-before-id N` makes `N` parts fail before the traceability ID tests and is unavailable with `--touchdowns`. With `--retest-bins`, use `--first-stop-before-id N` to match a different early-stop count in the first run. |
 | `ops list [--json]` | The app's operations, for scripts and AI agents |
 | `ops describe NAME` | One operation: its parameters (JSON Schema), effect and an example |
 | `ops run NAME [FILES...] [-s KEY=VALUE]... [--params FILE\|-] [--compact]` | Run one operation and print its result as JSON |
@@ -110,7 +110,9 @@ stdf-cypher ops run abnormal_tests lot.stdf -s inside=false
 stdf-cypher ops run part_history lotA.stdf lotA_retest.stdf -s q=1 -s keys=part_id -s test=1000
 ```
 
-`part_history` gives each part's results in every file, in the order the files are given (oldest first: the last is the part's latest state), as Trace shows them; `part_trace_detect` says which files hold the same parts.
+`part_history` gives each traced part's results in every file, from oldest to newest, up to `limit` rows.
+Untraced parts are included in per-run counts only.
+`part_trace_detect` says which files hold the same parts.
 `stdf-cypher skill` prints an agent skill (SKILL.md) that teaches an AI agent these operations and their workflows; `--out DIR` writes it to `DIR/stdf-cypher/SKILL.md`, in the skills folder of the agent you use.
 
 The generated command and operation reference is `docs/dev/CLI.md` in the source repository.

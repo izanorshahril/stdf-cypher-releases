@@ -210,6 +210,10 @@ The same physical parts across files, as charts, a parts table and an XLSX workb
   **Most failed test** restores the automatic choice.
 - **Last test only** on a run keeps each part's last test there.
 - Outcomes: recovered, still bad, not retested, never failed. Click one to show only those parts.
+- **Untraced parts** lists the parts without a usable linking ID, including parts that stopped before the ID tests and parts with placeholder IDs such as all zeros.
+  The table shows PRR part ID, site, HBin, SBin, result, first failing test, number of tests run and any logged partial ID fields.
+  Above each run's table a count line reconciles every part in that run (for example `Run 1: 160 parts = 158 traced + 2 untraced` and `Run 2: 5 parts = 3 failed before + 1 first seen here + 1 untraced`).
+  When an earlier run has untraced parts, later untraced parts and parts first seen in the later run show a hint (never a merge) noting that they may be one of the earlier run's untraced parts.
 - **Parts** lists each part's IDs, its outcome and a column per run, R1, R2 and so on, with the part's hard bin in green (pass) or red (fail). Hover a column's name for its file, and a cell for the failing tests, the followed test's value and repeats. The search finds part text, WXY, `W24X111Y146`, `24, 111, 146` or a part ID.
 - **Columns** above Parts adds each run's **Part ID**, **HBin**, **Site**, **1st fail** and **Last fail**, as the workbook lists them.
   They start off, since the bin chips already tell how a part did.
@@ -244,6 +248,9 @@ Parts that fail a test in a later run (caught), traced back to an earlier run of
 - **Left**: the later run's tests, the most failed first, and the chart of the catch test, caught parts against the others. The page opens on the test most parts fail; click another test to change it.
 - **Right**: the earlier run's tests, ranked by how well they set the caught parts apart from the other parts that link to both runs (rank AUC, the shift in robust sigma, the share beyond 3 sigma, and how many already failed). The best one is shown on the chart, the caught parts' earlier values against the others'; click another test to see it.
 - Parts are linked by the ID of **Part identification** (Settings) that links the most parts, of those that name one physical part in every file: wafer, X, Y from tests and part text (part IDs and X/Y restart in every file, so they do not link runs).
+- When caught parts in the later run cannot be traced to the earlier run (either they have no linking ID or they are first seen in the later run), **Untraced earlier-run candidates** lists the earlier run's untraced parts and ranks the earlier run's tests on them with the Abnormal Test scoring so you can see which earlier test could have killed them.
+  The section states plainly that these are candidates, not traced parts, and shows how many candidates exist against how many unlinked caught parts.
+  Select a test in the candidate ranking to chart the untraced candidates against the other parts in the earlier run.
 - When too few caught parts can be linked, for example because they failed in the later run before the tests that hold their ID, the ranking is a **guess**: the earlier tests that flag about as many parts (failed, alarm, or beyond 4 robust sigma) as were caught. The page says so.
 - When no test separates the parts, or none flags about as many, a warning says why and the right side stays as it was.
 
@@ -414,6 +421,10 @@ Each detector starts enabled; robust k, PAT k, NNR k and the forest cutoff start
 Turn on **passing parts only** to screen just the good parts, then click **Detect**.
 Each part lists its top contributing tests.
 Pick a wafer for the anomaly map when several are available, or click a flagged part for its results.
+The flagged parts table shows the first configured ID in Settings, Part identification, and shows **No ID** for parts missing that ID.
+Tick one or more rows and click **Mark selected**, or click **Mark shown** to mark all rows matching the table search, up to the session's 50-part limit.
+The marks appear in the side panel under **Marked parts**.
+**Use as filter** immediately applies a part filter for the listed flagged parts.
 
 ### Machine Learning
 
