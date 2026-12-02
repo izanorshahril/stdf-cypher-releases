@@ -34,7 +34,7 @@ The narrower the side bar, the fewer of them it shows; parts and lot always stay
 Hover a dataset for all of them, with the mode and the full part count.
 
 The filter box matches file names, paths, lots, steps and group names.
-Recent files (up to five) can be opened again from here, or forgotten from their right-click menu.
+Up to five recent files and five recent folders can be opened again from here, or forgotten from their right-click menu.
 In the shrunk side bar, the Files icon opens the pane in a flyout.
 
 ## Groups
@@ -61,7 +61,8 @@ Right-click a group to fold, rename, merge, build its lot result, ungroup or clo
 
 ## Lot results
 
-The runs of a group that share the fields of Settings, Lot recipe (lot, test step, flow and program by default), each with CMOD T, C, F or R, get one more dataset at the group's top, marked **LOT**: the lot's final result, built by its recipe.
+The runs of a group that share the fields of Settings, Lot recipe (lot, test step, flow and program by default) get one more dataset at the group's top, marked **LOT**, if their run types make a valid recipe.
+The default run type comes from CMOD T, C, F or R, or from RTST_COD when CMOD is blank.
 A group holding runs of two steps gets one lot result for each.
 Engineering runs (MODE_COD E) are left out.
 

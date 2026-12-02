@@ -2,6 +2,38 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.11: Safer sharing, simpler Open, drill-through (2026-12-02)
+
+### Added
+- **Drill-through on Overview and Dashboard**: turn on **Drill-through**, select a hard or soft bin to filter the Fail Pareto to its parts, then select a test to see its histogram, trend and box plot below. Test Explorer opens from the chart's right-click menu.
+- **Overview charts**: on a single file, Yield trend and the hard and soft bin trends show rates in windows of consecutive parts. Each Pareto card has its own **Top**, **Compare by** and **Orientation**, and the Fail Pareto shows first-fail yield loss or **Fail contribution**.
+- **Site Map trends**: each site gets a trend sparkline. Sites declared in the SDR count toward capacity, and site numbers that start at 0 are handled.
+- **Lot Summary**: each run has an **Include** switch apart from its run type. Engineering runs start unchecked. Choose bins that are not retested (hard, soft or both, with HB and SB prefixes) and enter **Tests not retested**. First-fail columns count the rejects whose first failing test had that number. These can change lot yield.
+- **Chipper**: **Open full page** gives a wider Ask box. Chipper can generate a dashboard from a description, with **Undo**.
+- Report a problem, beside Help, opens a new issue draft in your browser.
+
+### Changed
+- **Open files** goes straight to the Windows file dialog and adds what you pick to the files already open; the staging box with Add files, Add folder and Open selection is gone. To open whole folders, or files and folders together, drag them onto the window.
+- An engineering run (MODE_COD E), or a run with an unrecognised CMOD, no longer takes a run type from its codes: after you tick **Include**, choose its run type, and it counts only from then.
+- **AI** starts off, and one **Turn on AI** accepts the agreement for the provider and address or program shown, for both questions and Chipper's app changes. A signed-in command-line provider fills its model list by itself. An existing questions-only agreement stays valid.
+- **Dashboard** widgets move by drag handle or arrows, can span the full width, and resize in smaller steps.
+- **Serving to the network (`serve --host`)**: visitors can no longer open, save, choose or drop files, use AI, change settings or close the app. They see open files by name only, never their folders, and none of the recent files. On this PC, use the window stdf-cypher opens or the link it prints.
+- The command-line report (`stdf-cypher report`) always includes its chart library, so it opens without a network; it is about 4.5 MB larger. `--offline` is accepted and no longer needed.
+
+### Fixed
+- Opening several files at once from Explorer (Open with) opened extra windows instead of adding the files to the running app.
+- A multi-pin result with no limits lost its record's own fail flag, so a part could lose its first failing test.
+- Grouping by a field whose values include NaN could stop the page.
+- Text on the fail colour was white on white in the NoirCyreel dark theme.
+- Pressing Enter to confirm Japanese or Chinese input sent a half-typed Chipper question or applied a filter.
+- Ctrl+K search is a proper dialog for screen readers, and toasts are announced.
+- One failed request no longer breaks every request after it.
+- Chipper's empty-state Open a folder button did nothing; it is removed.
+
+### Known gaps
+- AI providers work on Windows only, and only on the PC that runs stdf-cypher.
+- A Copilot sign-in made only with `copilot login` is not found yet: use `gh auth login`.
+
 ## v0.4.10: Untraced parts, Abnormal Part marks, Test # filter (2026-11-30)
 
 ### Added

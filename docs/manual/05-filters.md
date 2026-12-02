@@ -8,7 +8,7 @@ Pages and exports that work on the whole file or count whole runs say so.
 
 | What | Example |
 |---|---|
-| Fields | `part_id file head site x y xy hbin sbin pass fail wafer lot sublot num_test test_t part_txt index retest alarm inst_alarm first_fail n_fails loadboard site_loadboard odd even` |
+| Fields | `part_id file head site x y xy hbin sbin pass fail part_status wafer lot sublot num_test test_t part_txt index retest alarm inst_alarm first_fail n_fails loadboard site_loadboard odd even` |
 | Test values | `t[1000]` (test number), `t["VDD_LEAK"]` (name), `t["1000:VDD_LEAK"]` (key) |
 | Comparison | `=  ==  !=  <  <=  >  >=` |
 | Sets and ranges | `hbin in (2, 5..9)`, `site not in (3)`, `t[1000] between 0.1 and 0.4` |
@@ -17,11 +17,15 @@ Pages and exports that work on the whole file or count whole runs say so.
 | Logic | `and or not ( )`, also `&& \|\| !` |
 | Flags | bare `pass`, `fail`, `retest`, `alarm` (a test with the TEST_FLG alarm bit), `inst_alarm` (an instrument alarm in a GDR or DTR) |
 | Failed tests | `fail(1013)`, `fail(1013, 1020)`, `first_fail = 1013`, `fail(1013) and n_fails = 1` |
+| Test status | `recorded_fail(1013)`, `numeric_out_of_limits(1013)`, `alarm(1013)`, `invalid(1013)`, `not_executed(1013)`, `unknown(1013)` |
 | Part sets | `$match`, `not $match and pass` (sets made by Match Part, Bad Candidate and the other pages) |
 | Tests of a part | `first_try` (the first test of each part, retests left out), `last_try` (its last test), found as the retest option on Home finds them |
 | Order | `odd` (the 1st, 3rd, 5th... part), `even` (the 2nd, 4th...) |
 
-A test fails when its TEST_FLG fail bit is set or its value is outside the limits.
+Use `part_status = unknown` for parts without a valid PRR verdict.
+Bare `fail` selects confirmed part failures and `not pass` includes unknown parts.
+Test status expressions accept several test references and select parts for which any reference meets the condition.
+The flags can overlap, so a recorded failure can also match `alarm(1013)` while its numeric result remains inside the limits.
 
 ## Examples
 

@@ -37,8 +37,10 @@ A file cut off inside a part keeps that part without a bin; the Overview counts 
 Raise the threads in Settings, Opening files (0 uses every core). The status bar's resource monitor shows what the app uses.
 
 **GitHub Copilot CLI says "not signed in" even though `copilot` works in a terminal.**
-stdf-cypher runs Copilot with an empty temporary settings folder (`COPILOT_HOME`) so your custom hooks and settings are skipped, and `copilot login` alone is not enough for stdf-cypher yet.
-Run `gh auth login` in a terminal with the same GitHub account (or set `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN`), then click **Look for Codex or GitHub Copilot signed in on this PC** again.
+stdf-cypher runs Copilot with an empty temporary settings folder (`COPILOT_HOME`), so the CLI may need a separate sign-in for the app.
+Run `gh auth login` in a terminal and sign in with the same GitHub account that has Copilot access.
+Select **Load the models** to check sign-in again.
+If the status says the CLI offered no model list, you can use its default or enter the model ID in the **Model** box.
 
 ## Report a bug
 

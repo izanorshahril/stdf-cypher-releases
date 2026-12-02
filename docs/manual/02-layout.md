@@ -9,10 +9,13 @@ The side bar lists the pages in groups: Explore, Investigate, Data and Experimen
 Click a group heading to fold or unfold it; the app remembers each group.
 The **File** list under Home stays at the top while the pages under it scroll; it takes at most half the window's height and scrolls its files on its own. Fold it to free the room.
 Home is at the top, with the version on the same line: click the version to check for a new one. It shines with a dot while a newer version is out.
-A narrow sidebar hides the version, then the help button, so the name stays clear of the page; a waiting update keeps the version in place of the help button.
+A narrow sidebar hides the version first and keeps Help and Report a problem in reach.
 The **?** button at the top right opens this manual at the page you are on (F1 does the same).
+Hover or select the lightbulb beside a heading or setting for its explanation.
+**Report a problem**, beside Help, opens a new issue draft in your browser.
 Settings is at the bottom.
-**Open** under them opens STDF files; right-click it to open a whole folder, or drop files and folders anywhere on the window.
+**Open files** under them opens the Windows file dialog; to open whole folders, drag them onto the window.
+You can also drop files and folders directly onto the window.
 
 The arrow at the bottom shrinks the side bar to one icon per group.
 Hover or click a group icon to open its pages in a flyout; the arrow keys and Escape also work there.
@@ -67,7 +70,7 @@ Search also switches good parts only on or off.
 Under them are small widgets:
 
 - **Chipper** (experimental): a helper that shows facts about the data, tips about the app and sections of this manual (**Read more** opens them).
-  With no files open, Chipper says how to open some, with **Open files** and **Open a folder**.
+  With no files open, Chipper offers to open files and folders.
   With AI on (Settings, AI), an **Ask** box under Chipper answers questions about the parts in view; the answer is shown as plain text.
   Urgent messages come first, marked **CHECK THIS**: a resource under its limit, and wafer, X, Y settings that look wrong for the open data (most parts missing them, empty placeholder values, many parts on few die positions, or a WXY test that disagrees), with a button to Settings.
 - **Marked parts**, while a part is marked: each one as a chip. A mark crosses the part on every chart, in every file it is in, and leaves the other parts as they are: it highlights, it does not filter. Click a part's name to show it on another page, **×** to unmark it; **Undo**, **Find in files** and **Clear all** are under them. After the last one goes, the widget stays on that page with **Undo**. Test Explorer and Compare say how many marked parts their chart shows.
@@ -110,6 +113,12 @@ On Test Explorer and Compare each chart is a card with a small header:
 - **Settings** (the gear): the chart's look, see below;
 - **Expand** (⤢), so the chart fills the page, or on Test Explorer the space between the tests and the statistics; Escape or the button again puts it back;
 - **More** (⋯, or a right click on the header): collapse the card to its title, copy the chart as an image, save it as PNG, or reset the zoom.
+- The Copy and Save buttons in the card header export the displayed chart at twice its on-screen resolution.
+- **Include background in chart exports** in **More** applies the current theme's background to both copied and saved PNGs.
+- Charts without a card header have the same three controls in the chart toolbar.
+- Exports start transparent, and the background preference is remembered.
+- **Span two columns** widens a card in place where the layout allows it.
+- Right-click a bar or point and open **Series appearance** to change opacity, or change the symbol and size on a series of points.
 
 The type and the collapsed state of each card are kept for that page. More pages follow.
 
@@ -150,6 +159,10 @@ Every table works the same way, on every page:
 - A click on a header sorts by that column, again reverses it.
 - Drag a header's right edge to make the column wider or narrower; a double click fits it again.
 - A right click on a header: **Highlight cells…** frames the cells that pass a rule written as a column filter (`>1.33`, `<=5`, `1..2`, `!text`), **Clear the highlight**, **Fit the width**, and, where the table has a **Columns** menu, **Move left**, **Move right** and **Hide this column**.
+- Right-click a shaded cell or its column heading and choose **Edit cell colour rule** to change its shared thresholds.
+- The same thresholds and sample colours appear in Settings, Look.
+- Focus a table heading and press Enter to sort or Shift+F10 to open its menu.
+- In tables with selectable rows, use the arrow keys to move between rows and Enter to select a row.
 - A right click on a row copies the cell, the row, or the test the row is about.
 - **Columns** lists the columns shown first, in their order, then the others.
   Tick a column to add it at the end; drag a column's grip (⠿) to move it, or press Alt+Up or Alt+Down on it.
@@ -178,7 +191,7 @@ A page's own column of the same name keeps its own meaning (Abnormal Test's **N*
 ## Right-click menus
 
 A right click anywhere offers: open files, switch dataset, go to any page or tab, search, refresh, the side bar and panel switches, light or dark, and the theme.
-On a chart it adds **Reset zoom**, **Save chart as PNG** and **Copy chart as image** (also a button in the chart's toolbar), ready to paste into a mail, a chat or a slide.
+On a chart it adds **Reset zoom**, **Save chart as PNG**, **Copy chart as image** and **Include background in chart exports**.
 A click on a legend entry hides or shows that layer and a double click shows it alone, as in any chart; a right click on the legend never hides a layer, it opens the legend's menu: hide or show that layer, show it alone, show all, its **Layer colour** (see Look), or **Move the legend** of this chart (right, left, below or hidden).
 Files, groups and Chipper have menus of their own.
 

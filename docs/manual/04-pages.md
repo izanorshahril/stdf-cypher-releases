@@ -29,6 +29,12 @@ Under the chapters, the project, release and problem-reporting links open in you
 ### Settings
 
 Shared settings kept on this PC, one editor for each (see [Settings](07-settings.md)).
+
+### Chipper
+
+Select **Open full page** in Chipper’s side-panel widget to use a wider Ask box and read longer answers.
+The answer and its **Undo** are shared with the side panel.
+**Back** returns to the page you opened Chipper from.
 Every page that uses one shows its value with a link back here.
 
 ## Explore
@@ -39,15 +45,29 @@ Every opened file as one run of its lot, in test order: good, bad, total and yie
 **Columns** picks the MIR fields shown beside them (mode, CMOD, step name, engineering ID, tester, station, program, rev, start and finish by default); Settings, Field names renames them.
 **Sites** starts at Yield % and can show good part counts or hide site columns.
 **Bins** starts at Hard and can show soft bins or hide bin columns.
+Hard and soft bin headers use HB and SB.
+**Hide HB1 / SB1** hides only bin 1.
 **Bin values** starts at Parts and can show % of run.
+**Show test columns** is off until you confirm the warning about wide tables.
+Use **Jump to tests** on a lot to reveal its first test column.
+The table and CSV include only test numbers recorded as a first failure on a rejected part.
+Each column counts the rejects whose first failing test had that number.
 
 - The last row of a lot is its final result after the retests, with the first-pass yield.
 - Runs are put in passes: pass 1 is the first run with its continuations, each retest of rejects starts the next pass, and a 100% retest starts the count over.
 - What a run is to the lot comes from its CMOD code (T first run, C continuation, F retest of rejects, R 100% retest) or, without one, from RTST_COD. It can be changed per row.
-- An engineering run (MODE_COD E) is left out unless you change its row.
+- **Include** controls whether a run contributes to the result independently of its run type.
+  Engineering runs (MODE_COD E) start unchecked.
+  An engineering run, or a run with an unrecognised CMOD, takes no run type from its codes: after you tick **Include**, choose its run type, and it counts only from then.
 - Runs belong to one lot when they share the fields of Settings, Lot recipe: lot, step, flow and program by default.
 - A bad part in a bin listed under **Bins not retested** (hard bins 2, 5 and 6 by default) is a final bad part from whichever pass.
-  Tick the hard bins of the open runs under **Hard bins**, or type them, with soft bins as `S206`; **Clear** unticks them all. The default bins apply only until you choose.
+  Select hard bins, soft bins, or both in **Bins not retested**.
+  A bad part counts if either bin matches, even when only the other bin type is displayed.
+  **Clear** removes all selected bins.
+- Enter test numbers under **Tests not retested**, separated by commas or spaces, then select **Apply**.
+  A reject is kept from any pass when its first failing test matches the list or either of its bins is listed.
+  This applies to the summary and to built lot results even when test columns are hidden.
+  Clear the input and apply to remove the test rule.
 - Drag the right edge of a column's heading to change its width; double-click it to fit again. Widths are kept.
 - Colour grades the yields and bad bins of pass 1 and of the final result. A later pass is faded, since its yield is not the lot's, and a run left out is grey.
 
@@ -58,23 +78,43 @@ The table downloads as CSV.
 
 Experimental.
 The file at a glance, made from its data: the key numbers, the hard bins, yield by site (soft bins with one site), the tests that fail the most parts, the wafer map when the parts have X/Y, yield by wafer and by file when there are several, and histograms of the two tests that fail most (the identity tests of Settings left out).
-**＋ Add widget** adds one more from the list (a histogram, box plot, CDF, trend or probability plot asks for its test), and each widget's buttons move it earlier or later, make it narrower or wider, or take it out.
+**Add widget** adds one more from the list.
+Use its drag handle or arrows to move it.
+Up and down move toward the nearest widget in the previous or next row, and unavailable directions are disabled.
+Use **Use full width** to span the dashboard, and select it again to restore the previous width.
+The plus and minus buttons resize in smaller steps.
+A chart's type picker switches to an available figure, and chart settings can change its test and range where applicable.
+Turn on **Drill-through** to select a hard or soft bin from the corresponding widget or the bin picker.
+The Fail Pareto and its table use that bin's parts, and selecting a test opens its histogram, trend, and box plot below the dashboard.
+Widgets with saved tests keep their own test and scope.
+With AI and app changes enabled, select **Ask Chipper** and describe a dashboard to generate, such as “Generate a dashboard with yield by site and a histogram of test 1000.”
+Chipper replaces the layout with widgets from the catalog, and **Undo** restores the previous dashboard.
 Once changed, the dashboard is yours and is used for every file; **Back to automatic** drops it.
 A widget the file cannot show (a test it lacks, yield by wafer with one wafer) is listed above the widgets.
 **Copy spec** copies the dashboard as JSON, and **Paste spec…** uses one: the same spec `stdf-cypher ops run dashboard_view` draws (docs/dev/CLI.md).
 
 ### Overview
 
-KPIs, the hard and soft bin pareto, the fail pareto by test, yield by site, wafer and file, a stacked bin map, the fail pareto table and the bins.
-Click a test in the fail pareto chart or table to open it in Test Explorer.
-Above the charts, **Top** sets how many bins and failing tests to chart, largest first, starting at 10.
-Set it to 0 to show every bin and failing test.
-**Pass bins** starts at Show, and **Bins to show** starts with every hard and soft bin ticked and has **All** and **None** for each kind.
-The bin tables keep every bin, and the choice is kept for the next file.
-**Split the bars by** shows each group separately: site, CMOD, lot or file, whichever the dataset holds more than one of.
-Split by site or CMOD (groups of one population), the bins are counted; split by lot or file (separate populations), they are % of each, so groups of different size share a scale. **Bins as** switches between Count and %, and each kind keeps your choice.
-The automatic choice uses the first available split in this order: lot, CMOD, then file.
-With none of those splits available, the bars start unsplit and you can pick site if the dataset has several sites.
+KPIs, the hard and soft bin Pareto, the Fail Pareto by test, yield by site, wafer and file, a stacked bin map, the Tests table and the bins.
+On a single file, Yield trend and the hard and soft bin trends show rates in consecutive windows in part order.
+Each bin trend shows up to five of the most frequent bins.
+Use any chart card's picker to switch figures, or its width button to span both columns.
+Each Pareto card has its own **Top**, **Compare by** and **Orientation**, starting at ten bars and horizontal.
+The Fail Pareto defaults to first-fail yield loss as a share of all selected parts.
+Choose **Fail contribution** under **Rate** for each test's share of rejects.
+When comparing groups, rates use the selected parts or rejects in each group.
+Use **Show** to switch among first-fail rejects, out-of-limit parts, recorded-fail parts and alarms.
+The Tests table uses the Test Explorer layout and adds yield loss, fail contribution and out-of-limit counts.
+Right-click a test in the chart or table and choose **Open in Test Explorer** to change pages.
+Turn on **Drill-through** to select a bin and filter the Fail Pareto, then select a test to see its histogram, trend, and box plot under **Linked test**.
+Select a bin by clicking its bar or using **Drill into** on its chart, and select a test by clicking its bar or using its button in the table.
+A split bin selection includes the selected bin across all groups.
+The linked figures include every measured value for the test in the selected scope.
+Clear the bin chip to keep the test and restore the current dataset scope, or use **Clear selection** to clear both.
+Overview and Dashboard remember the switch separately, and changing the dataset or base filter clears the selection.
+Open **Bins** on the hard or soft bin chart to show or hide those bins, with **All**, **None**, and **Hide pass bins**.
+**Bins as** switches between counts and percentages for that chart.
+The bin tables keep every bin.
 To compare unrelated files on one Overview, merge them (Edit, Merge & Export) or use their group's lot result.
 Instrument alarms and the datalog records (GDR, DTR) are listed with their parts.
 
@@ -83,7 +123,10 @@ Instrument alarms and the datalog records (GDR, DTR) are listed with their parts
 The tests on the left, the charts of one test in the middle and the statistics of each layer on the right.
 
 - The Cpk column is shaded by the Cpk rule (see [Look and themes](06-look.md#shaded-cells-and-rules)); failing tests are red.
-- Four chart cards: histogram, trend, box plot and normal probability plot. Each card's type menu switches it to any of these or the CDF; **Expand** fills the middle of the page with one, so the tests and the statistics stay beside it, and it stays expanded when you pick another test.
+- Four chart cards: histogram, trend, box plot and normal probability plot.
+  Each card's type menu switches it to any of these or the CDF.
+  **Expand** fills the middle of the page with one while the tests and statistics stay beside it.
+  Use **More → Span two columns** for a wider card in the grid, or **Hide chart** and its **Show** button to remove and restore a chart.
 - Each card's settings button holds the axis range and opacity, plus the legend when the chart has one.
   Histograms offer bin size, 2D or 3D with depth, and % of group or counts.
   Charts of points offer lines with adjustable width and opacity.
@@ -162,6 +205,9 @@ In die X/Y mode, **Apply OXY** uses the configured offsets by default, while **f
 
 ### Site Map
 
+In a single file, the yield, bad-part rate and bin cells can show a sparkline for their metric where the site has results.
+The sparklines share a vertical scale, shown when you hover a cell.
+
 One value per test site, with the sites placed as they sit on the handler or probe card.
 **Value on each site** starts at Yield %.
 It can show bad parts %, parts or bad parts, the share or count of a hard or soft bin, the mean, median, sigma, Cpk or out-of-limit share of a test, or the mean test time.
@@ -174,12 +220,18 @@ An empty site can show **blocked** or **no parts** when there is room and metric
 Hover over a cell for its full site label and value or status, or read the site numbers and values in the **Values** table.
 Hover over a bar to see its value when the label does not fit.
 
-The places follow the file's sites: four sites are placed `1 2` over `4 3`; eight, twelve or sixteen in two rows from the middle out, sixteen as `13 9 5 1 4 8 12 16` over `14 10 6 2 3 7 11 15`; other counts in rows of up to sixteen sites from left to right.
+The automatic map uses site IDs declared in Site Description Records (SDR) and any additional IDs found in part records.
+It rounds their numbered span up to the smallest power-of-two capacity that fits.
+Numbering starts at 0 if SDR or a part record includes site 0; otherwise it starts at 1.
+Without SDR, a file with only site 15 uses a 16-site map, and a file with sites 0 and 2 uses a 4-site map.
+Four sites use `1 2` over `4 3`, or `0 1` over `3 2` with zero-based numbering.
+Eight and sixteen sites use two rows from the middle out, with sixteen as `13 9 5 1 4 8 12 16` over `14 10 6 2 3 7 11 15`.
 The automatic layout uses four rows for 64 sites, with up to 16 sites across.
-Gaps in the numbered sites are filled as blocked when the span fits within 64 places and the gaps number no more than the active sites.
+Places with no recorded parts appear as blocked in the automatic map.
+The part filter changes the values shown while keeping the layout and recorded site IDs.
+In a custom layout, only omitted sites that actually recorded parts are appended below the layout.
 **Layout** changes the rows, columns and site in each place for the open dataset.
 Leave a place blank for no site, click **Apply** to redraw or **Reset** to restore the automatic layout.
-Sites you leave out of a custom layout appear in rows below it.
 The next file starts from its own sites.
 Use the minus button on **Layout** to hide its editor, or on **Values** to hide the values table.
 Click the remaining title or strip to reopen it.
@@ -252,19 +304,25 @@ Parts that fail a test in a later run (caught), traced back to an earlier run of
   The section states plainly that these are candidates, not traced parts, and shows how many candidates exist against how many unlinked caught parts.
   Select a test in the candidate ranking to chart the untraced candidates against the other parts in the earlier run.
 - When too few caught parts can be linked, for example because they failed in the later run before the tests that hold their ID, the ranking is a **guess**: the earlier tests that flag about as many parts (failed, alarm, or beyond 4 robust sigma) as were caught. The page says so.
-- When no test separates the parts, or none flags about as many, a warning says why and the right side stays as it was.
+- When no test separates the parts, or none flags about as many, the Kill ranking and charts clear and a warning says why.
 
 The part filter of the side panel applies to both runs.
+Both runs use the same chart cards as Test Explorer.
+Right-click a point on either trend to mark its part, or choose **Mark** beside an untraced candidate.
 
 ### Drift Report
 
-Mean drift of every test on every site, exported as XLSX: `ABS(mean1 - mean2) / (USL - LSL)`.
+Mean drift of every test on every site is exported as XLSX.
+**Drift basis** defaults to **Limit range** (`100 × ABS(mean2 - mean1) / (USL - LSL)`).
+Choose **Reference value** to divide mean drift by the absolute first or old mean.
+Loop Compare also reports signed sigma drift as `100 × (SD new - SD old)` divided by the selected limit range or the old sample standard deviation.
+With a zero reference mean or standard deviation, the corresponding drift is blank and the workbook gives the reason.
 Drift above the threshold (5% by default) is red and Cpk below the minimum (from the Cpk warning rule, 1.33 by default) is yellow.
 
-- **Endurance check** (one looped file): the first 25 loops of each site against its last 25. *Clean* skips failing loops; *Raw* takes them as they are. **Auto trim** leaves out loops at the ends (or also between) until the sites reach the yield threshold. **Save trimmed STDF** writes the compared loops as a new file.
-- **25x loop compare** (two files, old and new test program): each site's first or last 25 good loops in each file. Tests pair by number and name, else by number and pin.
+- **Endurance check** (one looped file): **Runs at each end** sets how many first and last loops to compare at each site. *Clean* skips failing loops; *Raw* takes them as they are. **Auto trim** leaves out loops at the ends (or also between) until the sites reach the yield threshold. **Save trimmed STDF** writes the compared loops as a new file.
+- **Loop compare** (two files, old and new test program): set **Good loops per site** to compare that many first or last good loops from each file. Tests pair by number and name, else by number and pin.
 
-Both modes let you set the number of loops and how many first loops to skip (0 by default).
+Both modes default to 25 compared loops and skip 0 loops at the start.
 Endurance starts with **Clean**, auto trim off, a window of 1,000 loops or 90 minutes, and a trim cap of 20%.
 Its yield threshold starts with the yield warning rule (95% by default).
 Loop compare starts with the first good loops and lets you name the files for the report.
@@ -411,8 +469,8 @@ The tests where one part reads off from the other parts, or one site from the ot
 **Defaults** restores the four thresholds and the limits-only choice.
 The tests list shows, for each test, the **Odd part ID** and **Its site**, and the **Odd site**; filter **Its site** with `=7` for the tests whose odd part is on site 7.
 It puts flagged tests first (**Flag**: PART, SITE or both) and shows only those at first; its filter under Flag shows them all.
-Click a test for its parts by site: two chart cards, the trend with the parts off ringed and the box plot of each site; each card's type menu shows the histogram, probability plot or CDF instead.
-Marked parts are crossed on both charts, and a right click on a point, or on a ringed part, marks it, so it is crossed on Test Explorer, Compare and the other pages too.
+Click a test to open four chart cards by site with the same controls as Test Explorer.
+The trend rings the parts furthest off, and right-clicking a point marks it across the app.
 
 ### Abnormal Part
 
@@ -421,7 +479,10 @@ Each detector starts enabled; robust k, PAT k, NNR k and the forest cutoff start
 Turn on **passing parts only** to screen just the good parts, then click **Detect**.
 Each part lists its top contributing tests.
 Pick a wafer for the anomaly map when several are available, or click a flagged part for its results.
-The flagged parts table shows the first configured ID in Settings, Part identification, and shows **No ID** for parts missing that ID.
+The **Unit** column shows CWXY when the configured tests have results for the part, then ULT (part text), then Part ID.
+Use the table's **Columns** menu to show the individual identifiers.
+For Wafer, X and Y, **Coordinates** can use CWXY with STDF records as a fallback, or use the STDF records throughout.
+Choose a **Chart test** for its histogram, trend, box plot and probability plot by site.
 Tick one or more rows and click **Mark selected**, or click **Mark shown** to mark all rows matching the table search, up to the session's 50-part limit.
 The marks appear in the side panel under **Marked parts**.
 **Use as filter** immediately applies a part filter for the listed flagged parts.

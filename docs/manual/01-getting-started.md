@@ -18,10 +18,12 @@ Windows briefly shows a console window before the app hides it.
 
 ## Open files
 
-- **Open** at the top of the side bar (Ctrl+O) opens the Windows file dialog; right-click it for **Open a folder…**.
+- The quickest way: drag any mix of STDF files and whole folders from Explorer onto the window. A folder opens every STDF file in it and its subfolders.
+- **Open files** at the top of the side bar, or Ctrl+O, opens the Windows file dialog; pick one or more files.
+- Files you open are added to the files already open.
 - Drag files or folders anywhere onto the window.
 - Drop files onto the `stdf-cypher.exe` icon, or set it as the "Open with" program for `.stdf`.
-- Pick one from **Recent files** on Home or in the File group of the side bar.
+- Reopen a file or folder from **Recent files and folders** on Home or in the File group of the side bar.
 
 STDF Cypher reads `.stdf` and `.std` files, also compressed as `.gz`, `.bz2` or `.zip` (a zip holds one STDF).
 A folder opens every STDF file in it and its subfolders; other files are skipped.
@@ -64,3 +66,6 @@ The app exits by itself a few seconds later.
 It answers only its own address and its own page: each launch makes a new token that the page sends with every request, so other websites and other PCs cannot read or drive it.
 `serve --host <this PC's address>` also accepts that address, so another PC can open it.
 Then anyone who can reach that address can open the dashboard and the data it shows, without a password: use it only on a network you trust.
+Visitors cannot open, save, choose or drop files, use AI, change settings or close the app.
+They see the files that are open by name only, never their folders, and none of the recent files.
+On this PC, opening, saving and choosing files works in the window stdf-cypher opens, or from the link it prints when it starts.

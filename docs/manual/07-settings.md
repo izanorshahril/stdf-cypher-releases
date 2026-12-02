@@ -2,6 +2,8 @@
 
 Settings are kept on this PC in `%APPDATA%\stdf-cypher` and shared by every window.
 Each page that uses a setting shows its value with a link back here.
+Use **Search settings** or choose a section in the left navigation.
+Minimize the navigation to keep just the icons.
 
 ## Opening files
 
@@ -35,6 +37,8 @@ One ordered list of the ways to find a part:
 4. PRR X/Y;
 5. the WXY test (default `80149`);
 6. PRR part ID.
+
+Drag a row by its grip or use its up and down buttons to change the order.
 
 The first one a file has is the default on pages that match by one ID.
 Change the order with the arrows; the test numbers are set in the list.
@@ -106,12 +110,18 @@ Theme, mode, type, accent, effects, chart colours, gradients and shaded cells (s
 
 ## AI
 
-Off unless you turn it on; until then nothing is sent anywhere.
-With **Use AI** on, Chipper gets an **Ask** box and answers questions about the parts in view through a provider you choose: an OpenAI-compatible API (with your key, or none for a server that needs none), a signed-header custom API (application name, service, token and nonce headers, time in seconds or milliseconds, an optional persona), or the Codex or GitHub Copilot command-line tool already signed in on this PC.
+Experimental AI starts off.
+Choose an API or command-line provider in Settings, AI.
+For an API provider, enter the **API address** and **API key** before selecting a model.
+**Turn on AI** accepts the agreement for the provider and address or program shown and enables Chipper's **Ask** box and app changes together.
+**Turn off AI** withdraws the agreement.
+A signed-in command-line provider can be picked and turned on without a separate **Save**.
+For an API, save its address and key settings first.
+The API can be OpenAI-compatible (with your key, or none for a server that needs none) or a signed-header custom API (application name, service, token and nonce headers, time in seconds or milliseconds, and an optional persona).
 A profile with a retired provider starts with AI off until you pick another.
 **Address** and **Model** start at the provider's own.
 API addresses can use `https://` or `http://`, including for a server on your company network.
-**Connect directly (no proxy)** (beside **Address**, off by default, for OpenAI-compatible and signed-header custom APIs) skips the system proxy for that provider.
+**Connect directly (no proxy)** (beside **API address**, off by default, for OpenAI-compatible and signed-header custom APIs) skips the system proxy for that provider.
 Use it when a company proxy script would otherwise send requests for an internal model server, along with your API key, to the corporate proxy; addresses on this PC (`localhost`, `127.0.0.1`, `[::1]`) always connect directly.
 Changing this option asks you to agree again.
 If an internal `https://` server uses a company certificate, install the root or server certificate in Windows' certificate store: stdf-cypher checks certificates against Windows' store and does not provide a way to turn certificate checks off.
@@ -121,36 +131,45 @@ If another window saved AI settings first, **Forget the key** keeps the key and 
 If the settings cannot be saved or Credential Manager refuses the deletion, **Forget the key** reports the failure and keeps the key.
 A key belongs to the provider at its whole address (scheme, server, port and path, with the path's letter case): a new address needs its key again, so a key is never sent to a server, or another service on the same server, it was not given for.
 Keys stored by 0.4.9-b9 and earlier were kept per server and port, and are asked for again once.
-**This server needs no key** (OpenAI-compatible only) sends questions without an `Authorization` header, for a server on this PC or a gateway of its own; without it, a missing key stops the question rather than being taken for none needed.
+**This server needs no API key** (OpenAI-compatible only) sends questions without an `Authorization` header, for a server on this PC or a gateway of its own; without it, a missing key stops the question rather than being taken for none needed.
 **Longest reply, tokens** starts at 1,024 for API providers.
-Use **Save** before agreeing or testing a changed configuration.
-**Load the models** asks the saved provider for its models (the server's `/models` list, or the command-line tool's own list; no question is sent), to pick one in the **Model** box; you can also type one.
-It works with **Use AI** on and saved, and waits for **Save** while the provider, address or key shown differ from the saved ones; a model id that holds the key is left out of the list.
-For HTTP addresses, agree to the address before loading models.
+The line under an API provider shows whether a key is stored, missing or unnecessary, and whether you agreed to this address and route.
+The **Model** box fills automatically for a signed-in command-line provider or an enabled OpenAI-compatible API with agreement for its saved address and route and a stored key or **This server needs no API key** selected.
+**Load the models** refreshes the list, and you can also type a model.
+Model discovery sends no question, and the API's `/models` list leaves out a model id that contains the key.
 The reasoning-effort list asks for an effort (none to ultra), or leaves it to the model; a provider that does not take one ignores it.
 Chipper's panel has the same model box and effort list under **Ask**, and **↻ models**; changing them there needs no new agreement.
 A question sends the question and a summary of the parts in view: the number of parts and the yield, the bins, the sites, the tests that fail most and the lowest Cpk, by test name, with their counts (a wafer is not named).
 It never sends file names, lot or wafer IDs, part IDs or measured values.
-Questions can be sent after you tick **I agree to send these to** the address shown.
 Changing the provider, any part of its address (scheme, host, port or path) or **Connect directly (no proxy)** asks you to agree again.
 For HTTP, Settings and Chipper show the full address and explain that the API key and question summary travel unencrypted on the network.
 **Show what a question sends** shows the exact request (the key left out), and **Test the connection** sends only "Reply with the word OK.".
-**Let Chipper change the app** (off by default) lets an answer open a page, change the theme, light or dark, the part filter or the dashboard (add, take out, move or widen a widget), and rename the dataset in view, which you confirm first.
-A question then also sends the names of the pages and themes and the dashboard's widgets; turning it on asks you to agree again.
+**Let Chipper change the app** lets an answer open a page, change the theme, light or dark, the part filter or the dashboard (add, take out, move or widen a widget), and rename the dataset in view after you confirm.
+With app changes on, a question also sends the names of the pages and themes and the dashboard's widgets.
+You can turn app changes off and back on under the same agreement.
+An existing questions-only agreement stays valid for questions, and **Agree to app changes** lets you extend it if you choose.
 Every change is checked before it is made (an action Chipper cannot take, a page or test that does not exist, a filter that does not read is refused and listed under the answer), at most five per answer, and one **Undo** under the answer puts all of them back.
 **Codex CLI signed in on this PC** uses the command-line tool's existing sign-in.
 There are no address or key fields for it, and stdf-cypher never reads the tool's sign-in.
-**GitHub Copilot CLI signed in on this PC** does the same with `copilot.exe`: it runs as an ACP server with no tools at all and none of your instructions files, and the question goes on its input, never on its command line; it is stopped if it reports a tool call.
+**GitHub Copilot CLI** uses `copilot.exe` as an ACP server with tools disabled and its own temporary working folder.
+The question goes on its input, and the app stops the CLI if it reports a tool call.
 It requires version 1.0.115 or later, which the app checks before listing models or MCP servers, checking sign-in, or asking a question.
 If the version is older or cannot be verified, update the CLI before trying again.
 It runs with an empty settings folder (`COPILOT_HOME`) that is removed after the run, so the tool skips your custom settings and hooks.
 The run disables automatic updates and session synchronisation.
-With an isolated settings folder, Copilot signs in for stdf-cypher through the GitHub CLI (`gh auth login` in a terminal with the same GitHub account) or through the `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN` environment variables.
+To sign in, run `gh auth login` in a terminal and use the same GitHub account that has Copilot access.
+Then select **Load the models** in Settings, AI to refresh sign-in and the model list.
+As an optional alternative, paste a fine-grained personal access token with the **Copilot Requests** permission into **Access token**, select **Save**, then **Turn on AI** to authorize the selected CLI build and check sign-in.
+The app keeps that token in Windows Credential Manager and passes it only to the agreed Copilot CLI session.
+**Forget the token** deletes it and turns AI off.
+Without a stored token, the isolated CLI can sign in through the GitHub CLI (`gh auth login` in a terminal with the same GitHub account) or through the `COPILOT_GITHUB_TOKEN`, `GH_TOKEN` or `GITHUB_TOKEN` environment variables.
 Those three variables are forwarded to Copilot runs only (never to Codex runs) when set, and stdf-cypher never reads or logs their values.
-Running `copilot login` alone is not enough for stdf-cypher yet, because stdf-cypher does not read Copilot's own settings folder.
+If you signed in with `copilot login` and the app still shows **Not signed in**, run `gh auth login` for its isolated CLI session.
 Policies and models set centrally by your organisation still apply.
 Each MCP server it lists (a plugin's or its own) is turned off by name, and the list is read again to check: if one stays on, nothing is sent.
-**Look for Codex or GitHub Copilot signed in on this PC** asks each tool (opening Settings runs nothing): `codex login status`, and a Copilot session made and closed without a question; it says whether each is signed in and how many models it offers, with **Use it** to pick one, or tells you to run `codex login` for Codex or `gh auth login` (or set one of those GitHub token variables) for Copilot.
+Settings checks the selected command-line provider when it opens and each time you pick one.
+The line under the provider shows **Checking…** during the check and then gives the model count, the fix for a sign-in problem, or **Not found on this PC**.
+The check uses `codex login status` or opens and closes a Copilot session without a question.
 The page names the program (`codex.exe`), never its folder, so a screenshot of it does not show your Windows user name.
 A question runs `codex.exe` from PATH without a shell or a window, in an empty folder of its own, with the question on its input; its tools are off (no commands or code, no shell, apps, plugins, browser or web search, a read-only sandbox, no settings, rules or history of yours), and it is stopped, with anything it started, after three minutes.
 Every feature the CLI lists is turned off but its sign-in and proxy, so a tool a newer CLI adds is off too; if the list cannot be read, or lacks the switches for commands and the shell, nothing is sent.
@@ -158,11 +177,11 @@ Each MCP server of any of its configurations is turned off and checked the same 
 The CLI adds what it adds to any run of its own: its instructions, yours from its folder (`AGENTS.md`), and the folder it runs in.
 **Show what a question sends** shows the program, its arguments and the whole input; agreeing names the program and its build (its size and a SHA-256 of its bytes, read from the file as it is run), so another program, or an update of the same one, asks you to agree again.
 A program name that leads to a script or any other file than a program is refused.
-Turning **Let Chipper change the app** off keeps the agreement for questions; turning it on again asks again.
 If the settings change while a question is out (here or in another window, even AI turned off and on again), it is not sent if it has not gone yet, its answer changes nothing, and a rename you confirm later checks them again; once one does not hold, the rest of that answer is not done either.
 An answer that comes after you went to another page (or left it and came back, or opened another of its tabs), or shut Chipper, changes nothing; the answer is still shown.
 A window that shows AI settings older than the ones saved (another window changed them) saves nothing, agrees to nothing and asks nothing until it shows the new ones, which it then does.
-With AI off or not agreed, Chipper's **Ask** box is greyed with a link here.
+With AI off, the side panel keeps the Ask box hidden and Chipper may mention AI settings in its rotating tips.
+After enabling AI, check the connection status in Settings if the Ask box needs more setup.
 If the provider answers with a redirect to another address, the request stops there and says so: set that address and agree again.
 An answer that comes back after you opened another file, or changed the dashboard, does nothing; it lists what it would have done.
 If a step cannot be undone (its dataset was closed), the others are, and that step stays under the answer to try again.

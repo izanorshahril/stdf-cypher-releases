@@ -6,7 +6,7 @@ With no command it opens the desktop app, the same as a double-click.
 
 ```
 stdf-cypher lot1.stdf lot2.stdf.gz          # desktop app with these files open
-stdf-cypher report lot1.stdf lot2.stdf -o r.html --offline
+stdf-cypher report lot1.stdf lot2.stdf -o r.html
 stdf-cypher compare lot1.stdf lot2.stdf
 stdf-cypher split lot1.stdf --by hbin -o out/
 ```
@@ -34,9 +34,11 @@ Use `--filter-a` and `--filter-b` to scope `compare` and put the filter in each 
 | `info FILES... [--json]` | MIR, record counts, yield, bins, yield by site and wafer |
 | `dump FILE [--rec PRR,PTR] [-n N]` | Records as JSON lines |
 | `xlsx FILE -o out.xlsx` | Every record in an XLSX workbook, one sheet per record kind |
-| `prr FILES...` | The part table, with the first failing test |
-| `tests FILES...` | N, mean, sigma, min, max, Cpk and fails per test |
-| `export FILES... -o out.csv [--tests 1000,1010]` | A parts by tests matrix |
+| `prr FILES...` | The part table with source rows, raw flags, status and first-failure information |
+| `tests FILES... [--json]` | Per-test statistics and status counts, with unrounded typed JSON available |
+| `export FILES... -o out.csv [--tests 1000,1010] [--missing-tests null]` | A parts by tests matrix, with optional source-specific missing-test metadata |
+| `observations FILES... -o out.jsonl [--tests 1000,1010]` | Per-execution raw and interpreted test information with source provenance |
+| `audit manifest.json -o out [--resume]` | Several exports per source, plus selection provenance and optional comparison SVG |
 | `split FILE --by FIELD [-o DIR]` | One STDF per value of a part field |
 | `split FILE -g NAME=EXPR... [--rest NAME] [-o DIR]` | One STDF per named group (first match wins) |
 | `extract FILE -f EXPR -o out.stdf` | The matching parts as a new STDF |
@@ -50,10 +52,10 @@ Use `--filter-a` and `--filter-b` to scope `compare` and put the filter in each 
 | `anomaly FILES... [--only-passing]` | Abnormal-part screening |
 | `ml pca FILES... [--clusters K]` | PCA and k-means |
 | `ml explain FILES... [--target pass\|hbin\|sbin\|site\|TEST]` | Random-forest drivers (pass by default) |
-| `report FILES... [-o report.html] [--offline] [--title T]` | An interactive HTML report in one file; with `--offline` it carries its chart library and opens without internet, otherwise the page loads the library from a public CDN |
+| `report FILES... [-o report.html] [--title T]` | An interactive HTML report in one file; it carries its chart library and opens without internet |
 | `part-trace FILES... -o out.xlsx` | Each part's history across files in an XLSX workbook |
 | `endurance FILE -o out.xlsx` | Endurance check of a looped file |
-| `loop-compare OLD NEW -o out.xlsx` | 25x loop compare of an old and a new test program |
+| `loop-compare OLD NEW -o out.xlsx` | Loop compare of an old and a new test program |
 | `synthetic-sample OUT` | A made-up STDF file for demos and tests. `--stop-before-id N` makes `N` parts fail before the traceability ID tests and is unavailable with `--touchdowns`. With `--retest-bins`, use `--first-stop-before-id N` to match a different early-stop count in the first run. |
 | `ops list [--json]` | The app's operations, for scripts and AI agents |
 | `ops describe NAME` | One operation: its parameters (JSON Schema), effect and an example |
@@ -65,6 +67,107 @@ Use `--filter-a` and `--filter-b` to scope `compare` and put the filter in each 
 `part-trace` links by wafer, X and Y as logged, then by part text by default.
 Use `--key` to set the linking IDs and `--show` to add display-only ID columns.
 `endurance` has no loop or time cut by default on the command line; set `--max-loops` or `--max-minutes` to end the trial window earlier.
+
+## Status and measurement exports
+
+The legacy `tests.fails` (JSON `stats.fails`) counts finite matrix values outside the catalog limits.
+The matrix keeps the last result of each test on a part.
+`numeric_out_of_limits_count` uses the limits effective for that matrix result.
+Each of `recorded_fail_count`, `alarm_count`, `invalid_count`, `not_executed_count` and `unknown_count` counts a part once when any of its records for the test has that status.
+The counts overlap and are not a partition of `n`.
+Recorded failure requires a valid TEST_FLG verdict with the fail bit set.
+Invalid covers unreliable, aborted, timed-out, or invalid parametric results and nonfinite measurements, while unknown requires a record with no valid verdict.
+MPR record flags apply to every result logged by that record, and the numerical check applies to each pin separately.
+The `verdict_scope` field identifies MPR record verdicts, and the datalog result column evaluates pin measurements against their effective limits; a pin with no limit takes the MPR's recorded verdict.
+Instrument alarm records in GDR/DTR have their own count in the API.
+`part_datalog` in `csv_long` format includes the raw flags and alarm text for flagged executions in a JSON array per part/test row.
+`info --json` reports confirmed pass, confirmed fail and unknown totals independently of bin counts.
+
+Explicit matrix requests require each listed test in every source by default.
+When one request resolves to different test keys across sources, request the exact keys as separate columns.
+With `--missing-tests null`, requested columns retain their order, missing cells are empty and standard error includes one JSON record with schema `stdf-cypher/matrix-missing/v1`.
+Match its `missing_tests` entries by `source_index` and `column_index`, where the latter indexes only the test columns.
+A blank cell outside that list has no finite matrix value for that part.
+Use `observations` to distinguish a missing record from an execution flagged as invalid or not run.
+
+`observations` writes an `stdf-cypher/observations/v1` JSON Lines header, source records and observation records.
+`source_index` indexes the supplied files, `source_row` indexes the part in its input before filtering or deduplication, and `row` indexes the loaded dataset.
+All three indices are zero-based.
+Use source SHA-256 and source row to reconcile exports on Windows.
+The digest covers the supplied file bytes, including compression, and is null on platforms without the native SHA-256 backend.
+`part_id` and `part_txt` are logged strings, and neither establishes a cross-source match.
+`test_key` identifies a catalog entry and `execution_ordinal` is zero-based within a source row and test key.
+A test explicitly selected but not observed on a part gets one row with a null ordinal and a missing reason.
+With no test selection, the export includes all captured executions.
+
+`result`, `lo` and `hi` use the logged unit and full stored float precision.
+`raw_result` preserves a finite raw measurement even if the result is flagged as invalid.
+FTR generates the Boolean measurement 1 or 0 when the verdict is available.
+Raw scale fields have not been multiplied into the logged numeric values.
+Multiply the logged value by `display_multiplier` for `display_units`, or by `canonical_multiplier` for `unit_id`.
+For example, A with `res_scal` of 3 displays in mA, and Ohm and Ohms share the `ohm` identifier.
+Each captured execution gives its effective limits, with `limits_logged` distinguishing explicit limits from inherited defaults.
+
+## Audit manifest
+
+Save a JSON manifest and run `stdf-cypher audit manifest.json -o audit-out --resume`.
+Relative source paths resolve from the manifest directory.
+
+```json
+{
+  "schema": "stdf-cypher/audit/v1",
+  "max_source_bytes": 536870912,
+  "max_matrix_bytes": 536870912,
+  "comparison": { "test": "1000", "by_site": true, "width": 1400 },
+  "sources": [
+    {
+      "id": "initial",
+      "path": "initial.stdf",
+      "role": "full_population",
+      "population": "synthetic_lot",
+      "identity": ["w_x_y:80100,80101,80102"],
+      "tests": ["1000", "1010"],
+      "outputs": ["info", "prr", "tests", "matrix", "observations"]
+    },
+    {
+      "id": "rerun",
+      "path": "rerun.stdf",
+      "role": "targeted_retest",
+      "population": "synthetic_lot",
+      "identity": ["w_x_y:80100,80101,80102"],
+      "outputs": ["info", "tests"]
+    }
+  ]
+}
+```
+
+The audit processes one source dataset at a time and streams table artifacts.
+`max_source_bytes` limits input container size and `max_matrix_bytes` limits the estimated dense value and limit matrices.
+Execution capture, identity bookkeeping and chart data require additional memory.
+Each source can specify a `filter`, an `omit` reason, the ID of an original in `edited_from`, or an explicit `disposition` of `first` or `last` in input row order.
+The default keeps all observations.
+Supply one or more `identity` expressions from Part Trace for denominator and conflict counts.
+Overlap uses the first configured identity of unconflicted devices and compares only sources with the same explicit population and policy.
+The run's `identity.jsonl` gives the resolved primary identity and ambiguity indicator by source row.
+
+Standard error reports per-source progress as JSON.
+`audit.json` records included and omitted tests, source selection, UTC timestamps, identity denominators, overlaps and failures.
+Each entry's artifact inventory identifies the outputs from the current run, including hashes on Windows.
+On rerun, an obsolete generated file is removed when its bytes match its previous recorded hash.
+The run's `info.json` reports full source statistics under `source_overview` and gives counts and bins for the selected rows separately.
+A partial failure returns a nonzero exit code and leaves successful outputs available.
+After an interruption, resume verifies input and artifact SHA-256, executable version and digest, and operation parameters before reusing a completed source.
+Filters with an external `@list` are evaluated afresh on resume.
+
+The optional top-level `comparison` renders box plots in manifest source order and writes `comparison.svg` and `comparison.json`.
+Each source can also provide a `chart` with the same options for a single-source figure.
+Chart options include `title`, `by_site`, `width`, `height`, a fixed `axis` as two numbers, `font`, `classification` text and `marked_ids`.
+An optional `theme` supplies all eight colors as hex strings, using `background`, `text`, `grid`, `box_color`, `limit`, `alarm`, `failure` and `matched`.
+Combined figures use canonical units, linearly interpolated quartiles and whiskers reaching the observed values within 1.5 IQR of the box.
+Squares mark numeric violations and triangles mark alarms with a plottable result.
+The chart footer reports points excluded by a fixed axis and alarms with no numeric value.
+Marked identities connect across runs only when each applicable run has one selected observation for the identity.
+SVG text remains text and the sidecar retains the chart data and selection.
 
 ## Examples
 
