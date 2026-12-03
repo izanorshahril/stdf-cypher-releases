@@ -35,6 +35,7 @@ Hover a dataset for all of them, with the mode and the full part count.
 
 The filter box matches file names, paths, lots, steps and group names.
 Up to five recent files and five recent folders can be opened again from here, or forgotten from their right-click menu.
+The same menu, and **Clear recent** on Home, empties the whole list; the files on disk stay.
 In the shrunk side bar, the Files icon opens the pane in a flyout.
 
 ## Groups
@@ -110,7 +111,9 @@ The files on disk are not changed.
 
 ## Dropped files
 
-A browser gives the page a dropped file's contents but not its path, so a file dropped on the window is opened from a copy in `%LOCALAPPDATA%\stdf-cypher\uploads`.
+In the desktop window, dropped files and folders are read in place, as from Ctrl+O, and Recent lists them.
+A dropped folder's files are grouped under its name in the desktop window as well.
+A browser tab gets a dropped file's contents but not its path, so there a dropped file is opened from a copy in `%LOCALAPPDATA%\stdf-cypher\uploads`.
 The copy is deleted when its dataset is closed or the window closes; a copy left by a crash goes a day later.
 Ctrl+O, Recent files and files dropped on the `.exe` are read in place.
 Uploads are stored up to 8 GB each.

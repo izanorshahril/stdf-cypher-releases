@@ -62,7 +62,8 @@ The chips:
 - each part of the part filter joined by *and*, said plainly where it is a common one (`site in (1,2)` reads **Sites 1, 2**, `pass` reads **Good parts**); a filter with *or* at its top is one chip, since taking one side out would change the rest;
 - the page's own **Filter by** (Test Explorer, Compare), marked *page*.
 
-Click a chip's **×** to take that filter out (it brightens on hover); **Clear all** takes every one out.
+Click a chip's **×** to take that filter out (it brightens on hover); **Clear all**, shown while any filter is on, takes every one out.
+Filters are not kept: each launch starts with none.
 With no filter in use there is no chip.
 A filter can also come from **Filter to these** or from Search's recent filters.
 Search also switches good parts only on or off.
@@ -77,7 +78,7 @@ Under them are small widgets:
   When the marks hold more than one kind of ID (wafer, X, Y and part text, say), **Name by** picks the one each part is named by, on its chip and on the charts, for example CWXY or ULT; a part without that ID keeps its first. Right-click a chip for the same choice, to copy its IDs, find it in the files, show it on another page or unmark it.
 - **Insight**: ranked facts about the parts in scope, each from a fixed rule with its number: yield, top fail bin, most frequent first fail, a site or wafer at least 2 points under the rest, and tests under the Cpk warning threshold. Each has a button to the page that shows more and, where it fits, **Filter to these**.
 
-The arrow at the bottom collapses the panel to a thin rail with icons for search and help, the number of filters in use, then one per widget; click one, or the rail, to open it again.
+The arrow at the bottom collapses the panel to a thin rail with icons for search and help, the number of filters in use and a **×** that clears them, then one per widget; click one, or the rail, to open it again.
 On narrow windows the panel floats above the page; click outside it or press Escape to close it.
 
 ## Status bar
@@ -135,6 +136,14 @@ Other charts are always 2D.
 On pages without cards, each histogram has these above it.
 
 The resource monitor at the right of the status bar opens a small window with a card per resource: a bar of this app's share and the whole PC's, a mark at the low limit, and a sparkline of the last two minutes.
+Under the cards, **Housekeeping** lists what the app keeps on this PC, its settings and its cache, each with its size and **Open folder**.
+It also lists other copies of the app on the PC's fixed drives: each one's version (older, same, newer or a preview build), its drive and folder, its size and date, **Open folder** and **Delete**.
+**Delete** asks first, then sends only that exe to the Recycle Bin when available.
+When Windows refuses, the note says why: the copy is running, the file is read-only, or the folder needs administrator rights.
+If the drive's Recycle Bin is off, Windows asks before deleting the exe permanently.
+If a listed copy was moved, replaced or changed since the search, **Delete** and **Open folder** refuse it; look again to refresh the list.
+In the desktop app the search runs in the background a few seconds after the app opens, for up to two minutes.
+It warns once when another copy is older or a preview, or when there are several; **Don't look again** turns the search off.
 
 ## Panels
 
@@ -202,6 +211,7 @@ Shift + right click, or a right click in a text field or on selected text, keeps
 | Key | Does |
 |---|---|
 | Ctrl+O | Open files |
+| Ctrl+Shift+N | New window (desktop app) |
 | Ctrl+K | Search |
 | F1 | Help for this page |
 | F2 | Rename the file or group in Files, or the active dataset |

@@ -52,6 +52,7 @@ You can make more with `stdf-cypher synthetic-sample` (see [Command line](08-com
 ## Several windows
 
 Each launch, by double-click or by dropping files on the `.exe`, opens its own window with its own files and pages.
+From a window, the **New window** button on Home's row in the side bar, or Ctrl+Shift+N, starts another one with nothing open.
 Selecting several files and choosing "Open with" opens them together in one window.
 Recent files and saved cases are shared between windows.
 

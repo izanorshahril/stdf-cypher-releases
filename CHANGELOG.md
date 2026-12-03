@@ -2,6 +2,30 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.12: Housekeeping, compact Lot Summary, file map (2026-12-03)
+
+### Added
+- **Housekeeping** in the resource monitor: the size of the app's settings and cache folders with **Open folder**, and other copies of the app found on the PC's fixed drives with their versions, **Open folder** and **Delete**. Delete asks first, needs no administrator rights and moves the exe to the Recycle Bin; when Windows refuses, the note says why. The desktop app looks in the background when it opens and warns once about older, preview or several copies; Settings turns this off.
+- **File map on Records**: how the current file is built, drawn from your own data, with each record's fields and Previous and Next record.
+- **Alarms page** under Kill & Catch: instrument alarms and the datalog records of a file, each with the parts it belongs to.
+- **Test results** in Settings: PTR results and limits are written Compact by default (5 significant digits, an exponent such as `1.23e-9` for very small or large values), or Plain, Scientific or with a metric prefix. Counts, yields and Cpk are not changed.
+- **Find part ID tests by name** in Settings: the test name shows while you type, and matches are offered as buttons and applied only when clicked.
+- **Clear all** filters shows whenever a filter is on, also on the collapsed side panel.
+- **New window** beside Home, and dropped files are kept in Recent.
+
+### Changed
+- **Lot Summary**: one **%** / **Count** switch for sites, bins and tests (sites: yield or good parts; bins and tests: fail rate or fails). **Sites** and **Tests** are ticks under **Columns**, **Hide HB1/SB1** is on by default, and the CSV follows what the table shows.
+- **Trace defaults**: CWXY is traced by default, TWXY is off, and the Loadboard ID has no default test. Other trace fields start off and, when on, are also a Lot Summary column. A saved Loadboard test of 5100 from an older version is cleared.
+- **Kill & Catch** shows two charts per side and can leave out passed candidates; Abnormal Part scores every result by default; **Within the limits only** is off by default.
+- **Part Trace**: Matched Parts, ID columns by their names, untraced parts last.
+- A test number logged under several names needs its full test key in Settings.
+
+### Fixed
+- Opening Settings with a file open could change saved ID tests and their order.
+- Records part suggestions now match test coordinates as Datalog does.
+- A visitor on `serve --host` could change the loadboard test or see the settings folder path.
+- Skipped tests were counted as failed on the file map.
+
 ## v0.4.11: Safer sharing, simpler Open, drill-through (2026-12-02)
 
 ### Added

@@ -46,9 +46,36 @@ Leave a test blank if the program does not log it, or untick **trace** to leave 
 **Ignore the identification tests in analytics** keeps them out of rankings, signatures and first-fail picks and is on by default.
 
 **Check WXY against** starts at the raw wafer, X and Y tests and can use die X and Y instead.
+The wafer, X and Y tests share one **trace** box (ticked by default); the WXY test's box starts unticked.
 Its digits read as wafer, then X and Y padded to three digits: `17113138` is wafer 17, X 113, Y 138.
 
 Each page keeps its own choice of ID, and each ID in a picker shows how many parts of the file have it.
+
+**Order by how many parts of the current file each ID finds** (off by default) sorts the list once you tick it and keeps ordering on later visits when Settings opens with a file.
+When it is off, each row still shows its part count, and the order is never changed.
+When ticked, the IDs the file has come first, the most parts first, and the chip ID, the part text and the WXY code stay above PRR part ID and PRR X/Y, which every part carries but which repeat across files and wafers.
+Moving an ID by hand switches the sort off, so the order you set stays.
+
+Each test box names the test it stands for in the current file as you type, for example `80101 DIE_X_RAW`, or says the test is not in this file.
+The box also drops down the file's tests by number with their names.
+A number shared by several tests shows how many; the first one is used.
+
+### Find tests by name
+
+When Settings opens with a file, it looks for the wafer, X and Y tests, the X and Y offset tests and the WXY test by their names.
+Wafer, X and Y are tests whose names carry the **ID word** and the axis, such as `CHIP_ID_X`, `ID X`, `IDX`, `ECID_X`, `CHIPID_Y` or `WAFER_ID`.
+The ID word may end a longer word (`ECID`), but a word that only starts with it (`IDDQ`) does not count.
+The ID word is `id` by default; change it to the word your program uses, such as `chip`, `coord` or `rom`, or leave it blank to match any name with the axis.
+The offsets are tests whose names carry `OX` or `OY`, or an offset word with the axis, such as `ID_OX` or `OFFSET_Y`; they never count as X or Y.
+The axis matches as a whole word only, so `IDDQ_X1` and `WIDTH_X` do not match.
+A test number logged under more than one name is not offered; type its full test key (`number:name`) instead.
+When no name carries the ID word, names with a position word such as `DIE_X` or `X_COORD` are offered instead, marked as such.
+
+Opening Settings never changes your saved test numbers: every match is only offered as a button and applied when you click it.
+A test that is in the file is shown as such; when a different test's name matches strictly, it is offered beside it.
+When a test is blank or not in the file and one or more names match, they are listed as buttons: click one to use it, or type the test.
+When no name matches, the row says so and the test is left for you to type.
+**Find again** looks once more, for example after changing the ID word.
 
 ### Short names
 
@@ -68,6 +95,7 @@ An empty template is the default.
 
 The X and Y offset tests (defaults `80103` and `80104`) added to the X and Y tests rebuild die X and Y for Wafer Map, Bad Candidate and the Datalog.
 **Offset** starts at addition and can subtract instead.
+The two offset tests share one **trace** box.
 **flip X** and **flip Y** turn the map and start off.
 Identification does not use the offsets: the chip ID (CWXY) reads its tests as logged.
 On Wafer Map, **Apply OXY** (on by default) adds them; untick it for an older program that logs X and Y already offset.
@@ -77,13 +105,16 @@ They change how parts are identified only when **Check WXY against** is die X/Y.
 
 ## Other trace fields
 
-IDs a test logs for each part, one per row with a name and a test number: **Program version**, **Loadboard ID** (test `5100` by default) and any other ID you add with **+ Add other ID**.
+IDs a test logs for each part, one per row with a name and a test number, each traced only once its **trace** box is ticked (all start unticked): **Program version**, **Loadboard ID** (no test until you set one) and any other ID you add with **+ Add other ID**.
 The first two names are defaults: type another name to use it everywhere, or clear the box for the default.
 Untick **trace** for a test a program does not log; it is then left out of tracing only.
 Each one with a test number can be compared and filtered on: a choice of **Compare by** on Test Explorer (its groups named by it, such as `Loadboard ID 3`), **Color parts by** on Match Part, the ANOVA factor, and **+ Filter** in the side panel.
+A traced field with a test number is also a column of the Lot Summary run table, showing each run's most common value; untick it under **Columns** there to hide it.
 
+With no loadboard test set, parts have no loadboard and Retest Analysis leaves the loadboard column and breakdown out.
 The loadboard is read per file (the most common value), so parts missing it take their file's board, and a file whose board changes is flagged.
 It is the filter field `loadboard`, and a factor in colour-by, ANOVA and Bad Candidate.
+A saved profile from an older build that kept the old default loadboard test `5100` has it cleared once on upgrade.
 
 ## Experiments
 
@@ -203,8 +234,12 @@ Offline, the automatic check stays silent and this section notes in red that the
 - **Axis range** starts at both (adaptive) and also offers within limits or results.
 - **Bars of separate files or lots** start at % of group and **Bars of one lot (sites, CMODs)** start at counts.
   Either can use % of group or counts.
+- **Test results** sets how PTR results are written in tables (values, limits, mean, sigma, min, max and median): **Compact** (the default: 5 significant digits, and an exponent such as `1.23e-9` below 0.001 or from 1,000,000 up), **Plain** (every digit), **Scientific** (always an exponent) or **Metric prefix** (`1.23 n`, `4.56 k`).
+  Whole numbers stay in full, as a result can be a code; counts, yields, percentages and Cpk are not changed.
 - **Show resource monitor in the status bar** is on by default.
   Hiding it also stops its sampling.
+- **Look for other copies of the app when it opens** is on by default.
+  In the desktop app it searches the fixed drives in the background and warns about older, preview or several copies; the resource monitor lists them.
 - **Warn when free falls under** sets a separate threshold from 0 to 50% for CPU, memory, GPU and disk, each starting at 5%.
 
 **Reset to defaults** restores the shared app settings, including part IDs, offsets and label templates.

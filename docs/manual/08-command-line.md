@@ -209,7 +209,7 @@ A part of the request an operation passes over, such as a way to search whose te
 stdf-cypher ops list
 stdf-cypher ops describe find_parts
 stdf-cypher ops run find_parts lot.stdf -s q=W1X2Y0 -s by=part_id,test_xy -s wafer_test=80100 -s x_test=80101 -s y_test=80102
-stdf-cypher ops run abnormal_tests lot.stdf -s inside=false
+stdf-cypher ops run abnormal_tests lot.stdf -s inside=true   # results inside limits only
 stdf-cypher ops run part_history lotA.stdf lotA_retest.stdf -s q=1 -s keys=part_id -s test=1000
 ```
 

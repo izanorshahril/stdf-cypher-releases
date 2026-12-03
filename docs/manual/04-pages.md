@@ -10,7 +10,7 @@ Settings, Pages, removes a page you do not use from the side bar.
 
 ### Home
 
-Home opens files (dialog, drag and drop, recent files or a typed path) and lists the open datasets, each with **Analyse**, **Rename** and **Close**.
+Home opens files (dialog, drag and drop or recent files) and lists the open datasets, each with **Analyse**, **Rename** and **Close**.
 **Close all files** starts fresh; the files on disk are not changed.
 The order of opened files, retest handling and combining files are set here, next to where files are opened.
 By default files open separately, in test start order (file time if missing), with every retest kept.
@@ -43,12 +43,14 @@ Every page that uses one shows its value with a link back here.
 
 Every opened file as one run of its lot, in test order: good, bad, total and yield, the yield of each site and the parts in each hard or soft bin.
 **Columns** picks the MIR fields shown beside them (mode, CMOD, step name, engineering ID, tester, station, program, rev, start and finish by default); Settings, Field names renames them.
-**Sites** starts at Yield % and can show good part counts or hide site columns.
+**Values** switches every number column between % and Count; its hint says what each means.
+Sites show yield % or good parts, bins their share of the run (the fail rate of a fail bin) or their parts, and tests the share of the run's parts that first failed them or the count of those parts.
 **Bins** starts at Hard and can show soft bins or hide bin columns.
 Hard and soft bin headers use HB and SB.
-**Hide HB1 / SB1** hides only bin 1.
-**Bin values** starts at Parts and can show % of run.
-**Show test columns** is off until you confirm the warning about wide tables.
+**Hide HB1 / SB1** is on at first and hides only bin 1.
+**Sites** in Columns shows a column per site, on at first.
+**Tests** in Columns stays off until you confirm the warning about wide tables, and is asked again on each visit.
+**Download CSV** holds the columns and values shown, with each header naming its unit (% or a count).
 Use **Jump to tests** on a lot to reveal its first test column.
 The table and CSV include only test numbers recorded as a first failure on a rejected part.
 Each column counts the rejects whose first failing test had that number.
@@ -115,7 +117,7 @@ Overview and Dashboard remember the switch separately, and changing the dataset 
 Open **Bins** on the hard or soft bin chart to show or hide those bins, with **All**, **None**, and **Hide pass bins**.
 **Bins as** switches between counts and percentages for that chart.
 The bin tables keep every bin.
-To compare unrelated files on one Overview, merge them (Edit, Merge & Export) or use their group's lot result.
+To compare unrelated files on one Overview, merge them (File Tools) or use their group's lot result.
 Instrument alarms and the datalog records (GDR, DTR) are listed with their parts.
 
 ### Test Explorer
@@ -262,11 +264,11 @@ The same physical parts across files, as charts, a parts table and an XLSX workb
   **Most failed test** restores the automatic choice.
 - **Last test only** on a run keeps each part's last test there.
 - Outcomes: recovered, still bad, not retested, never failed. Click one to show only those parts.
-- **Untraced parts** lists the parts without a usable linking ID, including parts that stopped before the ID tests and parts with placeholder IDs such as all zeros.
+- **Untraced parts**, at the bottom of the page, lists the parts without a usable linking ID, including parts that stopped before the ID tests and parts with placeholder IDs such as all zeros.
   The table shows PRR part ID, site, HBin, SBin, result, first failing test, number of tests run and any logged partial ID fields.
   Above each run's table a count line reconciles every part in that run (for example `Run 1: 160 parts = 158 traced + 2 untraced` and `Run 2: 5 parts = 3 failed before + 1 first seen here + 1 untraced`).
   When an earlier run has untraced parts, later untraced parts and parts first seen in the later run show a hint (never a merge) noting that they may be one of the earlier run's untraced parts.
-- **Parts** lists each part's IDs, its outcome and a column per run, R1, R2 and so on, with the part's hard bin in green (pass) or red (fail). Hover a column's name for its file, and a cell for the failing tests, the followed test's value and repeats. The search finds part text, WXY, `W24X111Y146`, `24, 111, 146` or a part ID.
+- **Matched Parts** lists each part's IDs (named by their short names in Settings, such as CWXY and ULT; an ID no part has is left out), its outcome and a column per run, R1, R2 and so on, with the part's hard bin in green (pass) or red (fail). Hover a column's name for its file, and a cell for the failing tests, the followed test's value and repeats. The search finds part text, WXY, `W24X111Y146`, `24, 111, 146` or a part ID.
 - **Columns** above Parts adds each run's **Part ID**, **HBin**, **Site**, **1st fail** and **Last fail**, as the workbook lists them.
   They start off, since the bin chips already tell how a part did.
 - The workbook export beside the search of Parts writes the part trace report below.
@@ -292,6 +294,17 @@ The workbook has an ID audit sheet and a Summary sheet.
 
 The pages of Investigate are experimental for now: they are under the **Experimental** switch until they are checked on more real files.
 
+### Alarms
+
+Instrument alarms and the other records of a file (datalog text and generic data), each with the parts it belongs to: the part of the site it names, or every part being tested when it names no site ("all parts being tested (N)").
+A record written between parts has **No linked part**.
+**Alarms** shows the alarm records and **All records** every record; **Group by** counts them by alarm ID, instrument or pin, test, site, part or record, and a click on a group shows its records.
+An alarm belongs to a part, during a test, on a pin; a test shown as **≈** is inferred: the alarm was logged on a measurement or suite, and the test is its first.
+Click a record to see the records written around it and its part's results.
+Tick records and choose **Mark selected**, or **Mark shown** for the parts of every record found (at most 50 marked parts in all), to see them crossed on the charts; **Use as filter** keeps those parts on every page.
+Right-click a record to show its part on another page, and from a marked part's menu choose **Show this part in > Alarms** to see that part's records here.
+Overview shows how many alarms a file has, with **Open Alarms**.
+
 ### Kill & Catch
 
 Parts that fail a test in a later run (caught), traced back to an earlier run of the same parts: which earlier test could have killed them?
@@ -300,14 +313,15 @@ Parts that fail a test in a later run (caught), traced back to an earlier run of
 - **Left**: the later run's tests, the most failed first, and the chart of the catch test, caught parts against the others. The page opens on the test most parts fail; click another test to change it.
 - **Right**: the earlier run's tests, ranked by how well they set the caught parts apart from the other parts that link to both runs (rank AUC, the shift in robust sigma, the share beyond 3 sigma, and how many already failed). The best one is shown on the chart, the caught parts' earlier values against the others'; click another test to see it.
 - Parts are linked by the ID of **Part identification** (Settings) that links the most parts, of those that name one physical part in every file: wafer, X, Y from tests and part text (part IDs and X/Y restart in every file, so they do not link runs).
-- When caught parts in the later run cannot be traced to the earlier run (either they have no linking ID or they are first seen in the later run), **Untraced earlier-run candidates** lists the earlier run's untraced parts and ranks the earlier run's tests on them with the Abnormal Test scoring so you can see which earlier test could have killed them.
-  The section states plainly that these are candidates, not traced parts, and shows how many candidates exist against how many unlinked caught parts.
+- When caught parts in the later run cannot be traced to the earlier run (either they have no linking ID or they are first seen in the later run), **Earlier-run candidates** lists the earlier run's untraced parts and ranks the earlier run's tests on them with the Abnormal Test scoring so you can see which earlier test could have killed them.
+  When the runs link and a caught part has no ID, the earlier parts with an ID that matched no later part are candidates too: a part damaged after its ID tests can fail before them in the later run. **Kind** tells the two apart, and **Include earlier parts that passed** (beside the run pickers, on by default) decides whether earlier parts that passed can be candidates.
+  The section states plainly that these are candidates, not traced parts, and shows how many candidates of each kind exist against how many unlinked caught parts.
   Select a test in the candidate ranking to chart the untraced candidates against the other parts in the earlier run.
 - When too few caught parts can be linked, for example because they failed in the later run before the tests that hold their ID, the ranking is a **guess**: the earlier tests that flag about as many parts (failed, alarm, or beyond 4 robust sigma) as were caught. The page says so.
 - When no test separates the parts, or none flags about as many, the Kill ranking and charts clear and a warning says why.
 
 The part filter of the side panel applies to both runs.
-Both runs use the same chart cards as Test Explorer.
+Both runs use the same chart cards as Test Explorer, two per side (a histogram above a trend), so the screen holds four; each card's kind can be changed.
 Right-click a point on either trend to mark its part, or choose **Mark** beside an untraced candidate.
 
 ### Drift Report
@@ -334,17 +348,41 @@ The part filter applies; the population does not, because the yield check needs 
 
 ### Records
 
-Every STDF record of the dataset by type, paged.
+Every STDF record of the dataset: the file map at the top draws how the file is built, and the table under it lists the records by type, paged.
+A record opens from either: pick it in the map, or pick its type in **Record type** and click its row.
 PRR opens as the part table (part text, alarms and first fail, with the part filter applied); click a part for its results and its raw PIR to PRR records.
 **PRR as** switches to raw fields.
 **Rows per page** starts at 200 and offers 100, 500 or 1,000.
 For a combined dataset, **File** picks which source file to read.
 PTR, MPR, FTR, STR and TSR can be filtered by test number.
+Records inside a part (PIR, PTR, MPR, FTR, STR and PRR) show its **part #** and **part ID** first.
+**Part** lists only one part's records: `#12` is part #12 of the part table, other text a part ID (the first part with it), and typing suggests parts by ID, X/Y, part text or WXY as on Datalog; the arrows step to the previous or next part, and **All** lists every part again.
+Click a record for its part's results, or to list only that part's records.
 Unknown records are listed by type and subtype, such as `UNKNOWN 180/10`, with a hex preview.
+
+**File map.** How the current file is built, drawn from your own data.
+**Hide file map** shrinks the page to the table; **Show file map** brings it back.
+The file shows as a row of blocks in file order, each as wide as its share of the file's bytes: setup records (FAR, ATR, MIR, SDR and the pin maps), wafers (WIR, WRR, WCR), part blocks (PIR, the test records, PRR), summaries (TSR, HBR, SBR, PCR), the end (MRR), notes (DTR, GDR) and private or unknown records.
+**2D** and **3D** switch between flat bars and blocks.
+The bar under the blocks is the file order: each wafer and each run of touchdowns is one segment.
+Click a block for what it holds, its record types with counts and bytes, and a fact from the file, such as the first failing part or the bin with the most parts.
+Click a record type in that list to show its records in the table; the block of the type the table shows is marked.
+A touchdown here is the parts tested at the same time: the parts open between a PIR with no part open and the PRR that closes the last of them.
+Zoom in a step at a time; the line above the blocks goes back.
+**Part blocks** offers the first part, the first failing part and the largest part block, or any part by its # in the part table.
+Zooming into a part sets the table's **Part** box to it, and a part picked in the **Part** box or the part table zooms the map to it; **Whole file** lists every part again.
+A part shows its records from PIR to PRR, records of one type in a row as one block; a block with a failing test is drawn in the fail colour.
+Click a record in the map, or a row of the table, to see its fields (a table row's JSON is under **Raw JSON**): each field is a block as wide as its bytes, and the record's bytes show as hex, 16 to a row, coloured by field.
+Click a field or a byte for the field's type, offset, length, value and meaning; fields a record leaves out at its end are listed, since STDF lets a record stop early.
+**Previous record** and **Next record** step through the file.
+Byte offsets count in the STDF the app reads: after unpacking a compressed file, and in the STDF an event data log is turned into.
+With AI turned on, **Ask Chipper** asks Chipper to explain the record type; the question names the record type and its field names, no values from the file.
+Without AI, the explanations shown are built in.
 
 ### Datalog
 
 The results of the parts and tests you pick, with their limits, as text or CSV; a page of its own under Data.
+In the text, each part also lists the datalog records (DTR, GDR) that belong to it: the part of the site a record names, or every part being tested when it was written; an alarm shows the test it names.
 **Match by** picks the IDs the search looks in, in the order PID, CWXY, ULT, TWXY, PXY (the short names of Settings, Part identification); PID, CWXY and ULT are on at first.
 Type a part ID, a chip ID (`W24X111Y146`, `24, 111, 146`, or part of it: `Y146`, `X111 Y146`, `W24 Y146`), part text, a WXY code or PRR X/Y (`3,-2`, `W01 3,-2`), and click a match to add the part; or paste a list.
 The first three matches show under the box; with more, **Show all matches…** under them lists them all.
@@ -353,7 +391,7 @@ Give each part a mark and set the order with the arrows.
 Pick tests the same way; a test a part lacks prints as N/A.
 Save as readable text (one block per part), CSV with one row per part, or CSV with one row per result.
 
-### Edit, Merge & Export
+### File Tools
 
 Three tabs for working with files: **Edit & Trim**, **Merge, Split & Export**, and **Match Part**.
 The source file is never changed.
@@ -465,7 +503,7 @@ The tests where one part reads off from the other parts, or one site from the ot
 - A part is off past **Part off at, σ** (2.5 by default), a site past **Site off at, σ** (1.5), and both only when the gap is at least **Least gap, % of limits** (1%) of the limit range, so a tight test does not flag a wobble no one would see.
   A test without both limits takes the gap as a % of its median, or of the spread of its values when the median is 0.
 
-**Within the limits only** (on by default) takes only the results inside the limits that apply to each part, so the page finds passing parts that read a bit off rather than the parts the tester already failed; turn it off to see every result.
+**Within the limits only** (off by default) takes only the results inside the limits that apply to each part, so the page finds passing parts that read a bit off rather than the parts the tester already failed; left off, every result counts.
 **Defaults** restores the four thresholds and the limits-only choice.
 The tests list shows, for each test, the **Odd part ID** and **Its site**, and the **Odd site**; filter **Its site** with `=7` for the tests whose odd part is on site 7.
 It puts flagged tests first (**Flag**: PART, SITE or both) and shows only those at first; its filter under Flag shows them all.
