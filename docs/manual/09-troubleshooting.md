@@ -22,16 +22,16 @@ Start the app again.
 Read the message: it is often the part filter. Clear the filter and try again. Other pages keep working.
 
 **A page is missing from the side bar.**
-It may be off in Settings, Pages, or experimental with the Experimental box off.
+It may be off in Settings, Pages.
 
 **A wafer map is empty or shifted.**
-The file may not log PRR X/Y; set the wafer, X and Y tests and offsets in Settings, Die coordinates from tests.
+The file may not log PRR X/Y; set the wafer, X and Y tests and offsets in Settings, Part identification, Die coordinates from tests.
 
 **Parts are not matched across files.**
 Check the IDs in Settings, Part identification, and the ID pickers on the page. Part IDs and X/Y restart in every file, so part text or wafer, X, Y match best.
 
 **A file opened but has fewer parts than expected.**
-A file cut off inside a part keeps that part without a bin; the Overview counts them as **Cut off**.
+A file cut off inside a part keeps that part without a bin; Yield counts them as **Cut off**.
 
 **The app is slow on a large file.**
 Raise the threads in Settings, Opening files (0 uses every core). The status bar's resource monitor shows what the app uses.

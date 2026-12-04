@@ -1,6 +1,6 @@
 # Look and themes
 
-Pick a theme at the bottom of the side bar, from the right-click menu, or on Settings, Look.
+Pick a theme at the bottom of the side bar, from the right-click menu, or on Settings, Appearance.
 Each theme in the side bar's and the right-click menu's list shows its colours beside its name, so you can compare them without trying each one.
 The half-circle button switches light and dark for every theme.
 
@@ -21,9 +21,9 @@ Each theme keeps its own light or dark mode and accent: change them while a them
 WorkLife was called Workaholic and WorkHeart Struggling; a choice kept from then still finds them.
 The Industry and Chillax themes are gone: a copy that used one starts in WorkLife.
 
-## Look settings
+## Appearance settings
 
-Settings, Look changes any part of the theme.
+Settings, Appearance changes any part of the theme.
 Whatever you leave alone follows the theme, and every page changes at once.
 **Reset the look to the theme's** goes back to the theme's own look, mode and accent.
 
@@ -75,8 +75,9 @@ Layer colours are kept with the chart settings, so they survive a restart.
 
 Each is a preset or one to three colours of your own, and a stop can be clear.
 
-### Shaded cells and rules
+### Conditioning
 
+The rules that colour table cells are in Settings, Formatting, Conditioning.
 Cpk, yield % and bad parts or bin % each have a bad and a warning threshold, and optionally a good one.
 A cell past a threshold pops in the fail or warning colour.
 
@@ -87,4 +88,4 @@ A cell past a threshold pops in the fail or warning colour.
 | Rule colours only | Only cells past a threshold are coloured; the rest stay plain. |
 | Off | No shading. |
 
-Test Explorer's Cpk column, the Overview's fail pareto and bin tables, the Site Map's values, the Lot Summary's yields and fail-bin shares, and the Drift Report's defaults use these rules.
+Test's Cpk column, the Bin page's fail pareto and bin tables, the Site page's values, Summary's yields and fail-bin shares, and the Drift Report's defaults use these rules.

@@ -2,6 +2,38 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.13: Yield, Bin and Test pages with Compare (2026-12-04)
+
+### Added
+- **Yield, Bin and Test pages** replace Overview, Test Explorer and Compare. Each has a **This file** and a **Compare** side on one switch. Compare opens by itself when a lot's first pass and its retest are open, and a side you pick is kept.
+- **Yield, Compare**: each run is its own yield trend line (a retest is dotted and never shares its first pass's line), and each entry's yield against the reference.
+- **Bin, Compare**: bin shares and their changes between files or groups.
+- **Layers** on Compare: one chip per entry to hide it, show it alone or make it the reference.
+- **Split by site** on Yield, Bin and Test Compare: each entry per test site (D1·S3, or D1·H2S3 with more than one head), drawn as lines, one chart per site or a grid as the count grows.
+- **Click a chart to filter its table**: a click filters the first matching table under the chart, with a **From chart** chip to clear it.
+- **Progress bar while files load**, with the stage, percent and elapsed time.
+- **Axis range switch** on chart headers: adaptive, within results or within limits. Adaptive widens to take in far limits.
+- **LL / UL** in the stats card.
+- **Lot details per dataset**: **Edit** on each file on Home, and a choice of which details show as a file's hint.
+- **Delete all** redundant copies in the resource monitor.
+- `synthetic-sample --heads N` writes sample data with several test heads.
+
+### Changed
+- Overview is gone; Lot Summary is now **Summary**, Site Map **Site** and Wafer Map **Wafer**. Chipper, Drift Report and Kill & Catch are no longer experimental and the Experimental switch is gone; Match Part moves to Experimental.
+- Files grouped without a lot result are counted as a lot with Summary's rules (a part counts at its last run), so Compare yields, bins and tests agree with Summary.
+- Settings: Look is **Appearance**, with a **Formatting** section (Numbering, Conditioning). Chart and status bar options move onto each chart. Resource monitor has its own section. AI is **AI mode**, with connection details in their own dialog.
+- The number format applies to chart axes and limit labels.
+- Chart switches narrow to one button, then hide, on narrow cards. Opacity applies to its own chart unless ticked for all. Trend lines start at the thinnest width.
+- Renaming a file shows the new name everywhere.
+- Partial wafers are drawn at the scale of full ones.
+- Touchdown ticks moved onto Records, Edit & Trim and Part Trail; the file map on Records drives the record table.
+
+### Fixed
+- An entry with no parts left shows "no parts" instead of a 0% yield.
+- The same site number on two test heads is counted as two sites.
+- Refreshing a page (a filter, scope, dataset or rename) keeps the side it is on.
+- The Recycle Bin prompt belongs to the app window, and a hard link to the running app is no longer listed as a copy.
+
 ## v0.4.12: Housekeeping, compact Lot Summary, file map (2026-12-03)
 
 ### Added

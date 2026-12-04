@@ -13,19 +13,20 @@ The `--threads` option and the `STDF_CYPHER_THREADS` variable set the same thing
 
 **Build the lot result of a file group that follows the recipe** (on by default) adds a group's lot result by itself (see [Files and datasets](03-files.md#lot-results)).
 
+## Field names
+
+What the MIR fields are called in Summary, the lot recipe and Lot details: type a name in the box under the MIR's own (OPER_FRQ, ENG_ID, ...), or leave it empty for the app's.
+The lot recipe shows each field by this name only.
+
 ## Lot recipe
 
 The MIR fields runs must share to belong to one lot: lot, step, flow and program by default.
 Tick at least one of lot, sublot, product, program, rev, step, step name, flow, temp, tester, tester type, engineering ID and operator.
-The **Default: lot, step, flow and program** button restores that set.
-Lot Summary puts such runs in one table, and a Files group gets one lot result for them.
+**Default** restores that set; **Uncheck all** clears the boxes so you can tick a new set, which is saved once one field is ticked.
+Summary puts such runs in one table, and a Files group gets one lot result for them.
 A site that keeps the step's name in OPER_FRQ can match by lot, program and step name instead.
 Engineering runs (MODE_COD E) are left out either way.
 A change builds the lot results again.
-
-## Field names
-
-What the MIR fields are called in Lot Summary, the lot recipe and Lot details: type a name beside the MIR's own (OPER_FRQ, ENG_ID, ...), or leave it empty for the app's.
 
 ## Part identification
 
@@ -42,10 +43,10 @@ Drag a row by its grip or use its up and down buttons to change the order.
 
 The first one a file has is the default on pages that match by one ID.
 Change the order with the arrows; the test numbers are set in the list.
-Leave a test blank if the program does not log it, or untick **trace** to leave it out of tracing only.
+Leave a test blank if the program does not log it, or untick **trace** to leave it out of tracing only; an ID not in use says **test blank** or **trace off**.
 **Ignore the identification tests in analytics** keeps them out of rankings, signatures and first-fail picks and is on by default.
 
-**Check WXY against** starts at the raw wafer, X and Y tests and can use die X and Y instead.
+The WXY test is checked against the raw wafer, X and Y tests as logged.
 The wafer, X and Y tests share one **trace** box (ticked by default); the WXY test's box starts unticked.
 Its digits read as wafer, then X and Y padded to three digits: `17113138` is wafer 17, X 113, Y 138.
 
@@ -56,12 +57,13 @@ When it is off, each row still shows its part count, and the order is never chan
 When ticked, the IDs the file has come first, the most parts first, and the chip ID, the part text and the WXY code stay above PRR part ID and PRR X/Y, which every part carries but which repeat across files and wafers.
 Moving an ID by hand switches the sort off, so the order you set stays.
 
-Each test box names the test it stands for in the current file as you type, for example `80101 DIE_X_RAW`, or says the test is not in this file.
+Each test box but the wafer, X and Y boxes names the test it stands for in the current file as you type, for example `80149 CHIP_WXY`, or says the test is not in this file.
 The box also drops down the file's tests by number with their names.
 A number shared by several tests shows how many; the first one is used.
 
 ### Find tests by name
 
+At the top of Part identification; its hint icon sums up how names match.
 When Settings opens with a file, it looks for the wafer, X and Y tests, the X and Y offset tests and the WXY test by their names.
 Wafer, X and Y are tests whose names carry the **ID word** and the axis, such as `CHIP_ID_X`, `ID X`, `IDX`, `ECID_X`, `CHIPID_Y` or `WAFER_ID`.
 The ID word may end a longer word (`ECID`), but a word that only starts with it (`IDDQ`) does not count.
@@ -84,6 +86,18 @@ ULT (PRR part text), PID (PRR part ID), TWXY (the WXY code from one test), CWXY 
 To rename one, type in the small box before the ID in the list above, for example CID for CWXY (the wafer, X, Y row has a box for CWXY and one for DXY; OXY sits beside Offsets from); leave the box blank for the default.
 Two IDs cannot share a name, in any letter case.
 
+### Die coordinates from tests
+
+Under the ID list in Part identification.
+The X and Y offset tests (defaults `80103` and `80104`) added to the X and Y tests rebuild die X and Y for Wafer, Bad Candidate and the Datalog.
+**Offset** starts at addition and can subtract instead.
+The two offset tests share one **trace** box.
+**flip X** and **flip Y** turn the map and start off.
+Identification does not use the offsets: the chip ID (CWXY) reads its tests as logged.
+On Wafer, **Apply OXY** (on by default) adds them; untick it for an older program that logs X and Y already offset.
+**Offsets from** takes fixed numbers instead of tests, for a device whose program does not log the offsets, or logs them wrong: type the X and Y offset, the same for every part (for example 12 and -3).
+Each choice keeps its own values, so switching back restores the offset tests.
+
 ## Labels
 
 How wafer, X, Y and a test are written on the pages, in XLSX workbooks and in CSV files.
@@ -91,59 +105,57 @@ Fill in what goes before, between and after each field, or type the template dir
 A check under it says what is wrong, and examples show the result and whether it reads back.
 An empty template is the default.
 
-## Die coordinates from tests
-
-The X and Y offset tests (defaults `80103` and `80104`) added to the X and Y tests rebuild die X and Y for Wafer Map, Bad Candidate and the Datalog.
-**Offset** starts at addition and can subtract instead.
-The two offset tests share one **trace** box.
-**flip X** and **flip Y** turn the map and start off.
-Identification does not use the offsets: the chip ID (CWXY) reads its tests as logged.
-On Wafer Map, **Apply OXY** (on by default) adds them; untick it for an older program that logs X and Y already offset.
-**Offsets from** takes fixed numbers instead of tests, for a device whose program does not log the offsets, or logs them wrong: type the X and Y offset, the same for every part (for example 12 and -3).
-Each choice keeps its own values, so switching back restores the offset tests.
-They change how parts are identified only when **Check WXY against** is die X/Y.
-
 ## Other trace fields
 
 IDs a test logs for each part, one per row with a name and a test number, each traced only once its **trace** box is ticked (all start unticked): **Program version**, **Loadboard ID** (no test until you set one) and any other ID you add with **+ Add other ID**.
 The first two names are defaults: type another name to use it everywhere, or clear the box for the default.
 Untick **trace** for a test a program does not log; it is then left out of tracing only.
-Each one with a test number can be compared and filtered on: a choice of **Compare by** on Test Explorer (its groups named by it, such as `Loadboard ID 3`), **Color parts by** on Match Part, the ANOVA factor, and **+ Filter** in the side panel.
-A traced field with a test number is also a column of the Lot Summary run table, showing each run's most common value; untick it under **Columns** there to hide it.
+Each one with a test number can be compared and filtered on: a choice of **Compare by** on Test, This file (its groups named by it, such as `Loadboard ID 3`), **Color parts by** on Match Part, the ANOVA factor, and **+ Filter** in the side panel.
+A traced field with a test number is also a column of the Summary run table, showing each run's most common value; untick it under **Columns** there to hide it.
 
 With no loadboard test set, parts have no loadboard and Retest Analysis leaves the loadboard column and breakdown out.
 The loadboard is read per file (the most common value), so parts missing it take their file's board, and a file whose board changes is flagged.
 It is the filter field `loadboard`, and a factor in colour-by, ANOVA and Bad Candidate.
 A saved profile from an older build that kept the old default loadboard test `5100` has it cleared once on upgrade.
 
-## Experiments
-
-Touchdown and loop per part, estimated from the file (off by default).
-Touchdown numbers start at 1 by default and can start at 0.
-Loops are counted by whichever repeats more by default, or you can choose part ID, part text or no loops.
-Records then shows a touchdown summary and two columns, and Edit & Trim can select by touchdown.
-The estimate is not validated on real tester files.
-
 ## Pages
 
 Untick a page or tab to remove it from the side bar.
 Pages that depend on it leave with it, and Home, Help and Settings are always available.
 
-## Experimental features
+## Appearance
 
-**Experimental features on** is the same switch as the **Experimental** box in the side bar and starts on.
-All listed experimental pages and side-panel widgets follow it by default.
-Untick a listed item to let it stay on when Experimental is off, subject to the Pages settings.
+Theme, mode, type, accent, effects, chart colours and gradients (see [Look and themes](06-look.md)).
 
-## Look
+## Formatting
 
-Theme, mode, type, accent, effects, chart colours, gradients and shaded cells (see [Look and themes](06-look.md)).
+### Numbering
 
-## AI
+**Test results** sets how PTR results are written in tables (values, limits, mean, sigma, min, max and median) and on chart value axes and limit labels: **Compact** (the default: 5 significant digits, and an exponent such as `1.23e-9` below 0.001 or from 1,000,000 up), **Plain** (every digit), **Scientific** (always an exponent) or **Metric prefix** (`1.23 n`, `4.56 k`).
+Whole numbers stay in full, as a result can be a code; counts, yields, percentages and Cpk are not changed.
+**Numbers** in the header menu (right-click) of a result column in any table sets the same choice.
 
-Experimental AI starts off.
-Choose an API or command-line provider in Settings, AI.
-For an API provider, enter the **API address** and **API key** before selecting a model.
+### Conditioning
+
+The bad, warning and good thresholds of Cpk, yield % and bad parts or bin %, and how cells are shaded (see [Look and themes](06-look.md)).
+
+The axis range and the bars as % of group or counts are set on each chart, in its settings button.
+
+## Resource monitor
+
+The monitor at the right of the status bar is always shown (see [Layout](02-layout.md)).
+
+- **Look for other copies of the app when it opens** is on by default.
+  In the desktop app it searches the fixed drives in the background and warns about older, preview or several copies; the resource monitor lists them.
+- **Warn when free falls under** sets a separate threshold from 0 to 50% for CPU, memory, GPU and disk, each starting at 5%.
+
+## AI mode
+
+AI starts off.
+Choose an API or command-line provider in Settings, AI mode.
+For an API provider, **Edit connection…** opens a window for the **API address**, the **API key**, the proxy route and, for signed requests, the headers; enter them and **Save** before selecting a model.
+The section itself shows only whether an address is set and a key is stored, so they are not on show whenever Settings is open.
+For GitHub Copilot, the optional access token is entered in the same window.
 **Turn on AI** accepts the agreement for the provider and address or program shown and enables Chipper's **Ask** box and app changes together.
 **Turn off AI** withdraws the agreement.
 A signed-in command-line provider can be picked and turned on without a separate **Save**.
@@ -189,7 +201,7 @@ If the version is older or cannot be verified, update the CLI before trying agai
 It runs with an empty settings folder (`COPILOT_HOME`) that is removed after the run, so the tool skips your custom settings and hooks.
 The run disables automatic updates and session synchronisation.
 To sign in, run `gh auth login` in a terminal and use the same GitHub account that has Copilot access.
-Then select **Load the models** in Settings, AI to refresh sign-in and the model list.
+Then select **Load the models** in Settings, AI mode to refresh sign-in and the model list.
 As an optional alternative, paste a fine-grained personal access token with the **Copilot Requests** permission into **Access token**, select **Save**, then **Turn on AI** to authorize the selected CLI build and check sign-in.
 The app keeps that token in Windows Credential Manager and passes it only to the agreed Copilot CLI session.
 **Forget the token** deletes it and turns AI off.
@@ -228,19 +240,6 @@ When a newer version is out, a prompt offers the download page, **Later** or **D
 **Download page** opens the public releases page.
 **Ask me when a new version is out** turns the prompts back on after Don't ask again.
 Offline, the automatic check stays silent and this section notes in red that the last check failed; **Check now** says why.
-
-## Charts and status bar
-
-- **Axis range** starts at both (adaptive) and also offers within limits or results.
-- **Bars of separate files or lots** start at % of group and **Bars of one lot (sites, CMODs)** start at counts.
-  Either can use % of group or counts.
-- **Test results** sets how PTR results are written in tables (values, limits, mean, sigma, min, max and median): **Compact** (the default: 5 significant digits, and an exponent such as `1.23e-9` below 0.001 or from 1,000,000 up), **Plain** (every digit), **Scientific** (always an exponent) or **Metric prefix** (`1.23 n`, `4.56 k`).
-  Whole numbers stay in full, as a result can be a code; counts, yields, percentages and Cpk are not changed.
-- **Show resource monitor in the status bar** is on by default.
-  Hiding it also stops its sampling.
-- **Look for other copies of the app when it opens** is on by default.
-  In the desktop app it searches the fixed drives in the background and warns about older, preview or several copies; the resource monitor lists them.
-- **Warn when free falls under** sets a separate threshold from 0 to 50% for CPU, memory, GPU and disk, each starting at 5%.
 
 **Reset to defaults** restores the shared app settings, including part IDs, offsets and label templates.
 The loading-thread setting, chart options, theme and AI settings have their own controls.

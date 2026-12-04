@@ -30,7 +30,7 @@ A folder opens every STDF file in it and its subfolders; other files are skipped
 A file that is already open is not opened again.
 
 A file cut off inside a part keeps that part, with its results but no bin and no pass or fail verdict.
-The Overview shows a **Cut off** count, so a lost PRR is never silent.
+Yield shows a **Cut off** count, so a lost PRR is never silent.
 
 ## Try it without data
 
@@ -45,8 +45,8 @@ You can make more with `stdf-cypher synthetic-sample` (see [Command line](08-com
 ## A first look
 
 1. Open a file. Home lists it under **Open datasets** and offers **Next steps**.
-2. Open **Lot Summary** for the runs and yields, or **Overview** for bins and fail pareto.
-3. Click a test in the fail pareto to open it in **Test Explorer**.
+2. Open **Summary** for the runs and yields, **Yield** for the yield trend, or **Bin** for bins and fail pareto.
+3. Click a test in the fail pareto to open it on **Test**.
 4. Use **+ Filter** at the top of the side panel to add a filter such as `site in (1,2)`.
 
 ## Several windows

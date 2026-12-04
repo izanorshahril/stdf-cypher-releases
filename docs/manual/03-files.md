@@ -3,6 +3,9 @@
 A **dataset** is what the pages work on: one STDF file, or several files combined.
 Files chooses the active one; the top of the side panel names it.
 
+While files open, a bar shows how much of them is read: the file, whether it is being unpacked (a `.gz`, `.bz2` or `.zip` file) or read, the percent and size, the time so far and, for several files, which one.
+Once every byte is read, the bar stays full while the dataset is built.
+
 ## File pane
 
 The **File** group in the side bar lists the open datasets.
@@ -29,9 +32,11 @@ Your order lasts while the app window is open.
 - With two or more selected, a bar above the list offers **Compare** and **Merge into one dataset**; **…** adds **Group them**, **Close** and **Clear the selection**, and so does a right click on any selected dataset.
 - Compare takes the selection as its entries, in the order they were picked.
 
-Under each name is a short details line: parts (`1.4K` is about 1,400), lot, CMOD, program and test step.
-The narrower the side bar, the fewer of them it shows; parts and lot always stay.
-Hover a dataset for all of them, with the mode and the full part count.
+Under each name is a short details line: by default lot, step name, CMOD, yield and parts (`1.4K` is about 1,400).
+**Details** above the list picks the fields it shows (any MIR field the lot recipe offers, test step, program, CMOD, mode, yield and parts); the tooltip shows them in full.
+**Default** goes back to the five, and **Clear all** shows none.
+The narrower the side bar, the fewer of them it shows; the first two always stay.
+Hover a dataset for all of them in full.
 
 The filter box matches file names, paths, lots, steps and group names.
 Up to five recent files and five recent folders can be opened again from here, or forgotten from their right-click menu.
@@ -69,10 +74,10 @@ Engineering runs (MODE_COD E) are left out.
 
 - Pass 1 is the first run (T) with its continuations (C); each retest of rejects (F) starts the next pass; a 100% retest (R) starts the count over.
 - Every good part of every pass is kept.
-- A bad part in a bin that is not retested (**Bins not retested** on Lot Summary) is kept from whichever pass.
+- A bad part in a bin that is not retested (**Bins not retested** on Summary) is kept from whichever pass.
 - Every other bad part is kept from the last pass only, because the earlier ones went on to a retest.
 
-These are the parts the Lot Summary counts as the lot's final result, so its yield matches.
+These are the parts the Summary counts as the lot's final result, so its yield matches.
 The runs stay open on their own.
 The lot result is built when the group first matches, and built again when a run is added to the group; **Build the lot result** in the group's right-click menu builds it again; the menu offers it only for a group with two runs or more that the recipe can combine.
 Closing a run closes its lot result.
@@ -81,9 +86,9 @@ Settings, Opening files, turns the automatic build off.
 ## Lot details
 
 A file with a missing or wrong lot, step, program, CMOD or mode in its MIR can still join its lot.
-**Lot details** on Home lists every open file with these five values: each box starts with the file's own value, which you can select and copy, and a value you change replaces it in the app (the box is outlined; empty it or use **Reset** for the file's own again).
-The STDF file is not changed, but every page reads the new values: Overview, Lot Summary, the File pane, merging and the part filter (`lot = ...`).
-**Edit lot details** in a dataset's right-click menu opens Home at that file.
+The **Edit** button of a dataset (on its row in the Files list, shown on hover, and on its card on Home) opens **Lot details** for its files with these five values: each box starts with the file's own value, which you can select and copy, and a value you change replaces it in the app (the box is outlined; empty it or use **Reset** for the file's own again).
+The STDF file is not changed, but every page reads the new values: Yield, Summary, the File pane, merging and the part filter (`lot = ...`).
+**Edit lot details** in a dataset's right-click menu opens the same.
 After a change, a lot result the change undoes (a CMOD changed, say) is built again.
 While an analysis is still reading the file, saving waits a few seconds and then says so, with nothing changed; save again when it finishes.
 Another app window uses the new values for files it opens after the change.
@@ -102,7 +107,9 @@ Part Trace starts with the runs from Compare, which follows the File list in aut
 ## Renaming
 
 The pencil button next to the Dataset picker, or *Rename* on Home or in the File pane, renames a dataset.
-The name is used in Compare, Match Part and chart titles; the file on disk keeps its name.
+The new name shows wherever the app names the dataset or its file: the File pane, chart titles and legends, Compare, Match Part, Summary, lot results built from it, the Drift Report and exported tables.
+The file on disk keeps its name, and so do the recent files on Home.
+Renaming a dataset of several files names the dataset only; each file in it keeps its own name.
 
 ## Closing
 

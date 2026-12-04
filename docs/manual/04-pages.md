@@ -15,7 +15,7 @@ Home opens files (dialog, drag and drop or recent files) and lists the open data
 The order of opened files, retest handling and combining files are set here, next to where files are opened.
 By default files open separately, in test start order (file time if missing), with every retest kept.
 Choose file name or as given for the order, keep only the first or last test of each part, or combine the files you open into one dataset.
-**Lot details** sets the lot, test step, program, CMOD and mode the app reads for each open file (see [Files and datasets](03-files.md#lot-details)).
+Each dataset card has **Edit**, for the lot, test step, program, CMOD and mode the app reads for its files (see [Files and datasets](03-files.md#lot-details)).
 **Next steps** offers a few pages that fit what is open.
 Opening files from Home keeps you on Home.
 
@@ -39,7 +39,7 @@ Every page that uses one shows its value with a link back here.
 
 ## Explore
 
-### Lot Summary
+### Summary
 
 Every opened file as one run of its lot, in test order: good, bad, total and yield, the yield of each site and the parts in each hard or soft bin.
 **Columns** picks the MIR fields shown beside them (mode, CMOD, step name, engineering ID, tester, station, program, rev, start and finish by default); Settings, Field names renames them.
@@ -79,7 +79,8 @@ The table downloads as CSV.
 ### Dashboard
 
 Experimental.
-The file at a glance, made from its data: the key numbers, the hard bins, yield by site (soft bins with one site), the tests that fail the most parts, the wafer map when the parts have X/Y, yield by wafer and by file when there are several, and histograms of the two tests that fail most (the identity tests of Settings left out).
+The file at a glance, made from its data: the key numbers, the hard bins, yield by site (soft bins with one site), the tests that fail the most parts, yield by wafer and by file when there are several, and histograms of the two tests that fail most (the identity tests of Settings left out).
+The stacked bin map (Hard-bin wafer map) is on the Bin page; add it here as a widget when you want it.
 **Add widget** adds one more from the list.
 Use its drag handle or arrows to move it.
 Up and down move toward the nearest widget in the previous or next row, and unavailable directions are disabled.
@@ -95,41 +96,117 @@ Once changed, the dashboard is yours and is used for every file; **Back to autom
 A widget the file cannot show (a test it lacks, yield by wafer with one wafer) is listed above the widgets.
 **Copy spec** copies the dashboard as JSON, and **Paste spec…** uses one: the same spec `stdf-cypher ops run dashboard_view` draws (docs/dev/CLI.md).
 
-### Overview
+### Yield
 
-KPIs, the hard and soft bin Pareto, the Fail Pareto by test, yield by site, wafer and file, a stacked bin map, the Tests table and the bins.
-On a single file, Yield trend and the hard and soft bin trends show rates in consecutive windows in part order.
-Each bin trend shows up to five of the most frequent bins.
+The yield of the open file, and of the files you compare, on one page with a switch: **This file** or **Compare (N)**.
+**Compare** is greyed out until two files are open and says how many entries it compares.
+**Compare** opens by itself when the runs of a lot (a first pass and its retest) are open together; once you pick **This file** or **Compare**, the page keeps your pick until what is compared changes.
+The side panel's part filter applies on both sides, and Compare remembers **Split by site** and hidden layers when you switch away.
+Each side restores its scroll position when you return to the same results.
+
+### Yield, this file
+
+The file's facts (parts, yield, cut-off parts, tests, wafers, sites, retests, lot and program), one yield chart, the source files and the alarms.
+When the part filter leaves no parts, Yield shows **no parts**.
+The chart opens on **Yield trend**: the yield in consecutive windows of parts in test order.
+A dataset of several files (a lot result, a merged file) has one line per file, each over its own parts, so a first pass and its retest are two lines.
+Its picker has the other yield charts, **Yield by site**, **Yield by wafer** and **Yield by file**; the one you pick stays.
+Yield by wafer and by file have their own **Compare by**.
+The Source files table lists each file by name, with its lot, sublot, product, program, node, step, temperature and byte order.
+When the Alarms page is on, a line says how many alarm records the file has, with **Open Alarms**; otherwise instrument alarms and the datalog records (GDR, DTR) are listed here with their parts.
+The old address `#overview` opens this tab.
+
+### Yield, compare files
+
+The files or groups you compare, tagged D1, D2… as on Test, Compare; D1 is the reference.
+Choose them in Files (**Compare**, **Add to compare**) or on Test, Compare; the part filter of the side panel applies to every entry.
+The switch moves to **Compare** by itself when a lot's first pass and its retest (a run whose CMOD is F, or with no CMOD a retest code, or set as a retest in Summary) are open together.
+- **Layers**: one chip per entry in its chart colour; click it to hide or show the entry in the charts, ◎ to show it alone, ☆ to make it the reference. Hidden entries keep their tag and colour, and the tables still list them.
+- **Yield trend** draws every run (file) behind the entries as its own line in its entry's colour.
+  A retest is dotted.
+  Its picker switches between **Yield per window** and **Cumulative yield**.
+- **Yield against the reference**: each entry's yield as a bar, with how many points it is above or below D1.
+- **Split by site** (beside the layers, shared with Bin and Test): every entry per test site, tagged D1·S3 in the legend, the hover and the tables.
+  The trend uses each part's position in the whole run, so a site that finishes halfway through the run ends at 50%.
+  When the files tested on more than one head, a site is its head and site, so site 3 of head 2 is H2S3 (D1·H2S3) and never mixed with site 3 of head 1.
+  Up to 8 lines the trend draws them over each other; up to 6 entries and 16 sites it draws one small chart per site on the same axes, colour for the entry, and names the entries a site lacks; past that the trend shows the runs unsplit and **Yield by entry and site**, a grid with an entry per column and a site per row, has the sites.
+  A **By site** table lists each entry at each site with its change from D1 at the same site.
+- **Entries**: parts, pass, yield and the difference from D1 in points; an entry the part filter leaves empty shows "no parts", never 0%.
+- **Runs**: each run's file, lot, step, kind of run, start time, parts and yield.
+A Files group uses its lot result when one is available.
+Otherwise a group of several runs is shown as **Counted as a lot**.
+The totals add each lot's final parts using Lot Summary's matching fields, run types and non-retest settings.
+The trend and Runs table show each run as it was tested.
+
+### Bin
+
+The bins of the open file, and of the files you compare, on one page with a switch: **This file** or **Compare (N)**.
+**Compare** is greyed out until two files are open and says how many entries it compares.
+**Compare** opens by itself when the runs of a lot (a first pass and its retest) are open together; once you pick **This file** or **Compare**, the page keeps your pick until what is compared changes.
+The side panel's part filter applies on both sides, and Compare remembers **Split by site** and hidden layers when you switch away.
+Each side restores its scroll position when you return to the same results.
+
+### Bin, this file
+
+The hard and soft bin Paretos, the Fail Pareto by test, the hard and soft bin trends, the stacked bin map, the Tests table and the bin tables.
+On a single file, the hard and soft bin trends show rates in consecutive windows in part order; each shows up to five of the most frequent bins.
 Use any chart card's picker to switch figures, or its width button to span both columns.
 Each Pareto card has its own **Top**, **Compare by** and **Orientation**, starting at ten bars and horizontal.
 The Fail Pareto defaults to first-fail yield loss as a share of all selected parts.
 Choose **Fail contribution** under **Rate** for each test's share of rejects.
 When comparing groups, rates use the selected parts or rejects in each group.
 Use **Show** to switch among first-fail rejects, out-of-limit parts, recorded-fail parts and alarms.
-The Tests table uses the Test Explorer layout and adds yield loss, fail contribution and out-of-limit counts.
-Right-click a test in the chart or table and choose **Open in Test Explorer** to change pages.
+The Tests table uses the Test (This file) layout and adds yield loss, fail contribution and out-of-limit counts.
+Right-click a test in the chart or table and choose **Open on Test** to change pages.
 Turn on **Drill-through** to select a bin and filter the Fail Pareto, then select a test to see its histogram, trend, and box plot under **Linked test**.
 Select a bin by clicking its bar or using **Drill into** on its chart, and select a test by clicking its bar or using its button in the table.
 A split bin selection includes the selected bin across all groups.
 The linked figures include every measured value for the test in the selected scope.
 Clear the bin chip to keep the test and restore the current dataset scope, or use **Clear selection** to clear both.
-Overview and Dashboard remember the switch separately, and changing the dataset or base filter clears the selection.
+Bin and Dashboard remember the switch separately, and changing the dataset or base filter clears the selection.
 Open **Bins** on the hard or soft bin chart to show or hide those bins, with **All**, **None**, and **Hide pass bins**.
 **Bins as** switches between counts and percentages for that chart.
 The bin tables keep every bin.
-To compare unrelated files on one Overview, merge them (File Tools) or use their group's lot result.
-Instrument alarms and the datalog records (GDR, DTR) are listed with their parts.
+The Dashboard can add the stacked bin map as a widget; it is not on the Dashboard by default.
 
-### Test Explorer
+### Bin, compare files
+
+The hard and soft bins of the files or groups you compare, tagged D1, D2… as on Test, Compare; D1 is the reference.
+Bins are matched by number, and each one is a share of that entry's own parts, so files of different sizes compare fairly.
+- **Layers**: as on Yield, Compare: hide or show an entry, show it alone, or make it the reference.
+- **Share of parts**: the 15 failing bins with the largest share, as grouped bars with up to four entries and as a bin by entry grid with more; the pass share is the yield, on Yield. A bin that any file judges as failing stays in, even when another file calls it a pass. Its picker switches between hard and soft bins.
+- **Change against D1**: how many points each entry's share of a failing bin is above or below D1's, as grouped bars with up to four entries and as a grid with more.
+- **By site** (with **Split by site**, shared with Yield and Test): one bin's share of each entry's parts at each site.
+  Its picker lists the failing bins.
+  It overlays small comparisons, uses a panel per site for up to six entries and 16 sites, and shows an entry-by-site grid for larger comparisons.
+  Hover over a missing result to see **not tested**.
+- **Hard bins** and **Soft bins** tables: every bin, pass bins first, each entry's share and its change from D1; an entry the part filter leaves empty shows "no parts".
+A ⚠ marks a bin the files name differently or disagree on pass or fail; **Differs** lists each entry's name for it.
+A Files group uses its lot result when one is available.
+Otherwise a group of several runs is shown as **Counted as a lot**, and its hard and soft bins count the final parts selected by Lot Summary's rules.
+The part filter of the side panel applies to every entry.
+
+### Test
+
+One test at a time, on one page with a switch: **This file** shows the open file's parts, and **Compare (N)** the files or groups you compare.
+Switching sides carries over the selected test using Compare's **Match tests by** setting, which defaults to number and name.
+If the other side has no matching test, it shows a short note.
+This file asks you to pick a test, and Compare opens its usual fallback test.
+Each tab keeps its own **Filter by**, and marked parts show on both.
+**Compare** is greyed out until two files are open and says how many entries it compares.
+**Compare** opens by itself when the runs of a lot (a first pass and its retest) are open together; once you pick **This file** or **Compare**, the page keeps your pick until what is compared changes.
+The old addresses `#explorer`, `#multichart` and `#compare` open the matching tab.
+
+### Test, this file
 
 The tests on the left, the charts of one test in the middle and the statistics of each layer on the right.
 
-- The Cpk column is shaded by the Cpk rule (see [Look and themes](06-look.md#shaded-cells-and-rules)); failing tests are red.
+- The Cpk column is shaded by the Cpk rule (see [Look and themes](06-look.md#conditioning)); failing tests are red.
 - Four chart cards: histogram, trend, box plot and normal probability plot.
   Each card's type menu switches it to any of these or the CDF.
   **Expand** fills the middle of the page with one while the tests and statistics stay beside it.
   Use **More → Span two columns** for a wider card in the grid, or **Hide chart** and its **Show** button to remove and restore a chart.
-- Each card's settings button holds the axis range and opacity, plus the legend when the chart has one.
+- Each card's settings button holds the axis range and its own opacity, plus the legend when the chart has one.
   Histograms offer bin size, 2D or 3D with depth, and % of group or counts.
   Charts of points offer lines with adjustable width and opacity.
   Bin size and legend position are kept per chart.
@@ -144,7 +221,7 @@ The tests on the left, the charts of one test in the middle and the statistics o
 - The swatch beside each layer in **Statistics** shows its histogram series colour from the theme or palette.
   When comparing by site, sites 1 to 64 keep the same palette slots as you filter the parts.
   Custom layer colours can change the drawn colour.
-- **Figures** above the layers in Statistics picks what each layer shows: mean, sigma, min / max, median and Cp / Cpk by default; N can be added.
+- **Figures** above the layers in Statistics picks what each layer shows: mean, sigma, Min / Max, LL / UL (the limits), median and Cp / Cpk by default; N can be added.
   A long test name is cut to fit; hover it for the whole name.
 - Dashed limit lines mark the test's lower and upper limits where available.
   On a trend, they step with the part when its limits vary.
@@ -178,34 +255,37 @@ A chart of a test opens on the test most parts fail.
 The test you pick stays when you switch to another file: the same test number and name, or the same number.
 When that file does not have it, the page says so and shows no test, and the test comes back when you switch to a file that has it.
 
-### Compare
+### Test, compare files
 
-Files or groups of files side by side, laid out like Test Explorer: every test on the left, the charts of one test in the middle with one layer per entry, and the entries on the right.
+Files or groups of files side by side, laid out like Test (This file): every test on the left, the charts of one test in the middle with one layer per entry, and the entries on the right.
 
-- **What is compared**: with two Files groups or more, each group (and each file outside a group); otherwise every file. With groups, **Compare each** switches between each group and each file, to see every file in one view. A group is its lot result when it has one, else its files together. The automatic entries follow the order of the File list.
+- **What is compared**: with two Files groups or more, each group (and each file outside a group); otherwise every file.
+  With groups, **Compare each** switches between each group and each file.
+  A Files group uses its lot result when available.
+  For other groups, Compare counts the final parts of each lot using the matching fields, run types and non-retest settings from Lot Summary, as on Yield and Bin.
+  The automatic entries follow the order of the File list.
 - **Up to 20 entries.** With more files or groups open, Compare takes the first 20 as File lists them and says so above the charts; a selection of more than 20 compares its first 20, with a note that stays until the entries change.
 - With more than eight entries, the cards above the charts show the reference's yield, the lowest and highest yield and the tests that moved; each entry's yield is listed beside it on the right.
-- **Filter by** works as on Test Explorer, on every entry's parts; the test list, its columns and filters and the dock buttons work as there too (Columns adds Test #, Test name, Flag, Most σ and Fail % D1).
-- A choice in Files takes over: **Compare** on a selection, **Compare with** or **Add to compare** on a file's or group's right-click menu, a file or group dragged onto this page, or a change on this page. **Remove from compare** on the same menu takes one out again; with fewer than two left, Compare goes back to automatic. **Back to automatic** returns to the groups or files.
+  An empty entry shows **no parts** and has no yield difference from D1.
+- **Filter by** works as on Test (This file), on every entry's parts; the test list, its columns and filters and the dock buttons work as there too (Columns adds Test #, Test name, Flag, Most σ and Fail % D1).
+- A choice in Files takes over: **Compare** on a selection, **Compare with** or **Add to compare** on a file's or group's right-click menu, a file or group dragged onto this page, or a change on this page. **Remove from compare** on the same menu takes one out again; with fewer than two left, Compare goes back to automatic. These Files actions are shared by every Compare (Yield, Bin and Test): **Compare** and **Compare with** open the Compare of the page on screen, else Yield's. **Back to automatic** returns to the groups or files.
 - When tests matched as one differ in kind of result (parametric, multi-pin, functional) or in units, a warning above the charts counts them and the test list marks them ≠: their shifts compare unlike values, most often because the files come from different test programs. The warning also names each entry's test program when they differ.
 - The entries are listed top to bottom as D1, D2, D3…, or D01, D02… with ten entries or more; D1 is the reference. Hover one for its up and down arrows, or drag it onto the top or bottom half of another (a line shows where it goes); with the keyboard, focus an entry and press Alt+Up or Alt+Down. ★ makes it the reference, × leaves it out, **+ Add** adds a file or a group not compared yet.
 - The test list is sorted by how far a test moved from the reference, with a SHIFT or SPREAD flag (the worst over all entries); **CSV** downloads every test with each entry's mean, shift in sigma and fail %. Type a test and press Enter to open it.
-- The four chart cards work as on Test Explorer: histogram, trend (each entry's parts one after another), box plot, probability plot or CDF, with settings, Expand and More. Right-click a trend point to mark its part.
+- The four chart cards work as on Test (This file): histogram, trend (each entry's parts one after another), box plot, probability plot or CDF, with settings, Expand and More. Right-click a trend point to mark its part.
+- **Layers** hides or shows entries in the charts, solos an entry or makes it the reference.
+  Hidden entries keep their tag and colour and stay in the statistics on the right.
+- **Split by site**, shared with Yield and Bin, adds a card for the selected test's mean and standard deviation at each site.
+  It overlays up to eight layers, draws a panel per site for up to six entries and 16 sites, and otherwise shows a mean heatmap with entries across and sites down.
+  Layers are tagged D1·S3, or D1·H2S3 when the parts span multiple heads.
 - The box plot labels each box by its tag (D1, D01…) over its name, as the legends name it (the card's Settings, **Box names**), and names one statistic at a time, the one nearest the pointer, with the entry's full name (min, lower fence, q1, median, mean ± σ, q3, upper fence, max); the statistics on the right list them all.
-- On the right, each entry's statistics of the test, its shift from the reference and its fail %; the tick shows or hides the entry on the charts.
+- On the right, each entry shows its statistics for the test, its shift from the reference and its fail %.
   The swatch shows the entry's histogram series colour, or a muted border colour when the entry has no such test.
 
 The filters of the side panel and Filter by apply to every entry alike; an entry has no filter of its own.
 Ranking marker tests, group against the rest and drift are on [Marker Search](#marker-search).
 
-### Wafer Map
-
-**Wafer** starts at the gallery of all wafers and can show one wafer.
-**Color by** starts at hard bin and can show soft bin, pass or fail, or the value of the test you pick.
-**Coordinates** starts at PRR X/Y and the WIR when the file has wafers, or die X/Y from tests otherwise.
-In die X/Y mode, **Apply OXY** uses the configured offsets by default, while **flip X** and **flip Y** turn the map (see [Settings](07-settings.md#die-coordinates-from-tests)).
-
-### Site Map
+### Site
 
 In a single file, the yield, bad-part rate and bin cells can show a sparkline for their metric where the site has results.
 The sparklines share a vertical scale, shown when you hover a cell.
@@ -243,6 +323,14 @@ It starts at **Bins** and **%**, with a filter under each column and a **Columns
 Click a bin to map its share (or count if a bin count is already mapped), or a test to map its outside-limits share (or keep the current test metric).
 With more than eight sites, column headings use S and the site number, padded to the width of the highest site number.
 
+### Wafer
+
+**Wafer** starts at the gallery of all wafers and can show one wafer.
+Every map spans the die positions of all the parts in view, so a wafer tested only in part is drawn at the same scale as the full ones, with its untested area left empty.
+**Color by** starts at hard bin and can show soft bin, pass or fail, or the value of the test you pick.
+**Coordinates** starts at PRR X/Y and the WIR when the file has wafers, or die X/Y from tests otherwise.
+In die X/Y mode, **Apply OXY** uses the configured offsets by default, while **flip X** and **flip Y** turn the map (see [Settings](07-settings.md#die-coordinates-from-tests)).
+
 ### Part Trail
 
 Every part in the order it was tested: a column for each touchdown and a row for each site.
@@ -251,8 +339,8 @@ Each cell shows the hard bin, soft bin, first or last failing test, part ID, par
 The grid starts at hard bin and shows 100 touchdowns at a time; **Touchdowns shown** also offers 50 or 200.
 Use the arrows to move through the run.
 Beside the grid are the yield, the lot and equipment header, bad parts by bin and the site-to-site yield.
-Right-click a part to mark it or show it on Test Explorer, Compare or Part Trace; marked parts have a ring and a cross.
-STDF does not number touchdowns, so they are estimated.
+Right-click a part to mark it or show it on Test (This file or Compare) or Part Trace; marked parts have a ring and a cross.
+STDF does not number touchdowns, so they are estimated; **Touchdowns start at** numbers them from 1 (the default) or 0.
 
 ### Part Trace
 
@@ -275,10 +363,10 @@ The same physical parts across files, as charts, a parts table and an XLSX workb
 - A filter under each column of Parts narrows the table: text for the IDs, the outcome, and for each run pass, fail, not tested or one hard bin: only the rejects of R2, say.
 - **Show** lists the parts that failed in a run or all parts, and, while a part is marked, only the marked parts.
 - Right-click a part, or a point of the trajectory chart, for **Mark this part**: it is crossed on every chart of every page, in every file it is in, listed in the side panel's Marked parts, and highlighted in the table. A marked part's menu has **Unmark**; a part's card has **Mark** too.
-  A cross's hover gives the part's site in that file, and a marked part's hint (side panel, Test Explorer) the site and file it was marked in.
+  A cross's hover gives the part's site in that file, and a marked part's hint (side panel, Test) the site and file it was marked in.
   Closing a file, or Close all, unmarks the parts no open file still holds; a part still in another open file stays marked there.
-- The same menu has **Show this part in** Test Explorer, Compare or Part Trail, on the followed test, with the part marked, and copies its failing tests.
-- **Where the fails went** (experimental, at the bottom, shown only with experimental features on) draws the parts that failed in at least one run as a flow from run to run. Click a box to list its parts in Parts above.
+- The same menu has **Show this part in** Test (This file or Compare) or Part Trail, on the followed test, with the part marked, and copies its failing tests.
+- **Where the fails went** (experimental, at the bottom) draws the parts that failed in at least one run as a flow from run to run. Click a box to list its parts in Parts above.
 
 The workbook export on Parts writes one row per part with its IDs and outcome, and one group of columns per file: part ID, hard bin, site, first and last failing test, and, titled **Value of** the test, the result of a test you typed in **Follow test**.
 The test Part Trace opens on by itself is not exported: the report stays at five columns per file.
@@ -292,8 +380,6 @@ The workbook has an ID audit sheet and a Summary sheet.
 
 ## Investigate
 
-The pages of Investigate are experimental for now: they are under the **Experimental** switch until they are checked on more real files.
-
 ### Alarms
 
 Instrument alarms and the other records of a file (datalog text and generic data), each with the parts it belongs to: the part of the site it names, or every part being tested when it names no site ("all parts being tested (N)").
@@ -303,7 +389,7 @@ An alarm belongs to a part, during a test, on a pin; a test shown as **≈** is 
 Click a record to see the records written around it and its part's results.
 Tick records and choose **Mark selected**, or **Mark shown** for the parts of every record found (at most 50 marked parts in all), to see them crossed on the charts; **Use as filter** keeps those parts on every page.
 Right-click a record to show its part on another page, and from a marked part's menu choose **Show this part in > Alarms** to see that part's records here.
-Overview shows how many alarms a file has, with **Open Alarms**.
+Yield shows how many alarms a file has, with **Open Alarms**.
 
 ### Kill & Catch
 
@@ -321,7 +407,7 @@ Parts that fail a test in a later run (caught), traced back to an earlier run of
 - When no test separates the parts, or none flags about as many, the Kill ranking and charts clear and a warning says why.
 
 The part filter of the side panel applies to both runs.
-Both runs use the same chart cards as Test Explorer, two per side (a histogram above a trend), so the screen holds four; each card's kind can be changed.
+Both runs use the same chart cards as Test (This file), two per side (a histogram above a trend), so the screen holds four; each card's kind can be changed.
 Right-click a point on either trend to mark its part, or choose **Mark** beside an untraced candidate.
 
 ### Drift Report
@@ -351,6 +437,7 @@ The part filter applies; the population does not, because the yield check needs 
 Every STDF record of the dataset: the file map at the top draws how the file is built, and the table under it lists the records by type, paged.
 A record opens from either: pick it in the map, or pick its type in **Record type** and click its row.
 PRR opens as the part table (part text, alarms and first fail, with the part filter applied); click a part for its results and its raw PIR to PRR records.
+**Touchdown and loop per part** (off by default) adds a touchdown summary and a touchdown and loop column, estimated from the file; when on, set where touchdowns start (1 or 0) and how loops are counted (whichever repeats more, part ID, part text or no loops).
 **PRR as** switches to raw fields.
 **Rows per page** starts at 200 and offers 100, 500 or 1,000.
 For a combined dataset, **File** picks which source file to read.
@@ -364,8 +451,11 @@ Unknown records are listed by type and subtype, such as `UNKNOWN 180/10`, with a
 **Hide file map** shrinks the page to the table; **Show file map** brings it back.
 The file shows as a row of blocks in file order, each as wide as its share of the file's bytes: setup records (FAR, ATR, MIR, SDR and the pin maps), wafers (WIR, WRR, WCR), part blocks (PIR, the test records, PRR), summaries (TSR, HBR, SBR, PCR), the end (MRR), notes (DTR, GDR) and private or unknown records.
 **2D** and **3D** switch between flat bars and blocks.
-The bar under the blocks is the file order: each wafer and each run of touchdowns is one segment.
 Click a block for what it holds, its record types with counts and bytes, and a fact from the file, such as the first failing part or the bin with the most parts.
+The click also lists the block's first record type in the table, unless the table shows one of its types already.
+The block names sit above the blocks, and the picked block drops toward the row under it.
+That row, joined to the picked block by two lines, breaks it into its record types (for the setup: FAR, MIR, SDR and the rest; for the part blocks: PIR, PTR, PRR and the rest), each as wide as its share of the block over the full width, so a small type is still easy to see.
+It follows **2D** and **3D**, and the record type the table lists is lifted.
 Click a record type in that list to show its records in the table; the block of the type the table shows is marked.
 A touchdown here is the parts tested at the same time: the parts open between a PIR with no part open and the PRR that closes the last of them.
 Zoom in a step at a time; the line above the blocks goes back.
@@ -375,7 +465,7 @@ A part shows its records from PIR to PRR, records of one type in a row as one bl
 Click a record in the map, or a row of the table, to see its fields (a table row's JSON is under **Raw JSON**): each field is a block as wide as its bytes, and the record's bytes show as hex, 16 to a row, coloured by field.
 Click a field or a byte for the field's type, offset, length, value and meaning; fields a record leaves out at its end are listed, since STDF lets a record stop early.
 **Previous record** and **Next record** step through the file.
-Byte offsets count in the STDF the app reads: after unpacking a compressed file, and in the STDF an event data log is turned into.
+Byte offsets count in the STDF the app reads: after unpacking a compressed file, and in the STDF a file is turned into when it is not STDF itself.
 With AI turned on, **Ask Chipper** asks Chipper to explain the record type; the question names the record type and its field names, no values from the file.
 Without AI, the explanations shown are built in.
 
@@ -393,13 +483,13 @@ Save as readable text (one block per part), CSV with one row per part, or CSV wi
 
 ### File Tools
 
-Three tabs for working with files: **Edit & Trim**, **Merge, Split & Export**, and **Match Part**.
+Two tabs for working with files: **Edit & Trim** and **Merge, Split & Export**.
 The source file is never changed.
 
 ### Edit & Trim
 
 Every part of one file is listed.
-Pick parts by click, Ctrl+click or Shift+click, by typed IDs or rows (`1-3,5,2000-2012`), by rules (filter, result, sites, touchdown) or by a quota (N good parts from each ticked site).
+Pick parts by click, Ctrl+click or Shift+click, by typed IDs or rows (`1-3,5,2000-2012`), by rules (filter, result, sites, and touchdown once **Touchdown and loop per part** is ticked above the list; off by default) or by a quota (N good parts from each ticked site).
 Each pick is previewed and applied with Replace, Add to selection or Take out of selection.
 Keep or remove the selection, keep the part IDs or number them 1 to N, and save a new STDF (or save and open it).
 The page starts by keeping selected parts and their IDs, with all parts shown.
@@ -414,16 +504,9 @@ The list can also show just the selected or unselected parts.
 
 Save buttons open the Windows save dialog in the last folder used.
 
-### Match Part
-
-Finds the same physical parts in two files by part text, part ID, X/Y, wafer and X/Y, or datalogged tests, and makes a `$name` part set in both.
-Pick each file, its ID and its filter separately.
-From there: find marker tests, make matched and unmatched datasets, open Split with the groups filled in, the **dual view** (test X of file A against test Y of file B over the same units), and all results of one matched unit side by side.
-The dual view starts by colouring parts by A's pass or fail and lets you change the field and which file supplies it.
-
 ## Experimental
 
-These pages are under the Experimental switch.
+These pages are still being tried out; Settings, Pages, hides any of them.
 
 ### Failure Investigation
 
@@ -507,7 +590,7 @@ The tests where one part reads off from the other parts, or one site from the ot
 **Defaults** restores the four thresholds and the limits-only choice.
 The tests list shows, for each test, the **Odd part ID** and **Its site**, and the **Odd site**; filter **Its site** with `=7` for the tests whose odd part is on site 7.
 It puts flagged tests first (**Flag**: PART, SITE or both) and shows only those at first; its filter under Flag shows them all.
-Click a test to open four chart cards by site with the same controls as Test Explorer.
+Click a test to open four chart cards by site with the same controls as Test (This file).
 The trend rings the parts furthest off, and right-clicking a point marks it across the app.
 
 ### Abnormal Part
@@ -541,3 +624,10 @@ Use separate filters for A and B, or enter the group and an optional reference f
 Tests match by number and name by default; you can match by number alone or name alone.
 **Marker candidates** ranks every test by several signals at once: separation, tails, PAT, ANOVA, drift, correlation break and a random forest. Tick the **Score methods** that count; the ranking follows at once without running again.
 Below it: box plots of the top tests, a volcano plot, bin deltas and the full two-way table (mean and median shift in sigma and in % of the limit range, sigma ratio, Welch t-test, Kolmogorov-Smirnov and Benjamini-Hochberg q-values).
+
+### Match Part
+
+Finds the same physical parts in two files by part text, part ID, X/Y, wafer and X/Y, or datalogged tests, and makes a `$name` part set in both.
+Pick each file, its ID and its filter separately.
+From there: find marker tests, make matched and unmatched datasets, open Split with the groups filled in, the **dual view** (test X of file A against test Y of file B over the same units), and all results of one matched unit side by side.
+The dual view starts by colouring parts by A's pass or fail and lets you change the field and which file supplies it.

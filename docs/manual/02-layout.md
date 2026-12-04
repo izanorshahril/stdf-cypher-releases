@@ -26,9 +26,7 @@ Widths are kept between launches.
 
 ### Quick settings
 
-Under the pages are the theme picker, the light and dark switch (the half-circle button) and the **Experimental** box.
-The Experimental box turns the selected experimental pages and side-panel widgets on or off in one click.
-Settings, Experimental features, picks which ones it takes along.
+Under the pages are the theme picker and the light and dark switch (the half-circle button).
 
 ## Banner
 
@@ -39,12 +37,12 @@ The banner names the page and its open tab.
 Ctrl+K, or **Search** at the top of the side panel (the magnifier on its rail), finds:
 
 - pages and tabs;
-- tests of the dataset, with their Cpk (a test opens in Test Explorer);
+- tests of the dataset, with their Cpk (a test opens on Test);
 - recent filters, to apply again;
-- Chipper's facts about the data in scope, when experimental features are on;
+- Chipper's facts about the data in scope;
 - actions, such as switching light and dark or hiding the side panel;
 - sections of this manual;
-- **Ask Chipper:** what you typed, last, when AI is set up (Settings, AI); start with `? ` to put it first.
+- **Ask Chipper:** what you typed, last, when AI is set up (Settings, AI mode); start with `? ` to put it first.
 
 Use the arrow keys and Enter, or click a result.
 Only picking **Ask Chipper** sends anything: it opens Chipper, which asks there.
@@ -60,7 +58,7 @@ The chips:
 
 - **Good parts only**, when every page uses good parts only;
 - each part of the part filter joined by *and*, said plainly where it is a common one (`site in (1,2)` reads **Sites 1, 2**, `pass` reads **Good parts**); a filter with *or* at its top is one chip, since taking one side out would change the rest;
-- the page's own **Filter by** (Test Explorer, Compare), marked *page*.
+- the page's own **Filter by** (both tabs of Test), marked *page*.
 
 Click a chip's **×** to take that filter out (it brightens on hover); **Clear all**, shown while any filter is on, takes every one out.
 Filters are not kept: each launch starts with none.
@@ -70,11 +68,11 @@ Search also switches good parts only on or off.
 
 Under them are small widgets:
 
-- **Chipper** (experimental): a helper that shows facts about the data, tips about the app and sections of this manual (**Read more** opens them).
+- **Chipper**: a helper that shows facts about the data, tips about the app and sections of this manual (**Read more** opens them).
   With no files open, Chipper offers to open files and folders.
-  With AI on (Settings, AI), an **Ask** box under Chipper answers questions about the parts in view; the answer is shown as plain text.
+  With AI on (Settings, AI mode), an **Ask** box under Chipper answers questions about the parts in view; the answer is shown as plain text.
   Urgent messages come first, marked **CHECK THIS**: a resource under its limit, and wafer, X, Y settings that look wrong for the open data (most parts missing them, empty placeholder values, many parts on few die positions, or a WXY test that disagrees), with a button to Settings.
-- **Marked parts**, while a part is marked: each one as a chip. A mark crosses the part on every chart, in every file it is in, and leaves the other parts as they are: it highlights, it does not filter. Click a part's name to show it on another page, **×** to unmark it; **Undo**, **Find in files** and **Clear all** are under them. After the last one goes, the widget stays on that page with **Undo**. Test Explorer and Compare say how many marked parts their chart shows.
+- **Marked parts**, while a part is marked: each one as a chip. A mark crosses the part on every chart, in every file it is in, and leaves the other parts as they are: it highlights, it does not filter. Click a part's name to show it on another page, **×** to unmark it; **Undo**, **Find in files** and **Clear all** are under them. After the last one goes, the widget stays on that page with **Undo**. Test (This file) and Compare say how many marked parts their chart shows.
   When the marks hold more than one kind of ID (wafer, X, Y and part text, say), **Name by** picks the one each part is named by, on its chip and on the charts, for example CWXY or ULT; a part without that ID keeps its first. Right-click a chip for the same choice, to copy its IDs, find it in the files, show it on another page or unmark it.
 - **Insight**: ranked facts about the parts in scope, each from a fixed rule with its number: yield, top fail bin, most frequent first fail, a site or wafer at least 2 points under the rest, and tests under the Cpk warning threshold. Each has a button to the page that shows more and, where it fits, **Filter to these**.
 
@@ -87,20 +85,20 @@ The status bar lists what is open: STDF files, parts, tests, size on disk, lots 
 
 At the right, the resource monitor shows the CPU, memory and GPU the app uses, and the free share of the disk.
 Hover, focus or click a chip for system figures and app storage.
-A chip turns amber when the PC's free share of that resource falls under its limit (5% by default, set in Settings, Charts and status bar).
+A chip turns amber when the PC's free share of that resource falls under its limit (5% by default, set in Settings, Resource monitor).
 Resource counters work on Windows; other systems show `n/a`.
 
 ## Chart options
 
 Pages with charts have a bar of options above them; every chart follows, and the choices are kept.
 
-- **Axis range**: within the limits, the results, or both.
+- **Axis range**: **Adaptive** (the default: the results, widened to take in every limit, however far), **Results** or **Limits**.
 - **Histogram**: % of each group or counts.
 - **Opacity** of bars and points.
 - **Legend** of a chart that compares layers (sites, files, groups; not the box plot, whose axis names each box): **Right** or **Left** over the plot, **Below** the axis, or **Off**. Each chart keeps its own: a card keeps one for each chart type, so its histogram can have the legend at the left and its probability plot below. Set it in the card's **Settings**, or right-click the legend. It is kept when you copy or save the chart.
   With more than eight files or groups, Right and Left leave the legend out, since it would cover the plot; the statistics beside the charts name each one, and Below still shows it.
   A chart with its own legend in rows above the plot lists more than twelve layers beside the plot instead, scrolling when the list is taller than the chart, so the rows never cover the title.
-  Test Explorer and Compare also distinguish layers 9 to 16 with square marks and dotted series lines, and layers 17 to 24 with diamonds and dashed series lines.
+  Both tabs of Test also distinguish layers 9 to 16 with square marks and dotted series lines, and layers 17 to 24 with diamonds and dashed series lines.
   The pattern repeats every 24 layers.
   Dashed lines in the limit colour mark the test's limits, and a dotted diagonal on a scatter of the same test marks equal values.
   **Legend names**, when the layers are files or groups: shortened (a long file name is cut in the middle), full names, lot and step (from each file's MIR or the lot details set on Home), or Dataset 1, 2, … Sites and bins keep their names. Compare's box plot names its boxes the same way.
@@ -108,11 +106,11 @@ Pages with charts have a bar of options above them; every chart follows, and the
 
 ## Chart cards
 
-On Test Explorer and Compare each chart is a card with a small header:
+On both tabs of Test each chart is a card with a small header:
 
 - its **type menu**, to show the same data another way (a histogram as a box plot, a CDF or a trend, say), at once and without a new calculation;
 - **Settings** (the gear): the chart's look, see below;
-- **Expand** (⤢), so the chart fills the page, or on Test Explorer the space between the tests and the statistics; Escape or the button again puts it back;
+- **Expand** (⤢), so the chart fills the page, or on Test (This file) the space between the tests and the statistics; Escape or the button again puts it back;
 - **More** (⋯, or a right click on the header): collapse the card to its title, copy the chart as an image, save it as PNG, or reset the zoom.
 - The Copy and Save buttons in the card header export the displayed chart at twice its on-screen resolution.
 - **Include background in chart exports** in **More** applies the current theme's background to both copied and saved PNGs.
@@ -125,13 +123,19 @@ The type and the collapsed state of each card are kept for that page. More pages
 
 ### Chart height
 
-On Test Explorer, Compare, Abnormal Test and Overview the charts take the height that puts their first two rows in the window, from where the charts start down to the bottom of the page; they size again when the window or a panel changes.
+On both tabs of Test, Abnormal Test and Bin the charts take the height that puts their first two rows in the window, from where the charts start down to the bottom of the page; they size again when the window or a panel changes.
 They are never shorter than 200 px, so a small window scrolls.
 Drag the bottom edge of any chart (the short bar that shows on hover) to make every chart of the page taller or shorter at once, or focus the edge and use the up and down arrow keys.
 The height you set is kept for that page; a double click on the edge fits the charts to the window again.
 
 A card's **Settings** hold what the bar of options holds on other pages, for that chart: on a histogram its bin size, **2D** or **3D** (3D by default, for every histogram at once) and in 3D the **Depth**, how far each layer stands behind the one before it (0 puts them in one plane); on a chart of points its lines; the opacity and the axis range.
-The bin size and the legend are the chart's own; the other settings apply to every chart.
+The bin size, the opacity and the legend are the chart's own; the other settings apply to every chart.
+Tick **all charts** beside the opacity to set it for every chart instead.
+The header of a card has the switches people reach for most, each with its choices and the current one pressed: **%** or **Count**, **2D** or **3D**, **Dots** or **Lines**, and the axis range.
+On a narrow card each switch becomes one button showing its current choice whose tooltip names what the next click picks; narrower still, the switches hide and **Settings** keeps every choice in all three states.
+Lines between points default to 0.5 px (the minimum width in Settings), while any width you already chose is kept.
+Clicking a point or bar on a chart filters the first matching table right under it in the same section and shows a removable **From chart** filter chip on that table; clicking the chip or the same point again clears it.
+Charts with no matching table under them in their section (such as Test in its docked workbench) keep their own click behaviour.
 Other charts are always 2D.
 On pages without cards, each histogram has these above it.
 
@@ -139,6 +143,7 @@ The resource monitor at the right of the status bar opens a small window with a 
 Under the cards, **Housekeeping** lists what the app keeps on this PC, its settings and its cache, each with its size and **Open folder**.
 It also lists other copies of the app on the PC's fixed drives: each one's version (older, same, newer or a preview build), its drive and folder, its size and date, **Open folder** and **Delete**.
 **Delete** asks first, then sends only that exe to the Recycle Bin when available.
+With two or more such copies, **Delete all** asks once, then sends every copy that is not newer than this app to the Recycle Bin; newer copies stay.
 When Windows refuses, the note says why: the copy is running, the file is read-only, or the folder needs administrator rights.
 If the drive's Recycle Bin is off, Windows asks before deleting the exe permanently.
 If a listed copy was moved, replaced or changed since the search, **Delete** and **Open folder** refuse it; look again to refresh the list.
@@ -147,7 +152,7 @@ It warns once when another copy is older or a preview, or when there are several
 
 ## Panels
 
-On Test Explorer, Compare and Site Map the boxes around the charts are panels you arrange, as on a dashboard; more pages follow.
+On both tabs of Test and on Site the boxes around the charts are panels you arrange, as on a dashboard; more pages follow.
 
 - The dock buttons in a panel's head put it on the left, on the right or at the bottom.
 - Drag a side's inner edge, or the bottom's top edge, to resize it; a double click gives the default size back.
@@ -169,7 +174,7 @@ Every table works the same way, on every page:
 - Drag a header's right edge to make the column wider or narrower; a double click fits it again.
 - A right click on a header: **Highlight cells…** frames the cells that pass a rule written as a column filter (`>1.33`, `<=5`, `1..2`, `!text`), **Clear the highlight**, **Fit the width**, and, where the table has a **Columns** menu, **Move left**, **Move right** and **Hide this column**.
 - Right-click a shaded cell or its column heading and choose **Edit cell colour rule** to change its shared thresholds.
-- The same thresholds and sample colours appear in Settings, Look.
+- The same thresholds and sample colours appear in Settings, Formatting, Conditioning.
 - Focus a table heading and press Enter to sort or Shift+F10 to open its menu.
 - In tables with selectable rows, use the arrow keys to move between rows and Enter to select a row.
 - A right click on a row copies the cell, the row, or the test the row is about.
@@ -195,7 +200,7 @@ Test tables draw from the same common columns under **Columns**, in the same ord
   Pages choose which columns to offer.
   Compare, for example, offers Test # and Test name alongside its own shift and fail columns.
 
-A page's own column of the same name keeps its own meaning (Abnormal Test's **N** counts the results it compared), and a page column with another meaning (Site Map's **All sites %**) replaces the common one.
+A page's own column of the same name keeps its own meaning (Abnormal Test's **N** counts the results it compared), and a page column with another meaning (Site's **All sites %**) replaces the common one.
 
 ## Right-click menus
 
