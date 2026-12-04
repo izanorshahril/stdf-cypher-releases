@@ -128,16 +128,15 @@ They are never shorter than 200 px, so a small window scrolls.
 Drag the bottom edge of any chart (the short bar that shows on hover) to make every chart of the page taller or shorter at once, or focus the edge and use the up and down arrow keys.
 The height you set is kept for that page; a double click on the edge fits the charts to the window again.
 
-A card's **Settings** hold what the bar of options holds on other pages, for that chart: on a histogram its bin size, **2D** or **3D** (3D by default, for every histogram at once) and in 3D the **Depth**, how far each layer stands behind the one before it (0 puts them in one plane); on a chart of points its lines; the opacity and the axis range.
-The bin size, the opacity and the legend are the chart's own; the other settings apply to every chart.
-Tick **all charts** beside the opacity to set it for every chart instead.
-The header of a card has the switches people reach for most, each with its choices and the current one pressed: **%** or **Count**, **2D** or **3D**, **Dots** or **Lines**, and the axis range.
+A card's **Settings** hold the shared chart controls for that chart: on a histogram its bin size, on any bar chart **2D** or **3D** (3D by default for histograms, 2D by default for other bar charts) and in 3D the **Depth**, how far each layer stands behind the one before it (0 puts them in one plane); on a box plot **Mean / σ** to show or hide the mean and ±σ diamond (shown by default); on a chart of points its lines; the opacity and the axis range.
+The bin size, 2D/3D, the opacity and the legend are the chart's own; the other settings apply to every chart.
+Tick **All charts** beside 2D/3D or opacity to set it for every chart instead.
+The header of a card has the switches people reach for most, each with its choices and the current one pressed: **%** or **Count**, **2D** or **3D**, **Mean/σ** or **Box only**, **Dots** or **Lines**, and the axis range.
 On a narrow card each switch becomes one button showing its current choice whose tooltip names what the next click picks; narrower still, the switches hide and **Settings** keeps every choice in all three states.
 Lines between points default to 0.5 px (the minimum width in Settings), while any width you already chose is kept.
 Clicking a point or bar on a chart filters the first matching table right under it in the same section and shows a removable **From chart** filter chip on that table; clicking the chip or the same point again clears it.
 Charts with no matching table under them in their section (such as Test in its docked workbench) keep their own click behaviour.
-Other charts are always 2D.
-On pages without cards, each histogram has these above it.
+Non-bar charts (scatter, trend, box, probability, wafer and site maps, Sankey) stay 2D.
 
 The resource monitor at the right of the status bar opens a small window with a card per resource: a bar of this app's share and the whole PC's, a mark at the low limit, and a sparkline of the last two minutes.
 Under the cards, **Housekeeping** lists what the app keeps on this PC, its settings and its cache, each with its size and **Open folder**.

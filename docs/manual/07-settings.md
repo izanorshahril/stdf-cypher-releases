@@ -156,7 +156,9 @@ Choose an API or command-line provider in Settings, AI mode.
 For an API provider, **Edit connection…** opens a window for the **API address**, the **API key**, the proxy route and, for signed requests, the headers; enter them and **Save** before selecting a model.
 The section itself shows only whether an address is set and a key is stored, so they are not on show whenever Settings is open.
 For GitHub Copilot, the optional access token is entered in the same window.
-**Turn on AI** accepts the agreement for the provider and address or program shown and enables Chipper's **Ask** box and app changes together.
+**Turn on AI** shows the agreement first: the provider, the full address or program, and what is sent.
+**Agree and turn on** accepts it for that provider and address or program and enables Chipper's **Ask** box and app changes together.
+The Settings view itself does not show the address; **Edit connection…** does.
 **Turn off AI** withdraws the agreement.
 A signed-in command-line provider can be picked and turned on without a separate **Save**.
 For an API, save its address and key settings first.

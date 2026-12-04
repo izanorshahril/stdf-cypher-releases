@@ -2,6 +2,24 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.14: Chart controls everywhere, compact Compare (2026-12-04)
+
+### Added
+- **Part search on Part Trail**: **Find part** takes a part ID, X,Y, part text or a wafer X/Y code, highlights the part's touchdowns and steps through them. The part stays found when you switch datasets (by its wafer X/Y and part text). Ctrl+K lists parts too.
+- **The same chart controls on every page**: 2D/3D on bar charts, Count / % where a chart shows counts, and the axis range switch where it has a value axis. About twenty charts that had none (Wafer, Part Trace, Retest, Correlation, Machine Learning, Signature Check, Bad Candidate, Marker Search and others) get the chart card's settings, opacity, expand and save.
+- **Mean/σ switch on box plots**, in the header and in chart settings, to show or hide the mean and ±σ diamond.
+
+### Changed
+- **2D/3D is per chart**: a chart keeps its own choice, as opacity does; **All charts** in its settings applies it to every chart. Bar charts start in 2D, histograms in 3D.
+- **Test, Compare is compact**: one **Compared** card lists each entry on one line with its hide, solo and reference buttons, and the figures (Yield, Mean, Cp / Cpk, Shift, Fail %) as rows with a column per entry. The Layers bar is gone from Test.
+- **Comparison columns on Test, Compare are off until asked for**: Flag, Most σ and the reference's Fail % are not computed, so the test list opens faster. Turning one on asks first and lasts until the app restarts.
+- **AI mode** in Settings no longer shows the API address or the agreement text; **Turn on AI** shows the full terms in a question first.
+- Chart header switches fold into one button one at a time, widest first, so the others keep all their choices. The hint of a tab sits beside the page title instead of on a row of its own.
+
+### Fixed
+- Dragging a Dashboard card (or a Settings ID row) onto the near half of the card next to it now swaps them instead of doing nothing.
+- The **All charts** tick in chart settings no longer sits past the edge of the box.
+
 ## v0.4.13: Yield, Bin and Test pages with Compare (2026-12-04)
 
 ### Added

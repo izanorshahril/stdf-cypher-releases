@@ -207,7 +207,8 @@ The tests on the left, the charts of one test in the middle and the statistics o
   **Expand** fills the middle of the page with one while the tests and statistics stay beside it.
   Use **More → Span two columns** for a wider card in the grid, or **Hide chart** and its **Show** button to remove and restore a chart.
 - Each card's settings button holds the axis range and its own opacity, plus the legend when the chart has one.
-  Histograms offer bin size, 2D or 3D with depth, and % of group or counts.
+  Bar charts and histograms offer 2D or 3D with depth (and histograms add bin size), plus % of group or counts where applicable.
+  Box plots offer **Mean / σ** (and the **Mean/σ** / **Box only** header switch) to show or hide the mean and ±σ diamond.
   Charts of points offer lines with adjustable width and opacity.
   Bin size and legend position are kept per chart.
 - **Columns** shows or hides Test order, Test #, Test name, Units, Low limit, High limit, N, Mean, Sigma, Min, Max, Median, Cpk, Fails, Fail %, HBin, SBin, Alarms and Instr. alarms.
@@ -267,20 +268,29 @@ Files or groups of files side by side, laid out like Test (This file): every tes
 - **Up to 20 entries.** With more files or groups open, Compare takes the first 20 as File lists them and says so above the charts; a selection of more than 20 compares its first 20, with a note that stays until the entries change.
 - With more than eight entries, the cards above the charts show the reference's yield, the lowest and highest yield and the tests that moved; each entry's yield is listed beside it on the right.
   An empty entry shows **no parts** and has no yield difference from D1.
-- **Filter by** works as on Test (This file), on every entry's parts; the test list, its columns and filters and the dock buttons work as there too (Columns adds Test #, Test name, Flag, Most σ and Fail % D1).
-- A choice in Files takes over: **Compare** on a selection, **Compare with** or **Add to compare** on a file's or group's right-click menu, a file or group dragged onto this page, or a change on this page. **Remove from compare** on the same menu takes one out again; with fewer than two left, Compare goes back to automatic. These Files actions are shared by every Compare (Yield, Bin and Test): **Compare** and **Compare with** open the Compare of the page on screen, else Yield's. **Back to automatic** returns to the groups or files.
-- When tests matched as one differ in kind of result (parametric, multi-pin, functional) or in units, a warning above the charts counts them and the test list marks them ≠: their shifts compare unlike values, most often because the files come from different test programs. The warning also names each entry's test program when they differ.
-- The entries are listed top to bottom as D1, D2, D3…, or D01, D02… with ten entries or more; D1 is the reference. Hover one for its up and down arrows, or drag it onto the top or bottom half of another (a line shows where it goes); with the keyboard, focus an entry and press Alt+Up or Alt+Down. ★ makes it the reference, × leaves it out, **+ Add** adds a file or a group not compared yet.
-- The test list is sorted by how far a test moved from the reference, with a SHIFT or SPREAD flag (the worst over all entries); **CSV** downloads every test with each entry's mean, shift in sigma and fail %. Type a test and press Enter to open it.
-- The four chart cards work as on Test (This file): histogram, trend (each entry's parts one after another), box plot, probability plot or CDF, with settings, Expand and More. Right-click a trend point to mark its part.
-- **Layers** hides or shows entries in the charts, solos an entry or makes it the reference.
-  Hidden entries keep their tag and colour and stay in the statistics on the right.
+- **Filter by** works as on Test (This file), on every entry's parts; the test list, its columns and filters and the dock buttons work as there too.
+- **Columns** starts with Test and Fail %.
+  The comparison columns **Flag**, **Most σ** and **Fail % D1** are off by default so the test list loads quickly when there are many tests.
+  Turning on any of them asks first because computing per-test comparisons across all entries takes extra processing time, then fetches the full comparison for the rest of the session (off again after the app restarts).
+  The selected test's shift and flag are always computed on demand when you view it.
+- A choice in Files takes over: **Compare** on a selection, **Compare with** or **Add to compare** on a file's or group's right-click menu, a file or group dragged onto this page, or a change on this page.
+  **Remove from compare** on the same menu takes one out again; with fewer than two left, Compare goes back to automatic.
+  These Files actions are shared by every Compare (Yield, Bin and Test): **Compare** and **Compare with** open the Compare of the page on screen, else Yield's.
+  **Back to automatic** returns to the groups or files.
+- When tests matched as one differ in kind of result (parametric, multi-pin, functional) or in units, a warning above the charts counts them and the test list marks them ≠: their shifts compare unlike values, most often because the files come from different test programs.
+  The warning also names each entry's test program when they differ.
+- **Compared** on the right is one compact card with the mode label, **Compare each** (when groups are open), **+ Add**, the selected test's limits and flag, and a dense table with one row per entry (D1, D2… or D01, D02… with ten or more; D1 is the reference).
+  Each row shows its colour swatch, tag, name, yield and delta against D1, Mean, Cp / Cpk, Shift and Fail %.
+  Inline icon buttons on each row hide or show the entry in the charts (◉ / ○), show it alone (◎), make it the reference (☆ / ★), reorder it (hover arrows, drag onto the top or bottom half of another row, or focus the row and press Alt+Up or Alt+Down) and leave it out (×).
+  Hidden entries keep their tag and colour and stay in the table; **Show all** restores them.
+- When comparison columns are on, the test list is sorted by how far a test moved from the reference, with a SHIFT or SPREAD flag (the worst over all entries), and **CSV** downloads every test with each entry's mean, shift in sigma and fail %.
+  Type a test and press Enter to open it.
+- The four chart cards work as on Test (This file): histogram, trend (each entry's parts one after another), box plot, probability plot or CDF, with settings, Expand and More.
+  Right-click a trend point to mark its part.
 - **Split by site**, shared with Yield and Bin, adds a card for the selected test's mean and standard deviation at each site.
   It overlays up to eight layers, draws a panel per site for up to six entries and 16 sites, and otherwise shows a mean heatmap with entries across and sites down.
   Layers are tagged D1·S3, or D1·H2S3 when the parts span multiple heads.
-- The box plot labels each box by its tag (D1, D01…) over its name, as the legends name it (the card's Settings, **Box names**), and names one statistic at a time, the one nearest the pointer, with the entry's full name (min, lower fence, q1, median, mean ± σ, q3, upper fence, max); the statistics on the right list them all.
-- On the right, each entry shows its statistics for the test, its shift from the reference and its fail %.
-  The swatch shows the entry's histogram series colour, or a muted border colour when the entry has no such test.
+- The box plot labels each box by its tag (D1, D01…) over its name, as the legends name it (the card's Settings, **Box names**), and names one statistic at a time, the one nearest the pointer, with the entry's full name (min, lower fence, q1, median, mean ± σ, q3, upper fence, max).
 
 The filters of the side panel and Filter by apply to every entry alike; an entry has no filter of its own.
 Ranking marker tests, group against the rest and drift are on [Marker Search](#marker-search).
@@ -338,6 +348,9 @@ A good part is green, a bad part red, and an empty place means the site tested n
 Each cell shows the hard bin, soft bin, first or last failing test, part ID, part text, test time or a test value; click a part for its results.
 The grid starts at hard bin and shows 100 touchdowns at a time; **Touchdowns shown** also offers 50 or 200.
 Use the arrows to move through the run.
+**Find part** searches by part ID, wafer X/Y (for example `3,-2` or `W24X111Y146`), part text or WXY (also available from **Ctrl+K** search).
+It jumps to the matching touchdown, highlights every occurrence of the part on the grid, scrolls to it and opens its results; when a part appears more than once, use the previous/next arrows in the status bar to step through its occurrences.
+The searched part stays tracked when you switch datasets (using the same strong-ID matching rule as Part Trace when wafer/X/Y or part text is present, or the search query otherwise) and reports clearly if it is absent from the selected dataset or hidden by the active part filter.
 Beside the grid are the yield, the lot and equipment header, bad parts by bin and the site-to-site yield.
 Right-click a part to mark it or show it on Test (This file or Compare) or Part Trace; marked parts have a ring and a cross.
 STDF does not number touchdowns, so they are estimated; **Touchdowns start at** numbers them from 1 (the default) or 0.
