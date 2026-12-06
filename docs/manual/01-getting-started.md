@@ -23,7 +23,7 @@ Windows briefly shows a console window before the app hides it.
 - Files you open are added to the files already open.
 - Drag files or folders anywhere onto the window.
 - Drop files onto the `stdf-cypher.exe` icon, or set it as the "Open with" program for `.stdf`.
-- Reopen a file or folder from **Recent files and folders** on Home or in the File group of the side bar.
+- Reopen a file or folder from **Recent files and folders** on Home or expand **Recent** in the File pane.
 
 STDF Cypher reads `.stdf` and `.std` files, also compressed as `.gz`, `.bz2` or `.zip` (a zip holds one STDF).
 A folder opens every STDF file in it and its subfolders; other files are skipped.

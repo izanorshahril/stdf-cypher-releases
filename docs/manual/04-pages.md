@@ -39,6 +39,31 @@ Every page that uses one shows its value with a link back here.
 
 ## Explore
 
+### Dashboard
+
+The file at a glance, made from its data: the key numbers, the hard bins, yield by site (soft bins with one site), the tests that fail the most parts, yield by wafer and by file when there are several, and histograms of the two tests that fail most (the identity tests of Settings left out).
+The stacked bin map (Hard-bin wafer map) is on the Bin page; add it here as a widget when you want it.
+Widgets sit on a 24-column snap grid at 760 px and wider, and stack into 1 column under 760 px without changing the saved layout.
+Drag any widget by its header grip to move it, or drag its bottom-right corner handle to resize it down to its kind's minimum size.
+Small widgets show a simpler chart without axis titles, legend or plot toolbar, and wrap key numbers across rows.
+Dropping a widget more than 65% over another widget of the same size swaps their places; otherwise overlapped widgets push down and float up to remove gaps.
+With the keyboard, focus a widget's grip, press **Space** to grab it, use the arrow keys to move one cell, hold **Shift** with the arrow keys to resize, press **Enter** to drop, or press **Escape** to put it back.
+Every move or resize saves immediately and shows an **Undo** toast.
+Under 760 px, moving and resizing are off and the grips and corner handles are hidden.
+Use **Add widget** in the bar to add widgets from the catalog, and **Reset to automatic** to drop your saved layout.
+Each widget has one header with its grip, title or chart type picker, quick switches where applicable, **Expand**, and a **More** menu.
+From **More** you can select **Open full page** to jump to that view's dedicated page, **Minimise** (or **Restore**) to collapse the widget to its title strip while keeping its saved height, **Hide** to move it out of the grid, or **Remove** to delete it with an **Undo** toast.
+Hidden widgets appear in the **Hidden (N)** button in the bar, where you can restore any widget or show all hidden widgets.
+A chart's type picker switches to an available figure, and chart settings can change its test and range where applicable.
+Turn on **Drill-through** to select a hard or soft bin from the corresponding widget or the bin picker.
+The Fail Pareto and its table use that bin's parts, and selecting a test opens its histogram, trend, and box plot below the dashboard.
+Widgets with saved tests keep their own test and scope.
+With AI and app changes enabled, select **Ask Chipper** and describe a dashboard to generate, such as “Generate a dashboard with yield by site and a histogram of test 1000.”
+Chipper replaces the layout with widgets from the catalog, and **Undo** restores the previous dashboard.
+Once changed, the dashboard is yours and is used for every file; **Reset to automatic** drops it.
+A widget the file cannot show (a test it lacks, yield by wafer with one wafer) is listed above the widgets.
+**Copy spec** copies the dashboard as JSON, and **Paste spec…** uses one: the same spec `stdf-cypher ops run dashboard_view` draws (docs/dev/CLI.md).
+
 ### Summary
 
 Every opened file as one run of its lot, in test order: good, bad, total and yield, the yield of each site and the parts in each hard or soft bin.
@@ -57,11 +82,12 @@ Each column counts the rejects whose first failing test had that number.
 
 - The last row of a lot is its final result after the retests, with the first-pass yield.
 - Runs are put in passes: pass 1 is the first run with its continuations, each retest of rejects starts the next pass, and a 100% retest starts the count over.
-- What a run is to the lot comes from its CMOD code (T first run, C continuation, F retest of rejects, R 100% retest) or, without one, from RTST_COD. It can be changed per row.
+- A run's type comes from [Settings, Run type](07-settings.md#run-type) and can be changed per row.
 - **Include** controls whether a run contributes to the result independently of its run type.
   Engineering runs (MODE_COD E) start unchecked.
-  An engineering run, or a run with an unrecognised CMOD, takes no run type from its codes: after you tick **Include**, choose its run type, and it counts only from then.
-- Runs belong to one lot when they share the fields of Settings, Lot recipe: lot, step, flow and program by default.
+  Choose a type for an unmapped run before it can contribute.
+- Runs belong to one lot when they share the fields under Settings, **Auto lot**.
+  By default these are Lot, Program and Step name.
 - A bad part in a bin listed under **Bins not retested** (hard bins 2, 5 and 6 by default) is a final bad part from whichever pass.
   Select hard bins, soft bins, or both in **Bins not retested**.
   A bad part counts if either bin matches, even when only the other bin type is displayed.
@@ -75,26 +101,6 @@ Each column counts the rejects whose first failing test had that number.
 
 Parts are counted, not matched between files (Part Trace matches them), and the part filter does not apply.
 The table downloads as CSV.
-
-### Dashboard
-
-Experimental.
-The file at a glance, made from its data: the key numbers, the hard bins, yield by site (soft bins with one site), the tests that fail the most parts, yield by wafer and by file when there are several, and histograms of the two tests that fail most (the identity tests of Settings left out).
-The stacked bin map (Hard-bin wafer map) is on the Bin page; add it here as a widget when you want it.
-**Add widget** adds one more from the list.
-Use its drag handle or arrows to move it.
-Up and down move toward the nearest widget in the previous or next row, and unavailable directions are disabled.
-Use **Use full width** to span the dashboard, and select it again to restore the previous width.
-The plus and minus buttons resize in smaller steps.
-A chart's type picker switches to an available figure, and chart settings can change its test and range where applicable.
-Turn on **Drill-through** to select a hard or soft bin from the corresponding widget or the bin picker.
-The Fail Pareto and its table use that bin's parts, and selecting a test opens its histogram, trend, and box plot below the dashboard.
-Widgets with saved tests keep their own test and scope.
-With AI and app changes enabled, select **Ask Chipper** and describe a dashboard to generate, such as “Generate a dashboard with yield by site and a histogram of test 1000.”
-Chipper replaces the layout with widgets from the catalog, and **Undo** restores the previous dashboard.
-Once changed, the dashboard is yours and is used for every file; **Back to automatic** drops it.
-A widget the file cannot show (a test it lacks, yield by wafer with one wafer) is listed above the widgets.
-**Copy spec** copies the dashboard as JSON, and **Paste spec…** uses one: the same spec `stdf-cypher ops run dashboard_view` draws (docs/dev/CLI.md).
 
 ### Yield
 
@@ -118,20 +124,20 @@ The old address `#overview` opens this tab.
 
 ### Yield, compare files
 
-The files or groups you compare, tagged D1, D2… as on Test, Compare; D1 is the reference.
+The files, groups or lot results you compare, tagged D1, D2… for files, G1, G2… for groups, and L1, L2… for lot results as on Test, Compare; the first entry is the reference.
 Choose them in Files (**Compare**, **Add to compare**) or on Test, Compare; the part filter of the side panel applies to every entry.
 The switch moves to **Compare** by itself when a lot's first pass and its retest (a run whose CMOD is F, or with no CMOD a retest code, or set as a retest in Summary) are open together.
 - **Layers**: one chip per entry in its chart colour; click it to hide or show the entry in the charts, ◎ to show it alone, ☆ to make it the reference. Hidden entries keep their tag and colour, and the tables still list them.
 - **Yield trend** draws every run (file) behind the entries as its own line in its entry's colour.
   A retest is dotted.
   Its picker switches between **Yield per window** and **Cumulative yield**.
-- **Yield against the reference**: each entry's yield as a bar, with how many points it is above or below D1.
-- **Split by site** (beside the layers, shared with Bin and Test): every entry per test site, tagged D1·S3 in the legend, the hover and the tables.
+- **Yield against the reference**: each entry's yield as a bar, with how many points it is above or below the reference.
+- **Split by site** (beside the layers, shared with Bin and Test): every entry per test site, tagged by entry and site (for example D1·S3 or G1·S3) in the legend, the hover and the tables.
   The trend uses each part's position in the whole run, so a site that finishes halfway through the run ends at 50%.
   When the files tested on more than one head, a site is its head and site, so site 3 of head 2 is H2S3 (D1·H2S3) and never mixed with site 3 of head 1.
   Up to 8 lines the trend draws them over each other; up to 6 entries and 16 sites it draws one small chart per site on the same axes, colour for the entry, and names the entries a site lacks; past that the trend shows the runs unsplit and **Yield by entry and site**, a grid with an entry per column and a site per row, has the sites.
-  A **By site** table lists each entry at each site with its change from D1 at the same site.
-- **Entries**: parts, pass, yield and the difference from D1 in points; an entry the part filter leaves empty shows "no parts", never 0%.
+  A **By site** table lists each entry at each site with its change from the reference at the same site.
+- **Entries**: parts, pass, yield and the difference from the reference in points; an entry the part filter leaves empty shows "no parts", never 0%.
 - **Runs**: each run's file, lot, step, kind of run, start time, parts and yield.
 A Files group uses its lot result when one is available.
 Otherwise a group of several runs is shown as **Counted as a lot**.
@@ -171,16 +177,16 @@ The Dashboard can add the stacked bin map as a widget; it is not on the Dashboar
 
 ### Bin, compare files
 
-The hard and soft bins of the files or groups you compare, tagged D1, D2… as on Test, Compare; D1 is the reference.
+The hard and soft bins of the files, groups or lot results you compare, tagged D1, D2… for files, G1, G2… for groups, and L1, L2… for lot results as on Test, Compare; the first entry is the reference.
 Bins are matched by number, and each one is a share of that entry's own parts, so files of different sizes compare fairly.
 - **Layers**: as on Yield, Compare: hide or show an entry, show it alone, or make it the reference.
 - **Share of parts**: the 15 failing bins with the largest share, as grouped bars with up to four entries and as a bin by entry grid with more; the pass share is the yield, on Yield. A bin that any file judges as failing stays in, even when another file calls it a pass. Its picker switches between hard and soft bins.
-- **Change against D1**: how many points each entry's share of a failing bin is above or below D1's, as grouped bars with up to four entries and as a grid with more.
+- **Change against the reference**: how many points each entry's share of a failing bin is above or below the reference, as grouped bars with up to four entries and as a grid with more.
 - **By site** (with **Split by site**, shared with Yield and Test): one bin's share of each entry's parts at each site.
   Its picker lists the failing bins.
   It overlays small comparisons, uses a panel per site for up to six entries and 16 sites, and shows an entry-by-site grid for larger comparisons.
   Hover over a missing result to see **not tested**.
-- **Hard bins** and **Soft bins** tables: every bin, pass bins first, each entry's share and its change from D1; an entry the part filter leaves empty shows "no parts".
+- **Hard bins** and **Soft bins** tables: every bin, pass bins first, each entry's share and its change from the reference; an entry the part filter leaves empty shows "no parts".
 A ⚠ marks a bin the files name differently or disagree on pass or fail; **Differs** lists each entry's name for it.
 A Files group uses its lot result when one is available.
 Otherwise a group of several runs is shown as **Counted as a lot**, and its hard and soft bins count the final parts selected by Lot Summary's rules.
@@ -267,10 +273,10 @@ Files or groups of files side by side, laid out like Test (This file): every tes
   The automatic entries follow the order of the File list.
 - **Up to 20 entries.** With more files or groups open, Compare takes the first 20 as File lists them and says so above the charts; a selection of more than 20 compares its first 20, with a note that stays until the entries change.
 - With more than eight entries, the cards above the charts show the reference's yield, the lowest and highest yield and the tests that moved; each entry's yield is listed beside it on the right.
-  An empty entry shows **no parts** and has no yield difference from D1.
+  An empty entry shows **no parts** and has no yield difference from the reference.
 - **Filter by** works as on Test (This file), on every entry's parts; the test list, its columns and filters and the dock buttons work as there too.
 - **Columns** starts with Test and Fail %.
-  The comparison columns **Flag**, **Most σ** and **Fail % D1** are off by default so the test list loads quickly when there are many tests.
+  The comparison columns **Flag**, **Most σ** and the reference **Fail %** column (for example **Fail % D1** or **Fail % G1**) are off by default so the test list loads quickly when there are many tests.
   Turning on any of them asks first because computing per-test comparisons across all entries takes extra processing time, then fetches the full comparison for the rest of the session (off again after the app restarts).
   The selected test's shift and flag are always computed on demand when you view it.
 - A choice in Files takes over: **Compare** on a selection, **Compare with** or **Add to compare** on a file's or group's right-click menu, a file or group dragged onto this page, or a change on this page.
@@ -279,8 +285,8 @@ Files or groups of files side by side, laid out like Test (This file): every tes
   **Back to automatic** returns to the groups or files.
 - When tests matched as one differ in kind of result (parametric, multi-pin, functional) or in units, a warning above the charts counts them and the test list marks them ≠: their shifts compare unlike values, most often because the files come from different test programs.
   The warning also names each entry's test program when they differ.
-- **Compared** on the right is one compact card with the mode label, **Compare each** (when groups are open), **+ Add**, the selected test's limits and flag, and a dense table with one row per entry (D1, D2… or D01, D02… with ten or more; D1 is the reference).
-  Each row shows its colour swatch, tag, name, yield and delta against D1, Mean, Cp / Cpk, Shift and Fail %.
+- **Compared** on the right is one compact card with the mode label, **Compare each** (when groups are open), **+ Add**, the selected test's limits and flag, and a dense table with one row per entry (files D1, D2…, Files groups G1, G2…, lot results L1, L2…, numbered within each letter and zero-padded like D01 when a letter has ten or more; the first entry is the reference).
+  Each row shows its colour swatch, tag, name, yield and delta against the reference, Mean, Cp / Cpk, Shift and Fail %.
   Inline icon buttons on each row hide or show the entry in the charts (◉ / ○), show it alone (◎), make it the reference (☆ / ★), reorder it (hover arrows, drag onto the top or bottom half of another row, or focus the row and press Alt+Up or Alt+Down) and leave it out (×).
   Hidden entries keep their tag and colour and stay in the table; **Show all** restores them.
 - When comparison columns are on, the test list is sorted by how far a test moved from the reference, with a SHIFT or SPREAD flag (the worst over all entries), and **CSV** downloads every test with each entry's mean, shift in sigma and fail %.
@@ -289,8 +295,8 @@ Files or groups of files side by side, laid out like Test (This file): every tes
   Right-click a trend point to mark its part.
 - **Split by site**, shared with Yield and Bin, adds a card for the selected test's mean and standard deviation at each site.
   It overlays up to eight layers, draws a panel per site for up to six entries and 16 sites, and otherwise shows a mean heatmap with entries across and sites down.
-  Layers are tagged D1·S3, or D1·H2S3 when the parts span multiple heads.
-- The box plot labels each box by its tag (D1, D01…) over its name, as the legends name it (the card's Settings, **Box names**), and names one statistic at a time, the one nearest the pointer, with the entry's full name (min, lower fence, q1, median, mean ± σ, q3, upper fence, max).
+  Layers are tagged by entry and site (for example D1·S3 or G1·S3, or D1·H2S3 when the parts span multiple heads).
+- The box plot labels each box by its tag (D1, G1, L1, D01…) over its name, as the legends name it (the card's Settings, **Box names**), and names one statistic at a time, the one nearest the pointer, with the entry's full name (min, lower fence, q1, median, mean ± σ, q3, upper fence, max).
 
 The filters of the side panel and Filter by apply to every entry alike; an entry has no filter of its own.
 Ranking marker tests, group against the rest and drift are on [Marker Search](#marker-search).

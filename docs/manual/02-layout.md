@@ -94,8 +94,11 @@ Pages with charts have a bar of options above them; every chart follows, and the
 
 - **Axis range**: **Adaptive** (the default: the results, widened to take in every limit, however far), **Results** or **Limits**.
 - **Histogram**: % of each group or counts.
-- **Opacity** of bars and points.
-- **Legend** of a chart that compares layers (sites, files, groups; not the box plot, whose axis names each box): **Right** or **Left** over the plot, **Below** the axis, or **Off**. Each chart keeps its own: a card keeps one for each chart type, so its histogram can have the legend at the left and its probability plot below. Set it in the card's **Settings**, or right-click the legend. It is kept when you copy or save the chart.
+- **Opacity** of bars and points defaults to 100% with one visible series and 60% with several.
+- **Legend** of a chart that compares layers (sites, files, groups): **Right** or **Left** over the plot, **Below** the axis, or **Off**.
+  Hover the legend to show its move arrows and hide button, or use the right-click menu or the card's **Settings**.
+  A card keeps a position for each chart type, so its histogram can have the legend at the left and its probability plot below.
+  The legend position is kept when you copy or save the chart.
   With more than eight files or groups, Right and Left leave the legend out, since it would cover the plot; the statistics beside the charts name each one, and Below still shows it.
   A chart with its own legend in rows above the plot lists more than twelve layers beside the plot instead, scrolling when the list is taller than the chart, so the rows never cover the title.
   Both tabs of Test also distinguish layers 9 to 16 with square marks and dotted series lines, and layers 17 to 24 with diamonds and dashed series lines.
@@ -112,11 +115,12 @@ On both tabs of Test each chart is a card with a small header:
 - **Settings** (the gear): the chart's look, see below;
 - **Expand** (⤢), so the chart fills the page, or on Test (This file) the space between the tests and the statistics; Escape or the button again puts it back;
 - **More** (⋯, or a right click on the header): collapse the card to its title, copy the chart as an image, save it as PNG, or reset the zoom.
-- The Copy and Save buttons in the card header export the displayed chart at twice its on-screen resolution.
+- Hover, focus, or click the **Export chart** button to open **Save as PNG** and, if the browser supports image copying, **Copy to clipboard**.
+- Both actions export the displayed chart at twice its on-screen resolution.
 - **Include background in chart exports** in **More** applies the current theme's background to both copied and saved PNGs.
 - Charts without a card header have the same three controls in the chart toolbar.
 - Exports start transparent, and the background preference is remembered.
-- **Span two columns** widens a card in place where the layout allows it.
+- **Span two columns** widens a card in place where the layout allows it and is available when the card is restored to the grid.
 - Right-click a bar or point and open **Series appearance** to change opacity, or change the symbol and size on a series of points.
 
 The type and the collapsed state of each card are kept for that page. More pages follow.
@@ -128,9 +132,20 @@ They are never shorter than 200 px, so a small window scrolls.
 Drag the bottom edge of any chart (the short bar that shows on hover) to make every chart of the page taller or shorter at once, or focus the edge and use the up and down arrow keys.
 The height you set is kept for that page; a double click on the edge fits the charts to the window again.
 
-A card's **Settings** hold the shared chart controls for that chart: on a histogram its bin size, on any bar chart **2D** or **3D** (3D by default for histograms, 2D by default for other bar charts) and in 3D the **Depth**, how far each layer stands behind the one before it (0 puts them in one plane); on a box plot **Mean / σ** to show or hide the mean and ±σ diamond (shown by default); on a chart of points its lines; the opacity and the axis range.
-The bin size, 2D/3D, the opacity and the legend are the chart's own; the other settings apply to every chart.
+A card's **Settings** include histogram bin size, **2D** or **3D** for bars and histograms, point and line appearance, opacity, and axis range.
+Histograms start in 3D and other bars start in 2D.
+**Depth** sets the separation between 3D layers and defaults to ×0.5, with ×0 putting every layer in one plane.
+Box plots show the mean and ±σ diamond by default, with **Mean / σ** controlling its visibility.
+Bin size, 2D/3D, opacity and legend position can be set per chart.
+The number beside the **Bins** slider shows how many bins the histogram uses in either view, both in card settings and above standalone histograms.
+Enter a whole number from 2 to 500 and press Enter or leave the field to set a custom count.
+Cards remember this count across reloads.
+When the source supplies fewer fine bins than requested, the field shows how many it could draw and its tooltip shows the request.
+Move the slider to use its preset sizes again, or choose **Default** to restore automatic binning.
 Tick **All charts** beside 2D/3D or opacity to set it for every chart instead.
+**Dynamic opacity** applies to all charts and starts off.
+With several visible series, it steps evenly from 25 percentage points above the opacity setting at the back to 25 points below it at the front, with a ceiling of 100% and a floor of 15%.
+It works on 2D overlays and 3D bars and histograms.
 The header of a card has the switches people reach for most, each with its choices and the current one pressed: **%** or **Count**, **2D** or **3D**, **Mean/σ** or **Box only**, **Dots** or **Lines**, and the axis range.
 On a narrow card each switch becomes one button showing its current choice whose tooltip names what the next click picks; narrower still, the switches hide and **Settings** keeps every choice in all three states.
 Lines between points default to 0.5 px (the minimum width in Settings), while any width you already chose is kept.

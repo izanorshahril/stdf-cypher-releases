@@ -22,24 +22,30 @@ Your order starts as the order the files were opened in.
 - Drag a file onto the top or bottom edge of another: a line shows where it goes, and it is put there, in that file's group or on its own.
 - Moving a file while the list is sorted by name or time sorts it in your order from then on, starting from the order shown.
 
-Compare's automatic entries follow this order (D1 is the first).
+Compare's automatic entries follow this order (the first entry is the reference).
 Your order lasts while the app window is open.
 
 ## Selecting several
 
 - **Ctrl+click** adds a dataset to the selection or takes it out; **Shift+click** adds every dataset between the last one picked and this one.
-- **Select**, next to the filter box, shows a tick box on every dataset, to pick several without the keyboard; **Done** hides them.
+- **Select**, next to the filter box, shows a tick box on every dataset and group.
+  **Done** hides the boxes.
+- **Ctrl+click**, **Shift+click** or the group tick box selects all datasets in the group.
+  Repeat the action to clear the group from the selection.
 - With two or more selected, a bar above the list offers **Compare** and **Merge into one dataset**; **…** adds **Group them**, **Close** and **Clear the selection**, and so does a right click on any selected dataset.
 - Compare takes the selection as its entries, in the order they were picked.
 
 Under each name is a short details line: by default lot, step name, CMOD, yield and parts (`1.4K` is about 1,400).
-**Details** above the list picks the fields it shows (any MIR field the lot recipe offers, test step, program, CMOD, mode, yield and parts); the tooltip shows them in full.
+**Info** above the File list or Home's **Open datasets** opens the same field picker, with Lot first when selected.
+Click outside the picker or press **Esc** to close it.
 **Default** goes back to the five, and **Clear all** shows none.
 The narrower the side bar, the fewer of them it shows; the first two always stay.
 Hover a dataset for all of them in full.
 
 The filter box matches file names, paths, lots, steps and group names.
-Up to five recent files and five recent folders can be opened again from here, or forgotten from their right-click menu.
+The **Recent** group starts folded and remembers whether you expand it for the rest of the session.
+Filtering reveals matching items even while the group is folded.
+Reopen up to five recent files and five recent folders from the group, or forget them from their right-click menu.
 The same menu, and **Clear recent** on Home, empties the whole list; the files on disk stay.
 In the shrunk side bar, the Files icon opens the pane in a flyout.
 
@@ -47,9 +53,14 @@ In the shrunk side bar, the Files icon opens the pane in a flyout.
 
 Datasets from the same folder form a group named after the folder; a dataset alone is listed on its own.
 Dropping several folders on the window groups each folder's files.
-Untick **Auto group** at the top of the list to keep only the groups you make yourself; tick it again to group by folder, lot and part text.
-With it unticked the app builds no lot result on its own and closes the ones it built (one you built from a group's menu stays); ticking it again builds them again.
-Each file or group that Compare compares carries its tag (D1, D2…) left of its name; one taken out of Compare loses it, and the others are numbered again.
+In the **Auto** row, **group** groups by folder, lot and part text.
+Untick it to keep the groups you make yourself.
+**Lot** builds matching lot results automatically when **group** is on.
+Turning off **group** closes the lot results built automatically and keeps those built from a group's menu.
+**Rename** applies the [Auto rename template](07-settings.md#auto-rename) to open single-file datasets.
+Turning it off restores the file names of datasets named automatically.
+The gear opens Settings at [Auto lot](07-settings.md#auto-lot) when there is room for it.
+Each file, group or lot result that Compare compares carries its tag (D1, D2… for files, G1, G2… for groups, L1, L2… for lot results) left of its name; one taken out of Compare loses it, and the others are numbered again.
 A file opened on its own, from another folder or dragged in later, joins the group of the open files of its lot ID; without a lot ID in common, the group of the file it shares the most part texts with.
 Files of one lot that are each on their own form a group named after the lot.
 A file you placed or took out by hand stays where you put it.
@@ -64,13 +75,17 @@ Groups are labels in the app only: no file is moved, copied or renamed.
 Right-click a dataset to switch to it, open it on a page, compare it or add it to Compare, rename it, edit its lot details, move it to a group, show it in its folder or close it.
 Right-click a group to fold, rename, merge, build its lot result, ungroup or close it.
 **F2** renames the file or group that has focus in Files; after a click on a file, it renames that file, the active dataset.
+An F2 dataset name takes precedence over Auto rename.
+The **Run type** Info field shows a code badge whose tooltip gives the type.
+For an unmapped code, click **Choose run type** or use **Run type** in the dataset's right-click menu.
+That menu also lets you override a mapped code for an individual run.
 
 ## Lot results
 
-The runs of a group that share the fields of Settings, Lot recipe (lot, test step, flow and program by default) get one more dataset at the group's top, marked **LOT**, if their run types make a valid recipe.
-The default run type comes from CMOD T, C, F or R, or from RTST_COD when CMOD is blank.
+The runs of a group that share the fields under Settings, **Auto lot** (Lot, Program and Step name by default) get one more dataset at the group's top, marked **LOT**, if their run types make a valid recipe.
+Run types come from the [configured MIR field and codes](07-settings.md#run-type), with CMOD T, R, C and F as the default codes.
 A group holding runs of two steps gets one lot result for each.
-Engineering runs (MODE_COD E) are left out.
+Engineering runs (MODE_COD E) can show their run type in Files and are left out of lot results.
 
 - Pass 1 is the first run (T) with its continuations (C); each retest of rejects (F) starts the next pass; a 100% retest (R) starts the count over.
 - Every good part of every pass is kept.
@@ -81,7 +96,7 @@ These are the parts the Summary counts as the lot's final result, so its yield m
 The runs stay open on their own.
 The lot result is built when the group first matches, and built again when a run is added to the group; **Build the lot result** in the group's right-click menu builds it again; the menu offers it only for a group with two runs or more that the recipe can combine.
 Closing a run closes its lot result.
-Settings, Opening files, turns the automatic build off.
+Use **Settings → Auto lot** or the **lot** checkbox in the File pane to turn off automatic builds.
 
 ## Lot details
 

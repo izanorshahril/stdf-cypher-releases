@@ -11,22 +11,50 @@ The number of threads for loading several files and for reading one file (0 is o
 The `--threads` option and the `STDF_CYPHER_THREADS` variable set the same thing for the commands.
 **Opening options on Home…** takes you to the file order, retest handling and combine options.
 
-**Build the lot result of a file group that follows the recipe** (on by default) adds a group's lot result by itself (see [Files and datasets](03-files.md#lot-results)).
-
 ## Field names
 
-What the MIR fields are called in Summary, the lot recipe and Lot details: type a name in the box under the MIR's own (OPER_FRQ, ENG_ID, ...), or leave it empty for the app's.
-The lot recipe shows each field by this name only.
+Set the names used for MIR fields in Summary, **Auto lot** and Lot details.
+Type a name in the box under the MIR field name (such as OPER_FRQ or ENG_ID), or leave it empty to use the app's name.
 
-## Lot recipe
+## Auto lot
 
-The MIR fields runs must share to belong to one lot: lot, step, flow and program by default.
+**Auto lot: build the lot result of each file group** is on by default and mirrors **lot** in the File pane's **Auto** row.
+Automatic [lot results](03-files.md#lot-results) require **group** to be on.
+
+### Lot matching
+
+Runs must share Lot, Program and Step name (OPER_FRQ) by default to belong to one lot.
 Tick at least one of lot, sublot, product, program, rev, step, step name, flow, temp, tester, tester type, engineering ID and operator.
 **Default** restores that set; **Uncheck all** clears the boxes so you can tick a new set, which is saved once one field is ticked.
 Summary puts such runs in one table, and a Files group gets one lot result for them.
-A site that keeps the step's name in OPER_FRQ can match by lot, program and step name instead.
-Engineering runs (MODE_COD E) are left out either way.
+Engineering runs (MODE_COD E) are left out of lot results.
 A change builds the lot results again.
+
+### Run type
+
+Choose the MIR field that identifies the run type.
+The default is CMOD, with T for First run, R for 100% retest, C for Continuation and F for Retest of rejects.
+Add, edit or delete codes in the table.
+Code matching ignores case and surrounding whitespace.
+The File pane labels engineering runs too.
+For an unmapped code, click **Choose run type** on the dataset, or override any dataset from its **Run type** menu.
+The choice also applies in Summary.
+
+## Auto rename
+
+With **rename** enabled in the File pane's **Auto** row, the app builds short dataset names from patched MIR values.
+Add or remove fields, drag the chips or use their arrow buttons to reorder them, and edit the separator after each field.
+The default template is `{Eng_ID}-{Lot_ID}_{Node_Name}_{Job_Name}-{Oper_Frq}-{Mode_Cod}{Cmod_Cod}`.
+Its slices use the last three characters of Eng_ID, characters 7–10 of Lot, character 4 onward of Tester, characters 5–6 of Program and character 10 onward of Step name.
+Mode and CMOD use their whole values.
+A blank slice uses the whole field, `7-10` takes characters 7 through 10, `10-` starts at character 10 and `-3` takes the last three characters.
+A `/regex/` uses the first capture group if present, or the whole match.
+The preview updates as you edit.
+When multiple eligible datasets are open, matching values are dropped and only the separators between retained values appear.
+If the shortened name is empty, the app uses the full template or the file name.
+Duplicate names gain suffixes such as ` (2)`.
+Names are recomputed when you open or close files or change the template.
+Manual dataset names take precedence, and turning **rename** off restores the names set automatically to their file names.
 
 ## Part identification
 

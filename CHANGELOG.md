@@ -2,6 +2,28 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.15: Dashboard grid and direct drag (2026-12-06)
+
+### Added
+- **Dashboard snap grid**: widgets sit on a 24-column grid and never overlap. Drag a widget by the grip at the left of its header, resize it from its bottom-right corner; every move and resize is saved at once with an **Undo** toast. Arrow keys move a grabbed widget and Shift+arrows resize it.
+- **Dashboard is now a regular page**, first in the Explore group (no longer experimental). Widgets can be hidden to a tray, minimised to their title, focused and opened on their full page.
+- **Small widgets show a simpler chart**: below a certain size a chart drops its legend, axis titles and toolbar; Key numbers wrap their tiles.
+- **Run type table** in Settings, Auto lot: a MIR field (CMOD by default) maps codes to first run, 100% retest, continuation or retest of rejects. **Auto rename** shortens dataset names from MIR fields and leaves names given by hand.
+- **Bin count box** beside the histogram Bins slider (2 to 500, kept per chart), and one **Export** menu for Copy and Save. Legends can be moved right, left, below or off from the legend itself.
+- **Info button** on Home and the File pane, a **Recent** group for recent files, and an **Auto** row with the group, lot and rename ticks.
+
+### Changed
+- The automatic dashboard splits test histograms by site only for 2 to 8 sites, and gives Yield by site the full width above 8 sites.
+- Dashboards saved by 0.4.14 or earlier open in the new grid in their old order.
+- Compare tags entries by kind: G1, G2 for file groups, L1 for lot results, D1, D2 for files.
+- Test, Compare stacks its cards when the centre is narrow; 32-site bar labels no longer collide.
+
+### Fixed
+- An engineering run ticked **Include** on Summary now counts in the lot result too.
+- Chart clicks on Trace and Retest work again; Part Trail drops replies that arrive after you changed the part or dataset, and no longer brings back an old grid when no test is chosen.
+- Chart cards keep fitting their box after being hidden and shown again, and release their resources when replaced.
+- Chipper's Undo keeps a file's automatic naming and accepts a dashboard that has been redrawn.
+
 ## v0.4.14: Chart controls everywhere, compact Compare (2026-12-04)
 
 ### Added
