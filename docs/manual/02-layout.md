@@ -93,14 +93,18 @@ Resource counters work on Windows; other systems show `n/a`.
 Pages with charts have a bar of options above them; every chart follows, and the choices are kept.
 
 - **Axis range**: **Adaptive** (the default: the results, widened to take in every limit, however far), **Results** or **Limits**.
+  For histograms, **Limits** spans every entry's limit lines and both edges of each per-part band.
+  With only one limit and every result past it, **Limits** spans the results and that limit.
 - **Histogram**: % of each group or counts.
 - **Opacity** of bars and points defaults to 100% with one visible series and 60% with several.
-- **Legend** of a chart that compares layers (sites, files, groups): **Right** or **Left** over the plot, **Below** the axis, or **Off**.
+- **Legend** of a chart that compares layers (sites, files, groups): **Auto**, **Right** or **Left** over the plot, **Below** the axis, or **Off**.
+  **Auto** (the default) puts the legend at the right, or at the left when bars or points sit under the right corner, or below the axis when both corners are taken, the legend has more than eight entries, or it is too big for the plot.
+  Untick **Auto position** to have every legend you have not placed yourself take the last position you chose on any chart.
+  Tick **All charts** to give every chart the position you choose next, instead of this chart only.
   Hover the legend to show its move arrows and hide button, or use the right-click menu or the card's **Settings**.
   A card keeps a position for each chart type, so its histogram can have the legend at the left and its probability plot below.
   The legend position is kept when you copy or save the chart.
   With more than eight files or groups, Right and Left leave the legend out, since it would cover the plot; the statistics beside the charts name each one, and Below still shows it.
-  A chart with its own legend in rows above the plot lists more than twelve layers beside the plot instead, scrolling when the list is taller than the chart, so the rows never cover the title.
   Both tabs of Test also distinguish layers 9 to 16 with square marks and dotted series lines, and layers 17 to 24 with diamonds and dashed series lines.
   The pattern repeats every 24 layers.
   Dashed lines in the limit colour mark the test's limits, and a dotted diagonal on a scatter of the same test marks equal values.
@@ -161,7 +165,8 @@ Non-bar charts (scatter, trend, box, probability, wafer and site maps, Sankey) s
 The resource monitor at the right of the status bar opens a small window with a card per resource: a bar of this app's share and the whole PC's, a mark at the low limit, and a sparkline of the last two minutes.
 Under the cards, **Housekeeping** lists what the app keeps on this PC, its settings and its cache, each with its size and **Open folder**.
 It also lists other copies of the app on the PC's fixed drives: each one's version (older, same, newer or a preview build), its drive and folder, its size and date, **Open folder** and **Delete**.
-**Delete** asks first, then sends only that exe to the Recycle Bin when available.
+Release zips (`stdf-cypher-0.4.15-windows-x64.zip`) older than this version, or of a preview build, are listed too, marked **zip**, when they hold the app's exe; the zip of this version or a newer one is never listed.
+**Delete** asks first, then sends only that exe or zip to the Recycle Bin when available.
 With two or more such copies, **Delete all** asks once, then sends every copy that is not newer than this app to the Recycle Bin; newer copies stay.
 When Windows refuses, the note says why: the copy is running, the file is read-only, or the folder needs administrator rights.
 If the drive's Recycle Bin is off, Windows asks before deleting the exe permanently.

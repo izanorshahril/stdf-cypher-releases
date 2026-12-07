@@ -2,6 +2,27 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.17: Histogram limits, Lock test and Kill & Catch ranking (2026-12-07)
+
+### Added
+- **Limits per file and per part on histograms**: when Compare's files have different limits, each file's LL and UL is drawn in its own colour with its tag; limits several files share are one line. Tests whose limits change part by part show a shaded band from the lowest to the highest limit of the parts drawn, labelled **(per part)**, and the band follows the sites you hide.
+- **lim mark in Compare's test list**: tests whose limits differ between files are marked; hover lists each file's limits.
+- **Lock test** on Test (This file), on by default: the chosen test and the test list filters stay when you open another file, with a **no test** warning when that file lacks the test.
+- **Auto legend position**: chart legends go right, left when they would cover the bars, or below when there are many layers. Chart settings add **Auto position** (off keeps the last position you chose) and **All charts**.
+- **Kill on the left** option in Kill & Catch.
+- Housekeeping also lists release zips of older versions that hold the app.
+- **Rename a single file too** in Settings, Auto rename.
+
+### Changed
+- Kill & Catch ranks tests by how much more often the caught parts failed them than the other parts, counting fails on any earlier attempt, and shows the Section and Passed on retest columns.
+- Auto rename leaves a lone open file's name as it is by default.
+- The Limits range takes in every limit drawn.
+- The auto rename chips are narrower, with their arrows below the name.
+
+### Fixed
+- The run type badge in the file list no longer shows a stray dot.
+- Histogram legends no longer cover the bars on the dashboard.
+
 ## v0.4.16: Dashboard widgets, slicers and chart grid (2026-12-07)
 
 ### Added

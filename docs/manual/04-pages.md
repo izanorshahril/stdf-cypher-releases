@@ -265,6 +265,9 @@ The old addresses `#explorer`, `#multichart` and `#compare` open the matching ta
 
 The tests on the left, the charts of one test in the middle and the statistics of each layer on the right.
 
+- **Lock test** (on by default) keeps the chosen test and the filters of the test list when you open another file.
+  When that file has no such test, a **no test** warning says so; the test stays locked for the files that have it.
+  Untick it to open each file on the test most of its parts fail, with the list filters cleared.
 - The Cpk column is shaded by the Cpk rule (see [Look and themes](06-look.md#conditioning)); failing tests are red.
 - Four chart cards: histogram, trend, box plot and normal probability plot.
   Each card's type menu switches it to any of these or the CDF.
@@ -289,6 +292,8 @@ The tests on the left, the charts of one test in the middle and the statistics o
 - **Figures** above the layers in Statistics picks what each layer shows: mean, sigma, Min / Max, LL / UL (the limits), median and Cp / Cpk by default; N can be added.
   A long test name is cut to fit; hover it for the whole name.
 - Dashed limit lines mark the test's lower and upper limits where available.
+  When a limit varies across the plotted parts, the histogram and the dashboard histogram widget show a shaded band with dashed edges from the smallest to the largest limit.
+  Split by file, each file draws its own limits, labelled with the file's name.
   On a trend, they step with the part when its limits vary.
   Dotted or dashed series lines and different marker shapes also help distinguish later layers.
 - A filter box sits under every column. Numbers take `>1.33`, `<=5`, `!=0` or a range `1..2`; text is contained (`!text` for rows without it). Type a test number or name under Test and press Enter to open it; with no exact match, the nearest test by number or name opens and the page says so.
@@ -343,6 +348,12 @@ Files or groups of files side by side, laid out like Test (This file): every tes
   **Back to automatic** returns to the groups or files.
 - When tests matched as one differ in kind of result (parametric, multi-pin, functional) or in units, a warning above the charts counts them and the test list marks them ≠: their shifts compare unlike values, most often because the files come from different test programs.
   The warning also names each entry's test program when they differ.
+- A **lim** mark (Limits differ) marks a test whose lower or upper limits differ between entries.
+  Hover over the mark to see the limits of each entry, in the result format.
+  An entry without the test is left out of the comparison.
+  The histogram draws a limit that every entry shares once, in the limit colour.
+  When limits differ, each value is drawn once: a limit of one entry in its series colour with its tag, such as `UL D2`, and a limit that several entries share labelled with their tags, such as `UL D1 D3`, or with a count, such as `UL (4 files)`, whose tags show on hover.
+  Up to three labels stack on each side; past that, the third one reads `+N more` and lists the rest on hover.
 - **Compared** on the right is one compact card with the mode label, **Compare each** (when groups are open), **+ Add**, the selected test's limits and flag, and a dense table with one row per entry (files D1, D2…, Files groups G1, G2…, lot results L1, L2…, numbered within each letter and zero-padded like D01 when a letter has ten or more; the first entry is the reference).
   Each row shows its colour swatch, tag, name, yield and delta against the reference, Mean, Cp / Cpk, Shift and Fail %.
   Inline icon buttons on each row hide or show the entry in the charts (◉ / ○), show it alone (◎), make it the reference (☆ / ★), reorder it (hover arrows, drag onto the top or bottom half of another row, or focus the row and press Alt+Up or Alt+Down) and leave it out (×).
@@ -473,15 +484,32 @@ Yield shows how many alarms a file has, with **Open Alarms**.
 Parts that fail a test in a later run (caught), traced back to an earlier run of the same parts: which earlier test could have killed them?
 
 - **Runs**: the earlier run (kill) and the later run (catch). They start on the earliest and the latest file by test time (MIR START_T), of the Files selection when it holds two or more files; ⇄ swaps them.
-- **Left**: the later run's tests, the most failed first, and the chart of the catch test, caught parts against the others. The page opens on the test most parts fail; click another test to change it.
-- **Right**: the earlier run's tests, ranked by how well they set the caught parts apart from the other parts that link to both runs (rank AUC, the shift in robust sigma, the share beyond 3 sigma, and how many already failed). The best one is shown on the chart, the caught parts' earlier values against the others'; click another test to see it.
+- **Catch side** (left): the later run's tests, the most failed first, and the chart of the catch test, caught parts against the others. The page opens on the test most parts fail; click another test to change it.
+- **Kill side** (right) ranks the earlier run's tests against the other parts that link to both runs.
+  **Already failed in the earlier run** comes first when at least two caught parts failed the test, their fail rate is at least 10 percentage points higher, and the one-sided Fisher test passes a 5% Benjamini–Hochberg threshold across the earlier tests.
+  These tests are ordered by the difference in fail rates, then by value separation.
+  **Abnormal values** is ordered by value separation (`|2 × AUC − 1|`), with the shift in robust sigma and the share beyond 3 sigma shown alongside.
+  The **Section** column names each test's section (**Already failed** or **Abnormal**, with the full name on the cell); its filter picks one section.
+  The table keeps this order until you sort it by a column.
+  The chart opens on the first test in the failure section, or on the top abnormal-value test if its separation is at least 0.4.
+  Click any test to chart it.
+- **Caught failed** and **Others failed** count each part once if it failed the test on any earlier attempt, including a recorded failure without a value.
+  **Passed on retest** (shown when any part has one) counts, for caught and other parts, those that failed and then passed the same test on a later attempt.
+  Score, AUC, Shift σ and Beyond 3σ % use each part's last attempt; the Kill chart draws a part that failed on an earlier attempt at that attempt, and says so above the chart.
+- Every attempt counts only when the attempts are in the earlier run's dataset: open the first-pass file and its retest file merged into one dataset (a retest file opened on its own is a separate run).
+  When each part has only one attempt in the earlier run, for example with the retest file opened on its own or with a dedup option, a note under the Kill heading says so.
+- **Kill on the left** (beside the run pickers) swaps the two sides, so the earlier run comes first as on Trace; the choice is kept. **Catch on the left** puts them back.
 - Parts are linked by the ID of **Part identification** (Settings) that links the most parts, of those that name one physical part in every file: wafer, X, Y from tests and part text (part IDs and X/Y restart in every file, so they do not link runs).
-- When caught parts in the later run cannot be traced to the earlier run (either they have no linking ID or they are first seen in the later run), **Earlier-run candidates** lists the earlier run's untraced parts and ranks the earlier run's tests on them with the Abnormal Test scoring so you can see which earlier test could have killed them.
+- When caught parts in the later run cannot be traced to the earlier run (either they have no linking ID or they are first seen in the later run), **Earlier-run candidates** lists the earlier run's untraced parts and ranks the earlier tests on them.
+  The same failure rule compares candidates with the other earlier parts, and Abnormal Test scoring ranks the remaining tests.
+  **Flag** says why a test is there: **FAIL**, significantly more candidates failed it than other earlier parts (these come first); **PART**, a candidate's value is abnormal; **OK**, neither.
   When the runs link and a caught part has no ID, the earlier parts with an ID that matched no later part are candidates too: a part damaged after its ID tests can fail before them in the later run. **Kind** tells the two apart, and **Include earlier parts that passed** (beside the run pickers, on by default) decides whether earlier parts that passed can be candidates.
   The section states plainly that these are candidates, not traced parts, and shows how many candidates of each kind exist against how many unlinked caught parts.
   Select a test in the candidate ranking to chart the untraced candidates against the other parts in the earlier run.
 - When too few caught parts can be linked, for example because they failed in the later run before the tests that hold their ID, the ranking is a **guess**: the earlier tests that flag about as many parts (failed, alarm, or beyond 4 robust sigma) as were caught. The page says so.
-- When no test separates the parts, or none flags about as many, the Kill ranking and charts clear and a warning says why.
+  When no earlier test flags about as many parts, or no part fails the catch test, the Kill ranking and charts clear and a warning says why.
+- In traced mode, a warning appears if the failure section is empty and no abnormal-value test reaches 0.4 separation.
+  When the failure section is empty and fewer than 10 caught parts link, a note explains why two failing parts give limited evidence.
 
 The part filter of the side panel applies to both runs.
 Both runs use the same chart cards as Test (This file), two per side (a histogram above a trend), so the screen holds four; each card's kind can be changed.

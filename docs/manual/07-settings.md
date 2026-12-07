@@ -43,7 +43,8 @@ The choice also applies in Summary.
 ## Auto rename
 
 With **rename** enabled in the File pane's **Auto** row, the app builds short dataset names from patched MIR values.
-Add or remove fields, drag the chips or use their arrow buttons to reorder them, and edit the separator after each field.
+With only one eligible file open, it keeps the file's own name unless **Rename a single file too** is ticked.
+Add or remove fields, drag the chips or use the arrow buttons under each one to reorder them, and edit the separator after each field.
 The default template is `{Eng_ID}-{Lot_ID}_{Node_Name}_{Job_Name}-{Oper_Frq}-{Mode_Cod}{Cmod_Cod}`.
 Its slices use the last three characters of Eng_ID, characters 7–10 of Lot, character 4 onward of Tester, characters 5–6 of Program and character 10 onward of Step name.
 Mode and CMOD use their whole values.
