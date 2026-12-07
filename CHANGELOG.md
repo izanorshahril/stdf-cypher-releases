@@ -2,6 +2,26 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.16: Dashboard widgets, slicers and chart grid (2026-12-07)
+
+### Added
+- **Add widget gallery**: widgets are grouped by the question they answer, recommended for the loaded data with a reason, previewed at the current slice and configured before they are added. Kinds that cannot show this data are marked.
+- **New dashboard widgets**: insight card, one number, number rows with retest figures, yield against a goal, run slicer, section header, test table, bin table, top failing tests, and site by bin matrix (a site map above 8 sites).
+- **Slicers and cross-filter**: chips for site, bins, wafer and file with part counts, list and chip slicers, and a click on a bin, site, wafer or file bar filters every widget. Number cards show the all-parts figure beside the sliced one when they differ.
+- **Chart pages on the grid**: Test, Compare, Yield, Bin and the other chart pages lay their charts on the 24-column grid with drag, resize, Undo and **Reset layout**, saved per page. Cards stack one per row when the chart area is narrow.
+- Chipper can set or clear a dashboard slice and add the new table and slicer widgets.
+
+### Changed
+- Dashboard number cards and the run slicer follow the Lot Summary settings (excluded bins and tests, roles, run types), so their parts and final yield match Lot Summary.
+- Sliced to a first-pass run, number cards show its first-pass yield and label the final figure **Kept in final result**; the yield measure is named **Final yield**.
+- Top failing tests are ranked like the fail pareto.
+- The side bar scrolls its page links apart from the file list, so file rows never cover them.
+
+### Fixed
+- Wafer counts count distinct wafers on lot results; Yield trend fits data with several files.
+- The Add widget picker no longer overlaps at narrow widths, refuses blank required inputs and blocks Configure & add where the widget does not fit.
+- Ctrl+click on a run toggles it like the other slicers; a saved dashboard still draws when the widget gallery cannot load.
+
 ## v0.4.15: Dashboard grid and direct drag (2026-12-06)
 
 ### Added

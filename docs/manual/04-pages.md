@@ -50,14 +50,72 @@ Dropping a widget more than 65% over another widget of the same size swaps their
 With the keyboard, focus a widget's grip, press **Space** to grab it, use the arrow keys to move one cell, hold **Shift** with the arrow keys to resize, press **Enter** to drop, or press **Escape** to put it back.
 Every move or resize saves immediately and shows an **Undo** toast.
 Under 760 px, moving and resizing are off and the grips and corner handles are hidden.
-Use **Add widget** in the bar to add widgets from the catalog, and **Reset to automatic** to drop your saved layout.
-Each widget has one header with its grip, title or chart type picker, quick switches where applicable, **Expand**, and a **More** menu.
-From **More** you can select **Open full page** to jump to that view's dedicated page, **Minimise** (or **Restore**) to collapse the widget to its title strip while keeping its saved height, **Hide** to move it out of the grid, or **Remove** to delete it with an **Undo** toast.
+Use **Add widget** to open the gallery, or point at an empty grid spot and choose **Add here**.
+Browse by question or family, or search for a widget.
+Recommendations describe the loaded data and stay the same while you slice; the preview shows the current slice.
+Tiles that need a different data shape show the reason they are unavailable.
+Choose **Add now** to use the defaults, or **Configure & add** to set the title, fields, and Small, Default, or Full width size.
+In the gallery, press **/** for search, use the arrow keys to move between tiles, press **Enter** to configure, **Ctrl**+**Enter** to add, or **Escape** to close.
+Use **Reset to automatic** to drop your saved layout.
+The dashboard holds up to 24 widgets, including hidden widgets, notes, and section headers.
+Each widget has a header with a grip and a **More** menu, with a type picker and chart controls where applicable.
+From **More** you can select **Open full page** to jump to that view's dedicated page (carrying any active dashboard slice to the app-wide part filter), **Minimise** (or **Restore**) to collapse the widget to its title strip while keeping its saved height, **Hide** to move it out of the grid, or **Remove** to delete it with an **Undo** toast.
 Hidden widgets appear in the **Hidden (N)** button in the bar, where you can restore any widget or show all hidden widgets.
 A chart's type picker switches to an available figure, and chart settings can change its test and range where applicable.
+The hard- and soft-bin Pareto widgets switch to a **Bin table** in the same slot, and the test Pareto switches to **Top failing tests**.
+The **Bin table** starts with the pass bin and lists failing bins by part count, with a bar for each bin's share of the selected parts.
+Click a bin row to slice by it, or use **Ctrl**/**Cmd**+click to toggle it alongside other bins.
+The **Test table** shows test number, name, N, mean, Cpk, fail %, and lower and upper limits.
+Select a column heading to sort.
+In a narrow widget the limits go first, then N and mean, so the test, name, Cpk and fail % stay in view; use **More columns** to show them all.
+**Top failing tests** ranks up to ten tests by first failures and shows each test's yield loss as a share of the selected parts.
+Click a row in either test table to save the focused test with an **Undo** toast.
+Click the focused row again, or choose **Clear focus** from the Test table's **More** menu, to clear it.
+Tables and slicer lists keep their scroll position when the dashboard redraws, and the selected row stays in view.
+From a row's actions, choose **Filter the app to parts first failing this test** to apply the current slice and the first-failing test to the app filter.
+Use **Follow focused test** in a test chart's **More** menu to link it to the focused test.
+Test charts added while a test is focused follow it by default, and their titles show that test.
+The **Site × bin matrix** shows each site's yield and the shares of its parts in failing hard bins.
+Click a failing-bin cell to slice by its site and hard bin together, keeping the other slice fields; click it again to clear that site and bin.
+Use **Ctrl**/**Cmd**+click to add a cell's site and bin to the slice.
+With more than eight sites, the widget shows a site map in site-number order.
+Click a site to slice by it, or choose **Show matrix** to save the matrix view for that widget.
+For a lot result, the tables and slicers count each die by its final result.
+Use **Single number** to show a measure and, while the dashboard is sliced, its change from the unsliced baseline.
+Its sparkline shows the measure by file when there are several files, or by wafer.
+When the data has retests, final-result measures are shown by wafer, because each earlier run keeps only part of its parts in the final result.
+**Number rows** shows first-pass yield, final yield, recovered parts, and the lowest site yield when a first run and its retest are both present.
+A retest file on its own shows parts, yield, sites and files, as it has no first pass to recover parts from.
+The number cards and the run slicer use the Lot Summary settings: matching fields, run types, included runs, and the bins and tests that are not retested.
+A lot result keeps the settings it was built with.
+The number cards cover one of three scopes, from the app filter and the slice together:
+- All runs: every run of each retest group is in scope, and the cards show the original first-pass yield and the final result.
+- First pass only: exactly the first-pass runs of each group are in scope.
+  The cards show their first-pass yield, and the final figure counts only the parts these runs keep in the final result, labelled **Kept in final result**.
+- Part of a group: any other set of runs, such as one retest.
+  First-pass yield is left blank, and the final figure is again **Kept in final result**.
+**Yield against goal** uses the Yield rule in Formatting unless you enter a goal, and shows the difference in percentage points.
+The **Insight card** ranks findings for the current selection.
+Open a finding's actions to slice to its parts or apply its clause to the app, focus its test, or open its page, as available.
+Resize the card to reveal more findings.
+Use a **Section header** to label related widgets; its grip and **More** menu appear on hover or keyboard focus.
+When a dataset has more than one site, hard bin, soft bin, wafer or file, a slicer bar appears between the dashboard toolbar and the grid.
+Each slicer chip opens a checklist popover with part counts, **All** and **None** buttons, and a search box when there are more than 12 values; use the arrow keys and **Space** to toggle options and **Escape** to close the popover.
+Add a **Slicer list** or **Slicer chips** widget and choose a field that varies in the loaded data to put its slice controls on the grid.
+With two or more files, **Run slicer** lists files by test start time and shows their run types and part counts.
+On a lot result, a run's count is the parts it keeps in the final result, shown as **in final result**.
+Click a run to select that file in the slicer bar, or **Ctrl**/**Cmd**+click to add another run to the selection.
+Click a value to toggle it, use **Clear** to reset that field, and use the list's search box to find values.
+A selected value that the other slice fields leave with no parts stays in the list, pressed, with a count of 0.
+Parts with no value for the field (no wafer) are listed but cannot be sliced.
+Slicer counts reflect the app filter and selections in the other slice fields.
+With **Drill-through** off, clicking a bar on a hard bin, soft bin, site yield, wafer yield or file yield widget slices the dashboard to that value, and **Ctrl**/**Cmd**+click adds or removes values in that field.
+Dashboard slicers are a dashboard-only layer ANDed with the app-wide part filter in the side panel, save immediately with an **Undo** toast, and show each tile's unsliced baseline beside the Key numbers.
+Remove individual chips with **×**, select **Clear all** to drop the dashboard slice, or select **Apply to the app** to add the slice to the app-wide part filter.
+If a redraw fails, the toolbar shows the error with **Retry** and the widgets are dimmed: they still show the last data drawn.
 Turn on **Drill-through** to select a hard or soft bin from the corresponding widget or the bin picker.
 The Fail Pareto and its table use that bin's parts, and selecting a test opens its histogram, trend, and box plot below the dashboard.
-Widgets with saved tests keep their own test and scope.
+Test charts with their own saved tests keep those tests when you drill through a bin.
 With AI and app changes enabled, select **Ask Chipper** and describe a dashboard to generate, such as “Generate a dashboard with yield by site and a histogram of test 1000.”
 Chipper replaces the layout with widgets from the catalog, and **Undo** restores the previous dashboard.
 Once changed, the dashboard is yours and is used for every file; **Reset to automatic** drops it.

@@ -109,28 +109,33 @@ Pages with charts have a bar of options above them; every chart follows, and the
 
 ## Chart cards
 
-On both tabs of Test each chart is a card with a small header:
+On the chart pages (Test, Yield, Bin, Dashboard, Abnormal Part, Abnormal Test, ANOVA and Kill & Catch), each chart sits in a card with a small header:
 
+- its **grip** (in the 24-column layout) to drag the card to a new position, or focus it and use **Space** to grab, arrow keys to move, **Shift** with arrow keys to resize, **Enter** to drop and **Escape** to cancel;
 - its **type menu**, to show the same data another way (a histogram as a box plot, a CDF or a trend, say), at once and without a new calculation;
 - **Settings** (the gear): the chart's look, see below;
-- **Expand** (⤢), so the chart fills the page, or on Test (This file) the space between the tests and the statistics; Escape or the button again puts it back;
-- **More** (⋯, or a right click on the header): collapse the card to its title, copy the chart as an image, save it as PNG, or reset the zoom.
+- **Expand** (⤢), so the chart fills the page, or on Test the space between the tests and the statistics; Escape or the button again puts it back in its grid cell;
+- **More** (⋯, or a right click on the header): minimise the card to its title strip, hide it, copy the chart as an image, save it as PNG, or reset the zoom.
 - Hover, focus, or click the **Export chart** button to open **Save as PNG** and, if the browser supports image copying, **Copy to clipboard**.
 - Both actions export the displayed chart at twice its on-screen resolution.
 - **Include background in chart exports** in **More** applies the current theme's background to both copied and saved PNGs.
-- Charts without a card header have the same three controls in the chart toolbar.
+- Charts without a card header have the same export controls in the chart toolbar.
 - Exports start transparent, and the background preference is remembered.
-- **Span two columns** widens a card in place where the layout allows it and is available when the card is restored to the grid.
 - Right-click a bar or point and open **Series appearance** to change opacity, or change the symbol and size on a series of points.
 
-The type and the collapsed state of each card are kept for that page. More pages follow.
+Site and Part Trail keep their workbench layouts and use the same card header on their charts.
 
-### Chart height
+### Chart grid and size
 
-On both tabs of Test, Abnormal Test and Bin the charts take the height that puts their first two rows in the window, from where the charts start down to the bottom of the page; they size again when the window or a panel changes.
-They are never shorter than 200 px, so a small window scrolls.
-Drag the bottom edge of any chart (the short bar that shows on hover) to make every chart of the page taller or shorter at once, or focus the edge and use the up and down arrow keys.
-The height you set is kept for that page; a double click on the edge fits the charts to the window again.
+Chart decks on Test (This file and Compare), Yield, Bin, Abnormal Part, Abnormal Test, ANOVA and Kill & Catch use a 24-column snap grid with 40 px rows and 12 px gaps.
+When the window is under 760 px wide or the chart deck has less than 640 px of space, cards flow one per row at full width in reading order, with moving and resizing off.
+Each card defaults to 12 by 8 cells (two per row; wide cards such as a site-split trend default to 24 by 8) with a minimum of 6 by 6 cells.
+Drag a card's bottom-right corner handle to resize it, or drag its header grip to move or swap it without overlapping other cards.
+Every move and resize saves immediately per page and slot (surviving test changes, reloads and new files) and shows an **Undo** toast.
+Minimised cards occupy a single row while keeping their saved height, and hidden cards take no cells and show a **Show** button to bring them back.
+Small cards automatically simplify to compact size tiers (hiding axis titles, plot toolbar or legend as needed so charts stay inside their boxes).
+On chart pages, choose **Reset layout** in a card's **More** menu to restore the page's defaults, with **Undo**.
+On the Dashboard, choose **Reset to automatic**.
 
 A card's **Settings** include histogram bin size, **2D** or **3D** for bars and histograms, point and line appearance, opacity, and axis range.
 Histograms start in 3D and other bars start in 2D.
