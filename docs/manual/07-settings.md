@@ -5,6 +5,42 @@ Each page that uses a setting shows its value with a link back here.
 Use **Search settings** or choose a section in the left navigation.
 Minimize the navigation to keep just the icons.
 
+## Profiles
+
+A profile is a named set of settings that is put on by itself when the open files call for it, such as one program's field names, part identification and theme.
+**Default** holds the settings you had before making a profile, and is used whenever no other profile fits.
+A profile keeps its own copy of field names, Auto lot, Lot summary columns, run types, Auto rename, part identification, labels, other trace fields and the number format.
+It uses Default's look (theme, light or dark, fonts, chart colours and cell rules) until you tick **Appearance and cell rules** in its window.
+Opening files, pages, the resource monitor, AI and updates are the same for every profile.
+
+**Manage profiles…** opens the profile window, where the names and rules live, out of view on the Settings page.
+There you make a profile (**+ New**, or **New from open files**, which fills in the program), rename, duplicate, delete, import and export profiles.
+**When this profile applies** lists its rules: pick a field, MIR or SDR, under the name you gave it in Field names, and type one or more values separated by commas.
+Every row must match, and any value in a row counts.
+`*` stands for any text, and case does not matter, so `ABC*` matches ABC_FT1 and abc2.
+Below the rules, **Matches 3 of 5 open files** lists each open file, with the first rule a file fails.
+**Settings this profile keeps** says which sections it holds; an unticked section uses Default's, and a change to it in Settings changes Default.
+
+Each time files are opened or closed, the app looks at every open file (each file of a merged dataset on its own, lot results left out):
+
+- First, it looks for profiles that match every open file; when more than one does, the one with more rules wins, and a tie counts as a disagreement.
+- When no profile matches every file, each file picks its most specific match on its own, and Default is used because files match different profiles or some match none.
+- When no file is open, Default is used.
+
+A notice says which profile is in use and why, with **Pin** to keep it, **Change** to pick another, or a **Use** button for each profile the files disagree on.
+The status bar shows the profile in use; click it for the same choices, **New profile from open files…** and **Manage profiles…**.
+A pinned profile stays until you choose **Choose by the open files again** or close every file.
+Ctrl+K finds **Use profile** by name.
+Each window keeps its own profile in use.
+
+The cards on this page edit the profile in use and show a neutral label (`Profile: Default`, `Profile 2`, or **All profiles**) beside their title, keeping real profile names in the profile window.
+**Formatting** shows separate pills for **Numbering** and **Conditioning**, so keeping a profile's own number format never detaches its look from Default.
+**This page edits** picks another profile to edit; it stays in use until you leave Settings, then the open files choose again (an explicit pin from the status bar, Ctrl+K or the profile window stays after leaving Settings).
+A card that uses Default's says so, with a button to give the profile its own copy.
+**Reset the profile in use to defaults** (or **Reset Default to defaults**) resets only the sections that profile keeps, leaving Default's settings untouched; **Reset app settings** resets the settings shared by every profile.
+Untick **Show profile names in the status bar and notices** to see "Profile 2" instead of a name while sharing your screen.
+Exports hold only the profiles' rules and settings; reports and data exports never name a profile.
+
 ## Opening files
 
 The number of threads for loading several files and for reading one file (0 is one per core, the default).
@@ -13,8 +49,11 @@ The `--threads` option and the `STDF_CYPHER_THREADS` variable set the same thing
 
 ## Field names
 
-Set the names used for MIR fields in Summary, **Auto lot** and Lot details.
-Type a name in the box under the MIR field name (such as OPER_FRQ or ENG_ID), or leave it empty to use the app's name.
+Set the names used for MIR and SDR fields in Summary, **Auto lot**, Home, Lot details and the Dashboard **Auto slicer**.
+The **SDR** section covers the type and ID fields for handlers, probe cards, load boards, DIBs, cables, contactors, lasers and extra equipment.
+Lot details shows the equipment recorded for each site's group.
+An SDR override applies to the whole file, and clearing it restores the recorded site-group values.
+Type a name in the box under the record field name, such as OPER_FRQ or HAND_ID, or leave it empty to use the app's name.
 
 ## Auto lot
 
@@ -24,7 +63,8 @@ Automatic [lot results](03-files.md#lot-results) require **group** to be on.
 ### Lot matching
 
 Runs must share Lot, Program and Step name (OPER_FRQ) by default to belong to one lot.
-Tick at least one of lot, sublot, product, program, rev, step, step name, flow, temp, tester, tester type, engineering ID and operator.
+Tick at least one field, such as lot, program, step name, or a populated SDR equipment field.
+For an SDR field, runs match when they have the same distinct equipment values, including any Lot details overrides.
 **Default** restores that set; **Uncheck all** clears the boxes so you can tick a new set, which is saved once one field is ticked.
 Summary puts such runs in one table, and a Files group gets one lot result for them.
 Engineering runs (MODE_COD E) are left out of lot results.

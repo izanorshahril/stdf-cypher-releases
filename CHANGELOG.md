@@ -2,6 +2,30 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.18: Settings profiles, Auto slicer and Kill & Catch tiers (2026-12-08)
+
+### Added
+- **Settings profiles**: profiles picked automatically from the open files' MIR and SDR fields (for example program or handler). Each profile holds its own field names, lot matching, part identification, labels, number formats and, if you choose, its own theme. When no one profile fits every open file, Default is used and a notice says why. Profiles are named and edited in their own window, so their names stay off the Settings page; the status bar shows the profile in use and can pin one.
+- **Dashboard over all open files**: the dashboard shows every open file at once, with lot results in place of their runs, and Compare by file, lot or CMOD.
+- **Auto slicer** on the dashboard, grouped Lot, Process, Equipment, Test, Part and Other, showing only the fields that vary across the open files, under your field names.
+- **SDR fields** (handler type and ID, probe card, load board and the rest) in Field names, Lot details, Summary, Auto lot and part filters.
+- **Records** explains every STDF V4 record: what each field means, with examples and where the app uses it.
+- **Kill & Catch guard band**: the limit on the charted test that would have killed the caught parts, and how many other parts it would have killed with them.
+- Kill & Catch names a site or wafer that holds clearly more of the caught parts, so a socket or wafer is checked before a test limit.
+- `stdf-cypher ops run kill_catch` gives the Kill & Catch ranking to scripts and agents.
+
+### Changed
+- Kill & Catch ranks earlier tests in three tiers: failed, then alarm (the result's alarm flag or an instrument alarm naming the test, tested like failures), then unusual values. The **Score** is a Kill score from 0 to 1 banded by tier, beside **Tier** and **Sep** columns. Separation counts caught parts that spread both ways and weighs how many caught parts a test measured.
+- Kill & Catch shows one alarm column, **Caught alarms**, counted on the caught and other parts, instead of the whole file's alarms.
+- A part caught in the later run and passed on its retest counts once, as caught.
+- Dashboard tables scale units and draw faster.
+
+### Fixed
+- Kill & Catch: the status line says caught parts, failing candidates show their failing attempt, and a test whose values have no spread no longer flags every part in the guess ranking.
+- Lot details keep an SDR override when one site group is blank.
+- Dashboard limits, filters and run types follow the files in each slice.
+- Charts finish redrawing before they are released.
+
 ## v0.4.17: Histogram limits, Lock test and Kill & Catch ranking (2026-12-07)
 
 ### Added

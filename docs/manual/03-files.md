@@ -101,8 +101,11 @@ Use **Settings → Auto lot** or the **lot** checkbox in the File pane to turn o
 ## Lot details
 
 A file with a missing or wrong lot, step, program, CMOD or mode in its MIR can still join its lot.
-The **Edit** button of a dataset (on its row in the Files list, shown on hover, and on its card on Home) opens **Lot details** for its files with these five values: each box starts with the file's own value, which you can select and copy, and a value you change replaces it in the app (the box is outlined; empty it or use **Reset** for the file's own again).
-The STDF file is not changed, but every page reads the new values: Yield, Summary, the File pane, merging and the part filter (`lot = ...`).
+The **Edit** button in the Files list or on Home opens **Lot details**.
+The editor shows the five MIR values and an **SDR** section with the equipment recorded for each site's group.
+An outlined box shows an override, which applies to the whole file.
+Clear an override or use **Reset** to restore the file's recorded values.
+The app stores these edits separately from the STDF file and uses them in Summary, the File pane and the part filter.
 **Edit lot details** in a dataset's right-click menu opens the same.
 After a change, a lot result the change undoes (a CMOD changed, say) is built again.
 While an analysis is still reading the file, saving waits a few seconds and then says so, with nothing changed; save again when it finishes.

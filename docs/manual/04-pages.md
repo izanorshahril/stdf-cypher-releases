@@ -41,7 +41,9 @@ Every page that uses one shows its value with a link back here.
 
 ### Dashboard
 
-The file at a glance, made from its data: the key numbers, the hard bins, yield by site (soft bins with one site), the tests that fail the most parts, yield by wafer and by file when there are several, and histograms of the two tests that fail most (the identity tests of Settings left out).
+All open files at a glance, made from their data: the key numbers, the hard bins, yield by site (soft bins with one site), the tests that fail the most parts, yield by wafer, file and lot when there are several, and histograms of the two tests that fail most (the identity tests of Settings left out).
+The dashboard counts each source once, using Auto lot results first, then datasets made with **Merge into one dataset**, then the remaining files.
+Tests match across files by test number and name, and a test missing from a file contributes no parts from that file.
 The stacked bin map (Hard-bin wafer map) is on the Bin page; add it here as a widget when you want it.
 Widgets sit on a 24-column snap grid at 760 px and wider, and stack into 1 column under 760 px without changing the saved layout.
 Drag any widget by its header grip to move it, or drag its bottom-right corner handle to resize it down to its kind's minimum size.
@@ -61,7 +63,7 @@ The dashboard holds up to 24 widgets, including hidden widgets, notes, and secti
 Each widget has a header with a grip and a **More** menu, with a type picker and chart controls where applicable.
 From **More** you can select **Open full page** to jump to that view's dedicated page (carrying any active dashboard slice to the app-wide part filter), **Minimise** (or **Restore**) to collapse the widget to its title strip while keeping its saved height, **Hide** to move it out of the grid, or **Remove** to delete it with an **Undo** toast.
 Hidden widgets appear in the **Hidden (N)** button in the bar, where you can restore any widget or show all hidden widgets.
-A chart's type picker switches to an available figure, and chart settings can change its test and range where applicable.
+A chart's type picker switches to an available figure, and chart settings can change its test, axis range, and **Compare by** grouping (**All parts**, **Site**, **File**, **Lot**, or **CMOD**) where applicable.
 The hard- and soft-bin Pareto widgets switch to a **Bin table** in the same slot, and the test Pareto switches to **Top failing tests**.
 The **Bin table** starts with the pass bin and lists failing bins by part count, with a bar for each bin's share of the selected parts.
 Click a bin row to slice by it, or use **Ctrl**/**Cmd**+click to toggle it alongside other bins.
@@ -99,22 +101,32 @@ The **Insight card** ranks findings for the current selection.
 Open a finding's actions to slice to its parts or apply its clause to the app, focus its test, or open its page, as available.
 Resize the card to reveal more findings.
 Use a **Section header** to label related widgets; its grip and **More** menu appear on hover or keyboard focus.
-When a dataset has more than one site, hard bin, soft bin, wafer or file, a slicer bar appears between the dashboard toolbar and the grid.
+The **Auto slicer**, between the toolbar and grid, shows varying fields in collapsible **Lot**, **Process**, **Equipment**, **Test**, **Part** and **Other** groups.
+A field appears when its values differ across open files, site groups or parts.
+The equipment fields follow the head and site of each part, and MIR and SDR labels use the aliases in **Settings > Field names**.
+Run type uses the configured rules and per-run overrides, and the MIR Mode has a slicer of its own when it varies.
+The Test number choices count parts that logged each test.
+Part slicers use the IDs and labels from **Settings > Part identification**.
+The Other group uses enabled tests and their names from **Settings > Other trace fields**.
 Each slicer chip opens a checklist popover with part counts, **All** and **None** buttons, and a search box when there are more than 12 values; use the arrow keys and **Space** to toggle options and **Escape** to close the popover.
 Add a **Slicer list** or **Slicer chips** widget and choose a field that varies in the loaded data to put its slice controls on the grid.
 With two or more files, **Run slicer** lists files by test start time and shows their run types and part counts.
 On a lot result, a run's count is the parts it keeps in the final result, shown as **in final result**.
-Click a run to select that file in the slicer bar, or **Ctrl**/**Cmd**+click to add another run to the selection.
+Click a run to select that file in the Auto slicer, or **Ctrl**/**Cmd**+click to add another run to the selection.
+Saved File slices identify the original files when you reopen them in a different order.
 Click a value to toggle it, use **Clear** to reset that field, and use the list's search box to find values.
 A selected value that the other slice fields leave with no parts stays in the list, pressed, with a count of 0.
 Parts with no value for the field (no wafer) are listed but cannot be sliced.
 Slicer counts reflect the app filter and selections in the other slice fields.
-With **Drill-through** off, clicking a bar on a hard bin, soft bin, site yield, wafer yield or file yield widget slices the dashboard to that value, and **Ctrl**/**Cmd**+click adds or removes values in that field.
+With **Drill-through** off, clicking a bar on a hard bin, soft bin, site yield, wafer yield, file yield or lot yield widget slices the dashboard to that value, and **Ctrl**/**Cmd**+click adds or removes values in that field.
 Dashboard slicers are a dashboard-only layer ANDed with the app-wide part filter in the side panel, save immediately with an **Undo** toast, and show each tile's unsliced baseline beside the Key numbers.
 Remove individual chips with **×**, select **Clear all** to drop the dashboard slice, or select **Apply to the app** to add the slice to the app-wide part filter.
+**Apply to the app** and **Open full page** switch to the dataset that holds the selected files when necessary.
+Both actions are unavailable when a file slice spans several datasets or matches no open file.
 If a redraw fails, the toolbar shows the error with **Retry** and the widgets are dimmed: they still show the last data drawn.
 Turn on **Drill-through** to select a hard or soft bin from the corresponding widget or the bin picker.
-The Fail Pareto and its table use that bin's parts, and selecting a test opens its histogram, trend, and box plot below the dashboard.
+The Fail Pareto and its table use that bin's parts within the current dashboard scope and slice.
+Select a test to open its histogram, trend, and box plot for the same parts below the dashboard.
 Test charts with their own saved tests keep those tests when you drill through a bin.
 With AI and app changes enabled, select **Ask Chipper** and describe a dashboard to generate, such as “Generate a dashboard with yield by site and a histogram of test 1000.”
 Chipper replaces the layout with widgets from the catalog, and **Undo** restores the previous dashboard.
@@ -125,7 +137,9 @@ A widget the file cannot show (a test it lacks, yield by wafer with one wafer) i
 ### Summary
 
 Every opened file as one run of its lot, in test order: good, bad, total and yield, the yield of each site and the parts in each hard or soft bin.
-**Columns** picks the MIR fields shown beside them (mode, CMOD, step name, engineering ID, tester, station, program, rev, start and finish by default); Settings, Field names renames them.
+**Columns** picks the MIR and SDR fields shown beside them.
+Mode, CMOD, step name, engineering ID, tester, station, program, rev, start and finish are shown by default, along with equipment fields that hold values.
+**Settings > Field names** renames the MIR and SDR columns.
 **Values** switches every number column between % and Count; its hint says what each means.
 Sites show yield % or good parts, bins their share of the run (the fail rate of a fail bin) or their parts, and tests the share of the run's parts that first failed them or the count of those parts.
 **Bins** starts at Hard and can show soft bins or hide bin columns.
@@ -485,31 +499,38 @@ Parts that fail a test in a later run (caught), traced back to an earlier run of
 
 - **Runs**: the earlier run (kill) and the later run (catch). They start on the earliest and the latest file by test time (MIR START_T), of the Files selection when it holds two or more files; ⇄ swaps them.
 - **Catch side** (left): the later run's tests, the most failed first, and the chart of the catch test, caught parts against the others. The page opens on the test most parts fail; click another test to change it.
-- **Kill side** (right) ranks the earlier run's tests against the other parts that link to both runs.
-  **Already failed in the earlier run** comes first when at least two caught parts failed the test, their fail rate is at least 10 percentage points higher, and the one-sided Fisher test passes a 5% Benjamini–Hochberg threshold across the earlier tests.
-  These tests are ordered by the difference in fail rates, then by value separation.
-  **Abnormal values** is ordered by value separation (`|2 × AUC − 1|`), with the shift in robust sigma and the share beyond 3 sigma shown alongside.
-  The **Section** column names each test's section (**Already failed** or **Abnormal**, with the full name on the cell); its filter picks one section.
+- **Kill side** (right) ranks the earlier run's tests against the other parts that link to both runs, in three tiers.
+  **Failed** comes first: at least two caught parts failed the test, their fail rate is at least 10 percentage points higher, and the one-sided Fisher test passes a 5% Benjamini–Hochberg threshold across the earlier tests.
+  **Alarm** comes next: the same rule on alarms, counting the result's alarm flag and any instrument alarm (GDR or DTR) that names the test. A few random alarms across the run do not pass it, so they never outrank a real drift.
+  **Abnormal** values come last, by value separation.
+  The **Tier** column names each test's tier; its filter picks one tier.
+- **Score** is the Kill score, from 0 to 1, banded by tier so that sorting by it keeps the tiers in order: 0.80 to 1.00 for Failed (by the excess share of caught parts that failed), 0.60 to 0.79 for Alarm (by the excess share that alarmed), and below 0.60 for Abnormal (separation times the share of caught parts the test measured, so a test that ran on few of them counts for less).
+  **Sep** is the separation itself: the one-sided `|2 × AUC − 1|`, or the two-sided separation (each value's distance from the other parts' median) times 0.95, whichever is larger, so caught parts that spread both ways count too.
+  Shift σ and Beyond 3σ % show the shift in robust sigma and the share beyond 3 sigma; AUC is one click away under Columns.
   The table keeps this order until you sort it by a column.
-  The chart opens on the first test in the failure section, or on the top abnormal-value test if its separation is at least 0.4.
+  The chart opens on the top test when it is in the Failed or Alarm tier, or when its Kill score is at least 0.236 (separation 0.4 over every caught part).
   Click any test to chart it.
-- **Caught failed** and **Others failed** count each part once if it failed the test on any earlier attempt, including a recorded failure without a value.
+- **Guard band**, above the Kill charts when the parts are traced: the limit on the charted test that best separates the caught parts from the other linked parts, how many caught parts it would have killed, and how many other linked parts it would have killed with them (the overkill), on the value each part last tested with.
+- When one site (or wafer) of the earlier run holds clearly more of the caught parts than of the other linked parts (the same Fisher and Benjamini–Hochberg rule), a note under the Kill heading names it: check the socket, contactor or wafer before a test limit.
+- **Caught failed** and **Others failed** count each part once if it failed the test on any earlier attempt, including a recorded failure without a value. **Caught alarms** (shown when any part alarmed) and **Others alarms** (under Columns) count alarms the same way.
   **Passed on retest** (shown when any part has one) counts, for caught and other parts, those that failed and then passed the same test on a later attempt.
-  Score, AUC, Shift σ and Beyond 3σ % use each part's last attempt; the Kill chart draws a part that failed on an earlier attempt at that attempt, and says so above the chart.
+  Sep, AUC, Shift σ and Beyond 3σ % use each part's last attempt; the Kill chart draws a part that failed on an earlier attempt at that attempt, and says so above the chart.
 - Every attempt counts only when the attempts are in the earlier run's dataset: open the first-pass file and its retest file merged into one dataset (a retest file opened on its own is a separate run).
   When each part has only one attempt in the earlier run, for example with the retest file opened on its own or with a dedup option, a note under the Kill heading says so.
 - **Kill on the left** (beside the run pickers) swaps the two sides, so the earlier run comes first as on Trace; the choice is kept. **Catch on the left** puts them back.
 - Parts are linked by the ID of **Part identification** (Settings) that links the most parts, of those that name one physical part in every file: wafer, X, Y from tests and part text (part IDs and X/Y restart in every file, so they do not link runs).
 - When caught parts in the later run cannot be traced to the earlier run (either they have no linking ID or they are first seen in the later run), **Earlier-run candidates** lists the earlier run's untraced parts and ranks the earlier tests on them.
   The same failure rule compares candidates with the other earlier parts, and Abnormal Test scoring ranks the remaining tests.
-  **Flag** says why a test is there: **FAIL**, significantly more candidates failed it than other earlier parts (these come first); **PART**, a candidate's value is abnormal; **OK**, neither.
+  **Flag** says why a test is there, in this order: **FAIL**, significantly more candidates failed it than other earlier parts; **ALARM**, significantly more candidates alarmed on it; **PART**, a candidate's value is abnormal; **OK**, none of these.
   When the runs link and a caught part has no ID, the earlier parts with an ID that matched no later part are candidates too: a part damaged after its ID tests can fail before them in the later run. **Kind** tells the two apart, and **Include earlier parts that passed** (beside the run pickers, on by default) decides whether earlier parts that passed can be candidates.
   The section states plainly that these are candidates, not traced parts, and shows how many candidates of each kind exist against how many unlinked caught parts.
   Select a test in the candidate ranking to chart the untraced candidates against the other parts in the earlier run.
-- When too few caught parts can be linked, for example because they failed in the later run before the tests that hold their ID, the ranking is a **guess**: the earlier tests that flag about as many parts (failed, alarm, or beyond 4 robust sigma) as were caught. The page says so.
+- When too few caught parts can be linked, for example because they failed in the later run before the tests that hold their ID, the ranking is a **guess**: the earlier tests that flag about as many parts as were caught, tests with failures first, then alarms, then values beyond 4 robust sigma. The page says so.
+  Each part counts once, under its strongest reason; a test whose values have no spread flags nothing beyond 4 sigma. **Match** is how close the count comes (1 the same).
   When no earlier test flags about as many parts, or no part fails the catch test, the Kill ranking and charts clear and a warning says why.
-- In traced mode, a warning appears if the failure section is empty and no abnormal-value test reaches 0.4 separation.
-  When the failure section is empty and fewer than 10 caught parts link, a note explains why two failing parts give limited evidence.
+- In traced mode, a warning appears if the Failed and Alarm tiers are empty and no abnormal-value test reaches a Kill score of 0.236. There is no prediction then: pick a test to chart it.
+  When neither the Failed nor the Alarm tier has a test, fewer than 10 caught parts link, and some test failed or alarmed on two of them, a note explains why two parts give limited evidence.
+- Scripts and agents run the same ranking with `stdf-cypher ops run kill_catch earlier.stdf later.stdf` (see `stdf-cypher ops describe kill_catch`).
 
 The part filter of the side panel applies to both runs.
 Both runs use the same chart cards as Test (This file), two per side (a histogram above a trend), so the screen holds four; each card's kind can be changed.
@@ -541,6 +562,9 @@ The part filter applies; the population does not, because the yield check needs 
 
 Every STDF record of the dataset: the file map at the top draws how the file is built, and the table under it lists the records by type, paged.
 A record opens from either: pick it in the map, or pick its type in **Record type** and click its row.
+The record card explains what the record does and where it appears in the file.
+Open **Record reference** for practical examples, how the app uses the record, and the types and meanings of its fields, including optional fields absent from the selected record.
+Use **Ctrl+K** to find a reference by record abbreviation or full name, even when that record type is absent from the current file.
 PRR opens as the part table (part text, alarms and first fail, with the part filter applied); click a part for its results and its raw PIR to PRR records.
 **Touchdown and loop per part** (off by default) adds a touchdown summary and a touchdown and loop column, estimated from the file; when on, set where touchdowns start (1 or 0) and how loops are counted (whichever repeats more, part ID, part text or no loops).
 **PRR as** switches to raw fields.

@@ -10,6 +10,9 @@ Pages and exports that work on the whole file or count whole runs say so.
 |---|---|
 | Fields | `part_id file head site x y xy hbin sbin pass fail part_status wafer lot sublot num_test test_t part_txt index retest alarm inst_alarm first_fail first_fail_key n_fails loadboard site_loadboard odd even` |
 | Test values | `t[1000]` (test number), `t["VDD_LEAK"]` (name), `t["1000:VDD_LEAK"]` (key) |
+| Tests logged for a part | `tested(1013, 1020)` (any listed test number or name) |
+| Configured part IDs | `part_key("tests:5100") = "42"`, `part_key("w_x_y:80100,80101,80102") = "W12X-2Y25"` |
+| SDR equipment | `hand_id = "H01"`, `card_id in ("PC-01", "PC-02")` |
 | Comparison | `=  ==  !=  <  <=  >  >=` |
 | Sets and ranges | `hbin in (2, 5..9)`, `site not in (3)`, `t[1000] between 0.1 and 0.4` |
 | Regular expressions | `wafer ~ "W0[1-3]$"`, `part_txt !~ "RETEST"` |
@@ -26,6 +29,10 @@ Use `part_status = unknown` for parts without a valid PRR verdict.
 Bare `fail` selects confirmed part failures and `not pass` includes unknown parts.
 Test status expressions accept several test references and select parts for which any reference meets the condition.
 The flags can overlap, so a recorded failure can also match `alarm(1013)` while its numeric result remains inside the limits.
+Equipment filters use the part's file, head and site, including any file-wide override in Lot details.
+The SDR text keys are `hand_typ`, `hand_id`, `card_typ`, `card_id`, `load_typ`, `load_id`, `dib_typ`, `dib_id`, `cabl_typ`, `cabl_id`, `cont_typ`, `cont_id`, `lasr_typ`, `lasr_id`, `extr_typ` and `extr_id`.
+When more than one site group covers a part, a test such as `hand_id in ("H01", "H02")` matches if any applicable value matches.
+The Dashboard's file-level MIR and Run type slices translate to the matching file indexes in each dataset.
 
 ## Examples
 
