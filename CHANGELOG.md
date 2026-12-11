@@ -2,6 +2,24 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.19: Kill & Catch rule sets, per-window settings and limit labels (2026-12-11)
+
+### Added
+- **Kill & Catch rule set**: up to five test cuts that together catch the most caught parts. Each rule shows the parts it adds, the running total, caught parts with no reading and the good parts it would kill. A rule joins the set only when it separates well and kills no more new good parts than the caught parts it adds. When the earlier run spans several lots, wafers or files, one group is held out and the set's catch and overkill on it are shown. No set is offered when the page has no traced prediction.
+- **Analyse missed parts** on Kill & Catch: for caught parts the rule set misses, the tests that make each part odd (Abnormal Part's robust z-scores), up to 50 parts.
+- `stdf-cypher ops run kill_catch` takes `allow_xy=true` to link two runs of the same wafer by bare X/Y coordinates.
+
+### Changed
+- Each window uses its own settings profile for results: loadboard test, WXY and test label formats and automatic names travel with each request, so another window's settings never change what this one shows. Lot results are shared only between windows on the same runs and recipe, survive a reload, and are released when a window closes or loses its connection for 10 seconds.
+- LL and UL labels no longer overlap when limits are close: labels stagger from where they land on the chart and are placed again after zoom and resize, with the lines at their exact values.
+- Settings profiles save safely across windows and the desktop app's New Window: a deleted profile no longer lets another window overwrite Default, a failed save is undone with a message, and the last rule edit is kept when a window closes.
+
+### Fixed
+- Dashboard final yield counts a retest opened as its own file the same way as a merged lot; runs with a blank lot stay apart, tied start times keep the file list's order, and merged files with different units per file keep their units.
+- Dashboard file filters read numbers such as `.5` and `1e-3`, and the reference unit comes from a file with readings.
+- Kill & Catch counts a part's repeated attempts once, keeps parts that an earlier ID tells apart, keeps a part's ID in small selections, and its guard band keeps the same counts as the chart.
+- A settings profile with no matching file says so even when Default is already in use.
+
 ## v0.4.18: Settings profiles, Auto slicer and Kill & Catch tiers (2026-12-08)
 
 ### Added

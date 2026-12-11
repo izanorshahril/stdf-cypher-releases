@@ -1,6 +1,6 @@
 # Settings
 
-Settings are kept on this PC in `%APPDATA%\stdf-cypher` and shared by every window.
+Settings are kept on this PC in `%APPDATA%\stdf-cypher`.
 Each page that uses a setting shows its value with a link back here.
 Use **Search settings** or choose a section in the left navigation.
 Minimize the navigation to keep just the icons.
@@ -32,6 +32,9 @@ The status bar shows the profile in use; click it for the same choices, **New pr
 A pinned profile stays until you choose **Choose by the open files again** or close every file.
 Ctrl+K finds **Use profile** by name.
 Each window keeps its own profile in use.
+Filters, charts and exports use that window's loadboard test, label formats and automatic file names.
+When a window regains focus, it picks up settings saved in other windows, including any sections it inherits from Default.
+If another window deletes the profile in use, the window loads Default the next time it gains focus or a save detects the deletion.
 
 The cards on this page edit the profile in use and show a neutral label (`Profile: Default`, `Profile 2`, or **All profiles**) beside their title, keeping real profile names in the profile window.
 **Formatting** shows separate pills for **Numbering** and **Conditioning**, so keeping a profile's own number format never detaches its look from Default.

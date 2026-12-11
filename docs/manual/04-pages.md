@@ -306,6 +306,7 @@ The tests on the left, the charts of one test in the middle and the statistics o
 - **Figures** above the layers in Statistics picks what each layer shows: mean, sigma, Min / Max, LL / UL (the limits), median and Cp / Cpk by default; N can be added.
   A long test name is cut to fit; hover it for the whole name.
 - Dashed limit lines mark the test's lower and upper limits where available.
+  Labels stagger when they would overlap and reposition as you zoom or resize, with each line still marking its exact value.
   When a limit varies across the plotted parts, the histogram and the dashboard histogram widget show a shaded band with dashed edges from the smallest to the largest limit.
   Split by file, each file draws its own limits, labelled with the file's name.
   On a trend, they step with the part when its limits vary.
@@ -367,7 +368,8 @@ Files or groups of files side by side, laid out like Test (This file): every tes
   An entry without the test is left out of the comparison.
   The histogram draws a limit that every entry shares once, in the limit colour.
   When limits differ, each value is drawn once: a limit of one entry in its series colour with its tag, such as `UL D2`, and a limit that several entries share labelled with their tags, such as `UL D1 D3`, or with a count, such as `UL (4 files)`, whose tags show on hover.
-  Up to three labels stack on each side; past that, the third one reads `+N more` and lists the rest on hover.
+  The chart places the lower and upper labels together to avoid overlap as you zoom or resize.
+  Each limit side shows up to three labels, with `+N more` listing any remaining limits on hover.
 - **Compared** on the right is one compact card with the mode label, **Compare each** (when groups are open), **+ Add**, the selected test's limits and flag, and a dense table with one row per entry (files D1, D2…, Files groups G1, G2…, lot results L1, L2…, numbered within each letter and zero-padded like D01 when a letter has ten or more; the first entry is the reference).
   Each row shows its colour swatch, tag, name, yield and delta against the reference, Mean, Cp / Cpk, Shift and Fail %.
   Inline icon buttons on each row hide or show the entry in the charts (◉ / ○), show it alone (◎), make it the reference (☆ / ★), reorder it (hover arrows, drag onto the top or bottom half of another row, or focus the row and press Alt+Up or Alt+Down) and leave it out (×).
@@ -498,7 +500,10 @@ Yield shows how many alarms a file has, with **Open Alarms**.
 Parts that fail a test in a later run (caught), traced back to an earlier run of the same parts: which earlier test could have killed them?
 
 - **Runs**: the earlier run (kill) and the later run (catch). They start on the earliest and the latest file by test time (MIR START_T), of the Files selection when it holds two or more files; ⇄ swaps them.
-- **Catch side** (left): the later run's tests, the most failed first, and the chart of the catch test, caught parts against the others. The page opens on the test most parts fail; click another test to change it.
+- **Catch side** (left): the later run's tests and the chart of the catch test, caught parts against the others.
+  The page opens on the test failed by the most parts across their attempts.
+  A passing retry of a caught part stays in the caught chart group.
+  Click another test to change the selection.
 - **Kill side** (right) ranks the earlier run's tests against the other parts that link to both runs, in three tiers.
   **Failed** comes first: at least two caught parts failed the test, their fail rate is at least 10 percentage points higher, and the one-sided Fisher test passes a 5% Benjamini–Hochberg threshold across the earlier tests.
   **Alarm** comes next: the same rule on alarms, counting the result's alarm flag and any instrument alarm (GDR or DTR) that names the test. A few random alarms across the run do not pass it, so they never outrank a real drift.
@@ -511,6 +516,22 @@ Parts that fail a test in a later run (caught), traced back to an earlier run of
   The chart opens on the top test when it is in the Failed or Alarm tier, or when its Kill score is at least 0.236 (separation 0.4 over every caught part).
   Click any test to chart it.
 - **Guard band**, above the Kill charts when the parts are traced: the limit on the charted test that best separates the caught parts from the other linked parts, how many caught parts it would have killed, and how many other linked parts it would have killed with them (the overkill), on the value each part last tested with.
+- **Multi-test kill set** appears when the traced ranking makes a prediction.
+  It fits cuts for the top 30 training-ranked tests and requires Youden's J of at least 0.10.
+  It starts with the highest-ranked qualifying cut, then adds the cut that catches the most parts still missed, up to five rules.
+  Each cut must add at least as many training catches as other training parts killed.
+  The chart guard band uses all linked parts and an unrestricted Youden cut, so rule 1 may use a different test or limit.
+  A part is caught when its last earlier-run reading meets any cut.
+  Each row shows added and cumulative catch, how many linked caught parts lack a reading for that test, and how many good parts the individual cut would kill.
+  Good parts passed their last later-run attempt and never failed the catch test.
+  Displayed counts cover all linked parts, and the summary counts each good part killed by any rule once.
+  With no confirmed good parts, overkill cannot be judged.
+  When possible, the set holds out an earlier-run lot, a wafer within a lot, or a file before ranking the training tests and fitting cuts.
+  The holdout is the qualifying group closest to a quarter of the linked parts at the first usable grouping level, with at least 20 confirmed good parts and all attempts of each part kept together.
+  Files from the same lot's retest passes stay together.
+  The summary shows held-out catch and combined overkill side by side.
+  Select **Analyse missed parts** to score up to 50 missed linked caught parts, with a count of any remaining parts.
+  Each row shows up to five tests with an absolute robust z-score of at least 3 from the earlier-run median, using the Abnormal Part scorer.
 - When one site (or wafer) of the earlier run holds clearly more of the caught parts than of the other linked parts (the same Fisher and Benjamini–Hochberg rule), a note under the Kill heading names it: check the socket, contactor or wafer before a test limit.
 - **Caught failed** and **Others failed** count each part once if it failed the test on any earlier attempt, including a recorded failure without a value. **Caught alarms** (shown when any part alarmed) and **Others alarms** (under Columns) count alarms the same way.
   **Passed on retest** (shown when any part has one) counts, for caught and other parts, those that failed and then passed the same test on a later attempt.
@@ -519,6 +540,8 @@ Parts that fail a test in a later run (caught), traced back to an earlier run of
   When each part has only one attempt in the earlier run, for example with the retest file opened on its own or with a dedup option, a note under the Kill heading says so.
 - **Kill on the left** (beside the run pickers) swaps the two sides, so the earlier run comes first as on Trace; the choice is kept. **Catch on the left** puts them back.
 - Parts are linked by the ID of **Part identification** (Settings) that links the most parts, of those that name one physical part in every file: wafer, X, Y from tests and part text (part IDs and X/Y restart in every file, so they do not link runs).
+  Other ID keys can group retries whose identity the linking key leaves unresolved.
+  A warning names any key ignored because one value would group too many attempts into a single part.
 - When caught parts in the later run cannot be traced to the earlier run (either they have no linking ID or they are first seen in the later run), **Earlier-run candidates** lists the earlier run's untraced parts and ranks the earlier tests on them.
   The same failure rule compares candidates with the other earlier parts, and Abnormal Test scoring ranks the remaining tests.
   **Flag** says why a test is there, in this order: **FAIL**, significantly more candidates failed it than other earlier parts; **ALARM**, significantly more candidates alarmed on it; **PART**, a candidate's value is abnormal; **OK**, none of these.
@@ -530,7 +553,10 @@ Parts that fail a test in a later run (caught), traced back to an earlier run of
   When no earlier test flags about as many parts, or no part fails the catch test, the Kill ranking and charts clear and a warning says why.
 - In traced mode, a warning appears if the Failed and Alarm tiers are empty and no abnormal-value test reaches a Kill score of 0.236. There is no prediction then: pick a test to chart it.
   When neither the Failed nor the Alarm tier has a test, fewer than 10 caught parts link, and some test failed or alarmed on two of them, a note explains why two parts give limited evidence.
-- Scripts and agents run the same ranking with `stdf-cypher ops run kill_catch earlier.stdf later.stdf` (see `stdf-cypher ops describe kill_catch`).
+- Scripts and agents run the same ranking with `stdf-cypher ops run kill_catch earlier.stdf later.stdf -s early=0 -s late=1` (see `stdf-cypher ops describe kill_catch`).
+  Add `-s analyse_missed=true` to return the Abnormal Part drill-down.
+  Bare X/Y requires `allow_xy=true` as well as an explicit `xy` key.
+  Use it only when both runs tested the same wafer.
 
 The part filter of the side panel applies to both runs.
 Both runs use the same chart cards as Test (This file), two per side (a histogram above a trend), so the screen holds four; each card's kind can be changed.

@@ -94,6 +94,12 @@ Engineering runs (MODE_COD E) can show their run type in Files and are left out 
 
 These are the parts the Summary counts as the lot's final result, so its yield matches.
 The runs stay open on their own.
+Each window sees the lot results it builds with its recipe.
+Tabs on the same server reuse a result when the open runs, match fields, run types and exclusions agree.
+Renaming a shared lot result changes its name for every tab using it, and named part sets on the result are shared too.
+Reloading the tab or briefly losing its connection keeps its lot results, including those built with **Auto lot** off, if the tab reconnects within 10 seconds.
+After the grace period and any in-progress lot build, the app releases the disconnected tab's claim to each result.
+A result is freed once every tab that used it has released its claim.
 The lot result is built when the group first matches, and built again when a run is added to the group; **Build the lot result** in the group's right-click menu builds it again; the menu offers it only for a group with two runs or more that the recipe can combine.
 Closing a run closes its lot result.
 Use **Settings → Auto lot** or the **lot** checkbox in the File pane to turn off automatic builds.
