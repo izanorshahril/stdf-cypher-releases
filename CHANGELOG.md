@@ -2,6 +2,12 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.21: Summary column list fix (2026-12-14)
+
+### Fixed
+- Summary: **Columns** opens one list, grouped as **Run**, **Equipment** and **Results**. The equipment fields no longer open as a second box over the first.
+- Summary: the **Columns**, **Lot matching** and **Bins not retested** lists stay inside the window and open over the side panel instead of being cut off. Only one is open at a time, and Escape closes it.
+
 ## v0.4.20: Part tracing, Chipper lookups and save dialogs (2026-12-14)
 
 ### Added

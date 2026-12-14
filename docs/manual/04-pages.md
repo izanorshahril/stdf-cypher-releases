@@ -142,7 +142,7 @@ A widget the file cannot show (a test it lacks, yield by wafer with one wafer) i
 ### Summary
 
 Every opened file as one run of its lot, in test order: good, bad, total and yield, the yield of each site and the parts in each hard or soft bin.
-**Columns** picks the MIR and SDR fields shown beside them.
+**Columns** picks the MIR and SDR fields shown beside them, in one list grouped as **Run**, **Equipment** and **Results**.
 Mode, CMOD, step name, engineering ID, tester, station, program, rev, start and finish are shown by default, along with equipment fields that hold values.
 **Settings > Field names** renames the MIR and SDR columns.
 **Lot matching** ticks the fields runs must share to be one lot, the same setting as **Settings > Auto lot**; a change counts the lots again and rebuilds their lot results, and **Default** restores the app's fields.
