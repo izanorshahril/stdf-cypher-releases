@@ -11,7 +11,8 @@ To unblock the zip before extracting it, right-click it, open **Properties** and
 
 The app opens in its own window using the system web runtime.
 Closing the window quits the app.
-File dialogs belong to the window, CSV and PNG files go to Downloads, and Help links and other sites open in your default browser.
+File dialogs belong to the window, and Help links and other sites open in your default browser.
+Every button that saves, exports or downloads a file asks where to put it, starting in the last folder used.
 If the embedded window cannot open, the app tries a supported browser in window mode, then the default browser.
 Set `STDF_CYPHER_BROWSER` to a compatible browser executable to use its window instead of the embedded one.
 Windows briefly shows a console window before the app hides it.

@@ -108,12 +108,16 @@ One ordered list of the ways to find a part:
 2. PRR part text (ULT);
 3. PRR wafer and X/Y;
 4. PRR X/Y;
-5. the WXY test (default `80149`);
-6. PRR part ID.
+5. the WXY test (default `80149`, enabled by ticking its trace box).
 
 Drag a row by its grip or use its up and down buttons to change the order.
 
-The first one a file has is the default on pages that match by one ID.
+The first usable identity in a file is the default on pages that match by one ID.
+Choose PRR X/Y without wafer explicitly when you know that its coordinate scope is safe.
+Part ID is a PRR file index that can restart in each file and retest.
+It stays visible in part rows, the part card and Datalog, and some pickers offer it for manual lookup.
+Saved settings keep the order of their other IDs when the index is removed.
+If the file has no usable identity, configure a logged ID here before matching.
 Change the order with the arrows; the test numbers are set in the list.
 Leave a test blank if the program does not log it, or untick **trace** to leave it out of tracing only; an ID not in use says **test blank** or **trace off**.
 **Ignore the identification tests in analytics** keeps them out of rankings, signatures and first-fail picks and is on by default.
@@ -126,7 +130,7 @@ Each page keeps its own choice of ID, and each ID in a picker shows how many par
 
 **Order by how many parts of the current file each ID finds** (off by default) sorts the list once you tick it and keeps ordering on later visits when Settings opens with a file.
 When it is off, each row still shows its part count, and the order is never changed.
-When ticked, the IDs the file has come first, the most parts first, and the chip ID, the part text and the WXY code stay above PRR part ID and PRR X/Y, which every part carries but which repeat across files and wafers.
+When ticked, the IDs the file has come first, the most parts first, and the chip ID, the part text and the WXY code stay above PRR coordinates.
 Moving an ID by hand switches the sort off, so the order you set stays.
 
 Each test box but the wafer, X and Y boxes names the test it stands for in the current file as you type, for example `80149 CHIP_WXY`, or says the test is not in this file.
@@ -212,6 +216,8 @@ Whole numbers stay in full, as a result can be a code; counts, yields, percentag
 The bad, warning and good thresholds of Cpk, yield % and bad parts or bin %, and how cells are shaded (see [Look and themes](06-look.md)).
 
 The axis range and the bars as % of group or counts are set on each chart, in its settings button.
+Charts of parts from one lot start as counts, and charts that compare lots start as % of group, so groups of different size share a scale.
+Your last choice is kept for each of the two, also after a restart.
 
 ## Resource monitor
 
@@ -229,7 +235,7 @@ For an API provider, **Edit connection…** opens a window for the **API address
 The section itself shows only whether an address is set and a key is stored, so they are not on show whenever Settings is open.
 For GitHub Copilot, the optional access token is entered in the same window.
 **Turn on AI** shows the agreement first: the provider, the full address or program, and what is sent.
-**Agree and turn on** accepts it for that provider and address or program and enables Chipper's **Ask** box and app changes together.
+**Agree and turn on** accepts it for that provider and address or program and enables Chipper's **Ask** box, app changes and read-only data lookups together.
 The Settings view itself does not show the address; **Edit connection…** does.
 **Turn off AI** withdraws the agreement.
 A signed-in command-line provider can be picked and turned on without a separate **Save**.
@@ -257,19 +263,28 @@ Model discovery sends no question, and the API's `/models` list leaves out a mod
 The reasoning-effort list asks for an effort (none to ultra), or leaves it to the model; a provider that does not take one ignores it.
 Chipper's panel has the same model box and effort list under **Ask**, and **↻ models**; changing them there needs no new agreement.
 A question sends the question and a summary of the parts in view: the number of parts and the yield, the bins, the sites, the tests that fail most and the lowest Cpk, by test name, with their counts (a wafer is not named).
-It never sends file names, lot or wafer IDs, part IDs or measured values.
+The initial summary omits file names, lot or wafer IDs, part IDs and measured values.
 Changing the provider, any part of its address (scheme, host, port or path) or **Connect directly (no proxy)** asks you to agree again.
-For HTTP, Settings and Chipper show the full address and explain that the API key and question summary travel unencrypted on the network.
-**Show what a question sends** shows the exact request (the key left out), and **Test the connection** sends only "Reply with the word OK.".
-**Let Chipper change the app** lets an answer open a page, change the theme, light or dark, the part filter or the dashboard (add, take out, move or widen a widget), and rename the dataset in view after you confirm.
+For HTTP, Settings and Chipper show the full address and explain that the API key, question summary and lookup data travel unencrypted on the network.
+**Show what a question sends** previews the initial request with the key left out, and **Test the connection** sends only "Reply with the word OK.".
+**Let Chipper change the app** lets an answer open a page, change the theme, light or dark, the part filter, the dashboard (add, take out, move or widen a widget) or the Auto slicer **Fields**, and rename or close the dataset in view after you confirm.
+Under an agreement that covers lookups, it can also open a file of **Recent** after you confirm: Chipper is sent the names of your recent files that are not open, never their folders, and **Undo** closes the file again.
 With app changes on, a question also sends the names of the pages and themes and the dashboard's widgets.
-You can turn app changes off and back on under the same agreement.
-An existing questions-only agreement stays valid for questions, and **Agree to app changes** lets you extend it if you choose.
+Under the new agreement, Chipper can run up to six read-only lookups per question on open datasets.
+A Kill & Catch lookup on that page uses the displayed analysis's runs, IDs, exclusions, catch test and filter.
+The filter expression stays on your computer.
+Follow-up requests send the lookup arguments and results to the provider, which may include file names, lot or wafer IDs, part IDs and measured values.
+Lookup results omit folders, and operator and supervisor names.
+Each result is capped at about 16 KB of JSON, with omissions reported, and Chipper lists the lookups used below its answer.
+Each follow-up includes the earlier lookup calls and results, with a 128 KB cap on that transcript.
+Switching off **Let Chipper change the app** also switches off data lookups; you can turn them back on together under the same agreement.
+An older agreement still covers questions and any app changes you agreed to.
+Use **Agree to data lookups** or **Agree to app changes and lookups** in Settings, AI mode to extend it.
 Every change is checked before it is made (an action Chipper cannot take, a page or test that does not exist, a filter that does not read is refused and listed under the answer), at most five per answer, and one **Undo** under the answer puts all of them back.
 **Codex CLI signed in on this PC** uses the command-line tool's existing sign-in.
 There are no address or key fields for it, and stdf-cypher never reads the tool's sign-in.
 **GitHub Copilot CLI** uses `copilot.exe` as an ACP server with tools disabled and its own temporary working folder.
-The question goes on its input, and the app stops the CLI if it reports a tool call.
+The question goes on its input, and the app stops the CLI if it reports a native tool call.
 It requires version 1.0.115 or later, which the app checks before listing models or MCP servers, checking sign-in, or asking a question.
 If the version is older or cannot be verified, update the CLI before trying again.
 It runs with an empty settings folder (`COPILOT_HOME`) that is removed after the run, so the tool skips your custom settings and hooks.

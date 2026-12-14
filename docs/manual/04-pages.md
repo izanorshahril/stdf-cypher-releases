@@ -65,6 +65,8 @@ From **More** you can select **Open full page** to jump to that view's dedicated
 Hidden widgets appear in the **Hidden (N)** button in the bar, where you can restore any widget or show all hidden widgets.
 A chart's type picker switches to an available figure, and chart settings can change its test, axis range, and **Compare by** grouping (**All parts**, **Site**, **File**, **Lot**, or **CMOD**) where applicable.
 The hard- and soft-bin Pareto widgets switch to a **Bin table** in the same slot, and the test Pareto switches to **Top failing tests**.
+The **Hard bin pareto**, **Soft bin pareto** and **Test pareto** show their top 15 entries as horizontal bars, the largest at the top.
+Their chart settings offer **Show** (**Top 15** or **All**; the Test pareto lists up to 100 tests) and **Direction** (**Horizontal** or **Vertical**), kept for each chart.
 The **Bin table** starts with the pass bin and lists failing bins by part count, with a bar for each bin's share of the selected parts.
 Click a bin row to slice by it, or use **Ctrl**/**Cmd**+click to toggle it alongside other bins.
 The **Test table** shows test number, name, N, mean, Cpk, fail %, and lower and upper limits.
@@ -101,12 +103,15 @@ The **Insight card** ranks findings for the current selection.
 Open a finding's actions to slice to its parts or apply its clause to the app, focus its test, or open its page, as available.
 Resize the card to reveal more findings.
 Use a **Section header** to label related widgets; its grip and **More** menu appear on hover or keyboard focus.
-The **Auto slicer**, between the toolbar and grid, shows varying fields in collapsible **Lot**, **Process**, **Equipment**, **Test**, **Part** and **Other** groups.
+The **Auto slicer**, between the toolbar and grid, shows varying fields in collapsible **Lot**, **Process**, **Equipment**, **Test**, **Part** and **Other** groups, each title on the line of its fields.
+**Fields** picks the fields it shows; Tester type, Operator, Handler type, Load board ID, DIB ID, Sublot, Product, Step, Flow, Probe card ID and Contactor ID start off, and **Default** restores that list.
+A field with a selection stays shown while it is off.
 A field appears when its values differ across open files, site groups or parts.
 The equipment fields follow the head and site of each part, and MIR and SDR labels use the aliases in **Settings > Field names**.
 Run type uses the configured rules and per-run overrides, and the MIR Mode has a slicer of its own when it varies.
 The Test number choices count parts that logged each test.
 Part slicers use the IDs and labels from **Settings > Part identification**.
+Enable **Part ID (file index)** in **Fields** to slice by the PRR index.
 The Other group uses enabled tests and their names from **Settings > Other trace fields**.
 Each slicer chip opens a checklist popover with part counts, **All** and **None** buttons, and a search box when there are more than 12 values; use the arrow keys and **Space** to toggle options and **Escape** to close the popover.
 Add a **Slicer list** or **Slicer chips** widget and choose a field that varies in the loaded data to put its slice controls on the grid.
@@ -140,6 +145,7 @@ Every opened file as one run of its lot, in test order: good, bad, total and yie
 **Columns** picks the MIR and SDR fields shown beside them.
 Mode, CMOD, step name, engineering ID, tester, station, program, rev, start and finish are shown by default, along with equipment fields that hold values.
 **Settings > Field names** renames the MIR and SDR columns.
+**Lot matching** ticks the fields runs must share to be one lot, the same setting as **Settings > Auto lot**; a change counts the lots again and rebuilds their lot results, and **Default** restores the app's fields.
 **Values** switches every number column between % and Count; its hint says what each means.
 Sites show yield % or good parts, bins their share of the run (the fail rate of a fail bin) or their parts, and tests the share of the run's parts that first failed them or the count of those parts.
 **Bins** starts at Hard and can show soft bins or hide bin columns.
@@ -299,7 +305,8 @@ The tests on the left, the charts of one test in the middle and the statistics o
   HBin and SBin are the bin most of the parts this test failed first went to.
   Drag a column header's right edge to widen it (double-click to fit).
   **CSV** saves the filtered list with all its test fields and statistics, including hidden columns.
-- The histogram's **%** / **Count** switch in its card header: layers of separate files compare in % of each layer, layers of one population (sites, bins…) by count, unless you switch it; Compare and the other pages that compare runs default to %.
+- The histogram's **%** / **Count** switch in its card header defaults to counts for one lot, including when grouped by file, and to % of each file when comparing files from several lots.
+  The app saves a separate preference for each context across windows.
 - The swatch beside each layer in **Statistics** shows its histogram series colour from the theme or palette.
   When comparing by site, sites 1 to 64 keep the same palette slots as you filter the parts.
   Custom layer colours can change the drawn colour.
@@ -500,13 +507,30 @@ Yield shows how many alarms a file has, with **Open Alarms**.
 Parts that fail a test in a later run (caught), traced back to an earlier run of the same parts: which earlier test could have killed them?
 
 - **Runs**: the earlier run (kill) and the later run (catch). They start on the earliest and the latest file by test time (MIR START_T), of the Files selection when it holds two or more files; ⇄ swaps them.
+- **Mode badge** beside the Kill heading: **Traced** when enough caught parts link, **Guess** when the ranking is a guess, **No prediction** when nothing ranks.
+  The hint symbol beside it holds the notes and warnings; it lights amber for a guess and red when nothing ranks or parts lack an ID.
+- **ID warning**, beside the run pickers, appears when any part in either run has no ID under the IDs of **Part identification** (Settings), placeholder IDs such as `W0X0Y0` or `FFFFFFFF` included: for example "PF: 12 of 14 parts have no ID with your settings".
+  When a test in that run looks like an ID (one distinct value per part, or wafer, X and Y tests), a **Use** button puts it first in the ID order of the current settings profile and runs the analysis again.
+  It also says how many caught parts do not link.
+- The status line says how far the caught parts could be attributed: traced with an earlier failure or alarm, linked without an earlier failure or alarm, no ID match, or no caught parts.
+  Per-file part indices cannot link runs, and conflicting ID values are excluded from links and attempt grouping.
+  The status reports caught parts left unresolved by ambiguous IDs.
+  It also reports linked parts with no result on the catch test, which are left out of the control group.
+  When no parts link, the note describes missing or placeholder IDs and IDs absent from the earlier run.
+  No ID match is not evidence that no earlier test failed.
+- When the caught parts ran on one site of the later run, the status line says so, for example "Both caught parts ran on site 3 in PF": check the socket or contactor before a test limit.
 - **Catch side** (left): the later run's tests and the chart of the catch test, caught parts against the others.
-  The page opens on the test failed by the most parts across their attempts.
+  Each side's charts default to counts for a single lot and percentages when that run spans multiple lots.
+  A summary line above the charts gives the caught count, for example "7070: 2 of 14 later parts caught".
+  **Later results** counts the test's results in the later run, every attempt included; **Caught** counts the parts that failed it on any attempt, and the table sorts by it.
+  The page opens on the test failed by the most parts across their attempts, with the later run's identity tests excluded when **Ignore the identification tests in analytics** is on.
   A passing retry of a caught part stays in the caught chart group.
   Click another test to change the selection.
 - **Kill side** (right) ranks the earlier run's tests against the other parts that link to both runs, in three tiers.
   **Failed** comes first: at least two caught parts failed the test, their fail rate is at least 10 percentage points higher, and the one-sided Fisher test passes a 5% Benjamini–Hochberg threshold across the earlier tests.
   **Alarm** comes next: the same rule on alarms, counting the result's alarm flag and any instrument alarm (GDR or DTR) that names the test. A few random alarms across the run do not pass it, so they never outrank a real drift.
+  Failure rates use tested parts, and alarm rates and site totals also include parts that raised an alarm without a result.
+  When the test logs neither values nor valid pass or fail verdicts, the ranking cannot identify skips.
   **Abnormal** values come last, by value separation.
   The **Tier** column names each test's tier; its filter picks one tier.
 - **Score** is the Kill score, from 0 to 1, banded by tier so that sorting by it keeps the tiers in order: 0.80 to 1.00 for Failed (by the excess share of caught parts that failed), 0.60 to 0.79 for Alarm (by the excess share that alarmed), and below 0.60 for Abnormal (separation times the share of caught parts the test measured, so a test that ran on few of them counts for less).
@@ -527,34 +551,92 @@ Parts that fail a test in a later run (caught), traced back to an earlier run of
   Displayed counts cover all linked parts, and the summary counts each good part killed by any rule once.
   With no confirmed good parts, overkill cannot be judged.
   When possible, the set holds out an earlier-run lot, a wafer within a lot, or a file before ranking the training tests and fitting cuts.
-  The holdout is the qualifying group closest to a quarter of the linked parts at the first usable grouping level, with at least 20 confirmed good parts and all attempts of each part kept together.
+  A qualifying group holds out at least one caught part and 20 confirmed good parts, leaves enough caught and other linked parts for training, and keeps all attempts of each part together.
+  At the first usable grouping level, the app prefers groups with at least three caught parts and looks for a group close to a quarter of each cohort.
   Files from the same lot's retest passes stay together.
   The summary shows held-out catch and combined overkill side by side.
+  It reports that held-out catch cannot be measured if setting aside caught parts would leave too few for training or split retest attempts.
   Select **Analyse missed parts** to score up to 50 missed linked caught parts, with a count of any remaining parts.
   Each row shows up to five tests with an absolute robust z-score of at least 3 from the earlier-run median, using the Abnormal Part scorer.
 - When one site (or wafer) of the earlier run holds clearly more of the caught parts than of the other linked parts (the same Fisher and Benjamini–Hochberg rule), a note under the Kill heading names it: check the socket, contactor or wafer before a test limit.
 - **Caught failed** and **Others failed** count each part once if it failed the test on any earlier attempt, including a recorded failure without a value. **Caught alarms** (shown when any part alarmed) and **Others alarms** (under Columns) count alarms the same way.
   **Passed on retest** (shown when any part has one) counts, for caught and other parts, those that failed and then passed the same test on a later attempt.
+  **Not tested** appears when a linked part has no outcome across its attempts for a test that logs an outcome somewhere in the run.
+  For a multi-pin test, a pin counts as tested when it has a result or a failure recorded for that pin.
+  A usable value or a valid pass or fail verdict counts as an outcome for any test type.
+  The column reports caught and other parts separately.
   Sep, AUC, Shift σ and Beyond 3σ % use each part's last attempt; the Kill chart draws a part that failed on an earlier attempt at that attempt, and says so above the chart.
 - Every attempt counts only when the attempts are in the earlier run's dataset: open the first-pass file and its retest file merged into one dataset (a retest file opened on its own is a separate run).
   When each part has only one attempt in the earlier run, for example with the retest file opened on its own or with a dedup option, a note under the Kill heading says so.
 - **Kill on the left** (beside the run pickers) swaps the two sides, so the earlier run comes first as on Trace; the choice is kept. **Catch on the left** puts them back.
-- Parts are linked by the ID of **Part identification** (Settings) that links the most parts, of those that name one physical part in every file: wafer, X, Y from tests and part text (part IDs and X/Y restart in every file, so they do not link runs).
-  Other ID keys can group retries whose identity the linking key leaves unresolved.
+- Kill & Catch compares selected part text and memory wafer, X and Y across all selected rows in both runs, including the source files of merged runs.
+  If several memory keys are configured, it uses the one with the most distinct values shared across runs, then the one with readings on the most rows, then the first key in Settings order.
+  It tries the other configured keys on the parts left over, starting with the key that links the most of them.
+  Set up those IDs in **Part identification** in Settings.
+  The PRR part ID is a file index, and bare X/Y requires an explicit same-wafer choice.
+  Matching part text can link runs and group retries when the device stops before logging wafer, X and Y, or when it logs a different value that cannot be assigned to another part.
+  When the readings indicate that part text is numbered per run, Kill & Catch warns and leaves it out of the analysis.
+  When the text is doubtful, the warning gives the number of checkable texts that disagreed with wafer, X and Y, and text alone cannot link a part.
+  When a memory ID is selected and parts link by text alone, a warning appears if no shared text or memory ID could be compared using both readings.
+  Matching wafer, X and Y can identify a part when its text is missing, as can happen during a manual retest.
+  A part whose text and wafer, X and Y point to different known parts stays unresolved unless the other run contains the same combination of both readings.
+  A disagreement in the PRR wafer and coordinates can block a match based on one ID.
+  Agreement in both part text and memory wafer, X and Y supports the match even when the PRR coordinates differ.
+  The status line shows how many parts each ID linked when more than one ID was used, and how many parts linked by text had different wafer, X and Y readings.
   A warning names any key ignored because one value would group too many attempts into a single part.
-- When caught parts in the later run cannot be traced to the earlier run (either they have no linking ID or they are first seen in the later run), **Earlier-run candidates** lists the earlier run's untraced parts and ranks the earlier tests on them.
+- When caught parts cannot be traced, **Earlier-run candidates** lists candidates from the earlier run and ranks earlier tests on them.
+  The status counts caught parts whose IDs disagree or could not be trusted.
+  **Possible earlier parts** shows up to 20 candidate pairs for those parts, with **same part text**, **same W,X,Y**, or both as the reason.
+  **Already linked** marks an earlier part that was matched to another later part, which makes it the less likely one.
+  A possible match still needs verification before it can be treated as a link.
   The same failure rule compares candidates with the other earlier parts, and Abnormal Test scoring ranks the remaining tests.
   **Flag** says why a test is there, in this order: **FAIL**, significantly more candidates failed it than other earlier parts; **ALARM**, significantly more candidates alarmed on it; **PART**, a candidate's value is abnormal; **OK**, none of these.
-  When the runs link and a caught part has no ID, the earlier parts with an ID that matched no later part are candidates too: a part damaged after its ID tests can fail before them in the later run. **Kind** tells the two apart, and **Include earlier parts that passed** (beside the run pickers, on by default) decides whether earlier parts that passed can be candidates.
-  The section states plainly that these are candidates, not traced parts, and shows how many candidates of each kind exist against how many unlinked caught parts.
+  When a caught part has no usable ID, the section shows the total earlier parts, how many were ruled out by a later match, and how many candidates remain against the number of unlinked caught parts.
+  Candidates with an ID appear first, with separate labels and counts for IDs that were seen again but blocked and IDs that were never seen again.
+  Candidates with no usable earlier ID follow.
+  **Include earlier parts that passed** (beside the run pickers, on by default) decides whether earlier parts that passed can be candidates.
+  Parts never sent to the later run also remain candidates, and later parts outside the caught group with no usable ID can account for some of the unmatched earlier IDs.
+  Equal counts give a lead when the candidates with IDs could account for the unlinked caught parts after excluding parts first seen in the later run.
   Select a test in the candidate ranking to chart the untraced candidates against the other parts in the earlier run.
-- When too few caught parts can be linked, for example because they failed in the later run before the tests that hold their ID, the ranking is a **guess**: the earlier tests that flag about as many parts as were caught, tests with failures first, then alarms, then values beyond 4 robust sigma. The page says so.
-  Each part counts once, under its strongest reason; a test whose values have no spread flags nothing beyond 4 sigma. **Match** is how close the count comes (1 the same).
-  When no earlier test flags about as many parts, or no part fails the catch test, the Kill ranking and charts clear and a warning says why.
+- When the analysis is uncertain and caught units lack a usable ID, the status area can suggest retesting those units with continue-on-fail turned on so they reach the wafer, X and Y tests, then opening the result as the later run.
+  The same advice applies to caught parts whose IDs disagree or could not be trusted, to verify the readings.
+  The advice names any offset tests required by the configured WXY key.
+  If the ID tests already ran and returned an unusable value, the retest may still fail to read the ID.
+  If neither run logs every test required by any configured memory ID, check **Settings**, **Part identification**.
+  When a caught unit has an ID the earlier run never saw, check whether the earlier file is the right run and whether it is complete.
+- When too few caught parts can be linked, for example because they failed in the later run before the tests that hold their ID, the ranking is a **guess**, and the page says so.
+  Every earlier test that flags at least one part is ranked; earlier parts linked to a later part that was not caught are left out of the count.
+  A part is flagged by its strongest reason, in this order:
+  - **Has fails**: it failed the test on any attempt; **Fail-to-pass retest** marks one that then passed it on a later attempt.
+  - **Has alarms**: it alarmed on the test.
+  - **Beyond 4σ**: its value is more than 4 robust sigma (1.4826 × MAD) from the median of the earlier run.
+  - **Beyond 4σ at its site**: more than 4 robust sigma from the median of its own site, for sites with at least 8 readings, so a part odd only for its site is found even when the whole site is shifted.
+  - **Near limit**: it passed within 10% of the limit range of a limit (10% of the robust spread for a one-sided limit).
+  A test whose values have no spread flags nothing by value.
+  **Site median shift** marks a test, not a part: its median on one site sits more than 3 robust sigma from the medians of at least two other sites.
+  Each site needs at least 8 readings, and the peer medians must have a positive robust spread.
+  **Match** compares counts alone using `2 × min(flagged, caught) ÷ (flagged + caught)`: 1 when the test flags as many parts as were caught, 0.67 for 2 flagged against 1 caught.
+  **Could explain** is the smaller of the flagged count and the sum of **Known hits** (flagged parts linked to caught parts) plus caught parts still unlinked.
+  A top-ranked test that could explain zero caught parts stays in the table without a prediction.
+  **Extra flags** is the flagged count minus **Could explain**.
+  The table keeps the first 50 tests and every test with a Match of at least 0.33, ordered by Match, then reason, then test order.
+  A test that flags more than half again or less than half as many parts as were caught is a **near-miss**, with the reason (for example "flags 2, 1 caught"): it stays in the table rather than disappearing.
+  When several tests share the best Match, none is picked: the count alone cannot choose between them.
+  Tests with overlapping flagged parts form a **Symptom group** when the shared parts are at least half of the union of their flags.
+  Tests in the same group can share flags directly or be connected through other tests in the group.
+  Select a test to see the parts it flags (up to 20, with site, X/Y, value and reason, each with **Mark**), and its chart of flagged parts against the others; **Flagged by multiple tests** lists parts that several ranked tests flag.
+  When no part fails the catch test, the Kill ranking and charts clear and a warning says why.
+- **Kill filters**, above the Kill table, narrow what is loaded without a new analysis: by reason, **Near-misses** or **Exact matches**, **Only unmatched candidates** (earlier parts with no link), **Same site as caught**, and **By site**, which splits the table counts and the chart by site.
+  In traced and candidate rankings, **By site** shows distinct flagged parts out of the parts with a test outcome or alarm at each site.
+  The filters reset when the runs change.
+- Each ranked test explains itself: hover a row, or select it, for a sentence such as "7066: 2 earlier parts failed it, 2 caught; could explain 2 of 2, 0 extra".
+  The hint symbol lists the method: the Match formula and floor, the sigma multiples, the site minimum, the near-limit share and the traced thresholds.
 - In traced mode, a warning appears if the Failed and Alarm tiers are empty and no abnormal-value test reaches a Kill score of 0.236. There is no prediction then: pick a test to chart it.
   When neither the Failed nor the Alarm tier has a test, fewer than 10 caught parts link, and some test failed or alarmed on two of them, a note explains why two parts give limited evidence.
 - Scripts and agents run the same ranking with `stdf-cypher ops run kill_catch earlier.stdf later.stdf -s early=0 -s late=1` (see `stdf-cypher ops describe kill_catch`).
   Add `-s analyse_missed=true` to return the Abnormal Part drill-down.
+  Add `-s test=7066` to explain one earlier test even when it is not ranked (with the reason it was left out), and `-s top=10` to bound the ranking.
+  `stdf-cypher ops run id_detect run.stdf -s ds=0` lists the tests of a run that look like part IDs.
   Bare X/Y requires `allow_xy=true` as well as an explicit `xy` key.
   Use it only when both runs tested the same wafer.
 
@@ -592,7 +674,10 @@ The record card explains what the record does and where it appears in the file.
 Open **Record reference** for practical examples, how the app uses the record, and the types and meanings of its fields, including optional fields absent from the selected record.
 Use **Ctrl+K** to find a reference by record abbreviation or full name, even when that record type is absent from the current file.
 PRR opens as the part table (part text, alarms and first fail, with the part filter applied); click a part for its results and its raw PIR to PRR records.
-**Touchdown and loop per part** (off by default) adds a touchdown summary and a touchdown and loop column, estimated from the file; when on, set where touchdowns start (1 or 0) and how loops are counted (whichever repeats more, part ID, part text or no loops).
+**Touchdown and loop per part** (off by default) adds a touchdown summary and estimated touchdown and loop columns.
+Choose where touchdowns start (1 or 0) and how loops are counted.
+Automatic mode uses repeated part text.
+You can explicitly choose the Part ID file index, part text or no loops.
 **PRR as** switches to raw fields.
 **Rows per page** starts at 200 and offers 100, 500 or 1,000.
 For a combined dataset, **File** picks which source file to read.
@@ -634,7 +719,7 @@ The first three matches show under the box; with more, **Show all matches…** u
 While parts are marked, **Marked parts** lists them: click one to add it, or **Add all marked** for every marked part in this file (each test of it).
 Give each part a mark and set the order with the arrows.
 Pick tests the same way; a test a part lacks prints as N/A.
-Save as readable text (one block per part), CSV with one row per part, or CSV with one row per result.
+**Save as…** asks where to put the datalog: readable text (one block per part), CSV with one row per part, or CSV with one row per result.
 
 ### File Tools
 
@@ -657,7 +742,8 @@ The list can also show just the selected or unselected parts.
 - **Split**: by hard bin (the default), soft bin, site, head, wafer, pass or fail, part ID, part text, X/Y, a test's value, a pasted list of parts or your own groups.
   A named group gets each part it matches first.
 
-Save buttons open the Windows save dialog in the last folder used.
+Save buttons open the Windows save dialog in the last folder used, as every CSV, PNG and export button in the app does.
+In a dashboard opened from another PC, files are saved on that PC through its browser.
 
 ## Experimental
 
@@ -670,7 +756,7 @@ Set the issue lot's first run, the retest on which good parts failed and any ret
 **Good parts are** starts at `pass`.
 The recovery window starts at the lot with the most hard-bad parts and uses its observed range.
 You can choose a lot, widen its range to the nearest recovered part or add a tolerance.
-**Save** keeps the case in app settings, and **Save next to the files** writes it beside the first lot's first run.
+**Save** keeps the case in app settings, and **Save as…** writes it as a file where you choose.
 **Load** can reopen its files from a saved case or a case file path.
 Five steps reuse it: the retest and recovery window, bad candidates, commonality across lots, a signature learned from the first issue lot, and a screen of the other files.
 
@@ -755,7 +841,9 @@ Each detector starts enabled; robust k, PAT k, NNR k and the forest cutoff start
 Turn on **passing parts only** to screen just the good parts, then click **Detect**.
 Each part lists its top contributing tests.
 Pick a wafer for the anomaly map when several are available, or click a flagged part for its results.
-The **Unit** column shows CWXY when the configured tests have results for the part, then ULT (part text), then Part ID.
+The **Unit** column shows CWXY when the configured tests have results for the part, then ULT (part text) or another configured identity.
+It shows **No ID** when the row has no usable identity.
+The Part ID index is available separately through **Columns**.
 Use the table's **Columns** menu to show the individual identifiers.
 For Wafer, X and Y, **Coordinates** can use CWXY with STDF records as a fallback, or use the STDF records throughout.
 Choose a **Chart test** for its histogram, trend, box plot and probability plot by site.
@@ -782,7 +870,9 @@ Below it: box plots of the top tests, a volcano plot, bin deltas and the full tw
 
 ### Match Part
 
-Finds the same physical parts in two files by part text, part ID, X/Y, wafer and X/Y, or datalogged tests, and makes a `$name` part set in both.
+Finds the same physical parts in two files by part text, wafer and X/Y, or datalogged tests, and makes a `$name` part set in both.
+The key picker also offers PRR Part ID as a manually selected file index.
+If the file has no usable identity, pick one in **Settings > Part identification**.
 Pick each file, its ID and its filter separately.
 From there: find marker tests, make matched and unmatched datasets, open Split with the groups filled in, the **dual view** (test X of file A against test Y of file B over the same units), and all results of one matched unit side by side.
 The dual view starts by colouring parts by A's pass or fail and lets you change the field and which file supplies it.

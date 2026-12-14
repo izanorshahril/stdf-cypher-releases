@@ -76,7 +76,7 @@ Right-click a dataset to switch to it, open it on a page, compare it or add it t
 Right-click a group to fold, rename, merge, build its lot result, ungroup or close it.
 **F2** renames the file or group that has focus in Files; after a click on a file, it renames that file, the active dataset.
 An F2 dataset name takes precedence over Auto rename.
-The **Run type** Info field shows a code badge whose tooltip gives the type.
+A file's tooltip names its run type.
 For an unmapped code, click **Choose run type** or use **Run type** in the dataset's right-click menu.
 That menu also lets you override a mapped code for an individual run.
 
@@ -98,6 +98,7 @@ Each window sees the lot results it builds with its recipe.
 Tabs on the same server reuse a result when the open runs, match fields, run types and exclusions agree.
 Renaming a shared lot result changes its name for every tab using it, and named part sets on the result are shared too.
 Reloading the tab or briefly losing its connection keeps its lot results, including those built with **Auto lot** off, if the tab reconnects within 10 seconds.
+A duplicated tab gets its own claims, so closing it does not release the original tab's lot results.
 After the grace period and any in-progress lot build, the app releases the disconnected tab's claim to each result.
 A result is freed once every tab that used it has released its claim.
 The lot result is built when the group first matches, and built again when a run is added to the group; **Build the lot result** in the group's right-click menu builds it again; the menu offers it only for a group with two runs or more that the recipe can combine.
@@ -114,6 +115,7 @@ Clear an override or use **Reset** to restore the file's recorded values.
 The app stores these edits separately from the STDF file and uses them in Summary, the File pane and the part filter.
 **Edit lot details** in a dataset's right-click menu opens the same.
 After a change, a lot result the change undoes (a CMOD changed, say) is built again.
+Other windows showing an invalidated lot result refresh their file lists and show a notification that the old result closed.
 While an analysis is still reading the file, saving waits a few seconds and then says so, with nothing changed; save again when it finishes.
 Another app window uses the new values for files it opens after the change.
 

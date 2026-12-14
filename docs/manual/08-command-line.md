@@ -54,19 +54,63 @@ Use `--filter-a` and `--filter-b` to scope `compare` and put the filter in each 
 | `ml explain FILES... [--target pass\|hbin\|sbin\|site\|TEST]` | Random-forest drivers (pass by default) |
 | `report FILES... [-o report.html] [--title T]` | An interactive HTML report in one file; it carries its chart library and opens without internet |
 | `part-trace FILES... -o out.xlsx` | Each part's history across files in an XLSX workbook |
+| `id-check FILES... [--json]` | Check which IDs cover the parts in each file and overlap across files |
+| `kill-catch EARLY.stdf LATER.stdf [--catch-test T] [--json] [-o out.csv]` | Rank earlier tests against parts that failed a later test |
 | `endurance FILE -o out.xlsx` | Endurance check of a looped file |
 | `loop-compare OLD NEW -o out.xlsx` | Loop compare of an old and a new test program |
 | `synthetic-sample OUT` | A made-up STDF file for demos and tests. `--stop-before-id N` makes `N` parts fail before the traceability ID tests and is unavailable with `--touchdowns`. With `--retest-bins`, use `--first-stop-before-id N` to match a different early-stop count in the first run. |
 | `ops list [--json]` | The app's operations, for scripts and AI agents |
 | `ops describe NAME` | One operation: its parameters (JSON Schema), effect and an example |
-| `ops run NAME [FILES...] [-s KEY=VALUE]... [--params FILE\|-] [--compact]` | Run one operation and print its result as JSON |
+| `ops run NAME [FILES...] [-s KEY=VALUE]... [--params FILE\|-] [--compact] [--html FILE] [--png FILE]` | Run one operation, print JSON and optionally export a visual report |
 | `skill [--out DIR]` | Print the agent skill or write it to a skills folder |
 
 `split` uses `split_out` when you leave out `-o`.
 `report` uses `stdf_report.html` when you leave out `-o`.
+With `ops run`, `--html FILE` saves an offline page of the operation's charts, tables and key figures.
+`--png FILE` captures the report in a headless browser and can be used with `--html FILE` to keep both files.
+`--png` caps capture height at 16,000 px and prints a note on standard error pointing to `--html` when a long report may be cropped.
+Set `STDF_CYPHER_BROWSER` to a compatible browser executable if automatic discovery fails.
+The operation's JSON still goes to standard output, and the export paths go to standard error.
+The HTML and PNG shorten folder paths in path fields, text, and figure titles or labels to file names, while the JSON preserves the full paths.
+Use distinct paths for the input files, the operation's output file and the report files.
 `part-trace` links by wafer, X and Y as logged, then by part text by default.
 Use `--key` to set the linking IDs and `--show` to add display-only ID columns.
+`part-trace --wxy-tests 80100,80101,80102` sets the wafer, X and Y tests.
+`--offset-tests 80103,80104` adds X and Y offset tests for the ID audit, and `--subtract-offsets` takes those offsets off instead of adding them.
+The default link uses the logged values.
+`--wxy-format 'W{w}_X{x}_Y{y}'` formats displayed coordinates.
 `endurance` has no loop or time cut by default on the command line; set `--max-loops` or `--max-minutes` to end the trial window earlier.
+
+## Part ID preflight and Kill & Catch
+
+```text
+stdf-cypher id-check early.stdf later.stdf
+stdf-cypher id-check early.stdf later.stdf --key part_txt --wxy-tests 80100 80101 80102 --json
+stdf-cypher kill-catch early.stdf later.stdf --catch-test 1000 --key w_x_y:80100,80101,80102 --top 20 -o ranking.csv
+stdf-cypher kill-catch early.stdf later.stdf --catch-test 1000 --wxy-tests 80100 80101 80102 --offset-tests 80103 80104 --subtract-offsets --json
+```
+
+`id-check` reports physical part counts, usable IDs and duplicate values per file, along with detected test candidates.
+A suitable key covers at least 95% of parts in each file, connects the files through shared parts and has no detected duplicates or conflicts.
+A partial key, a key with conflicts or a key whose overlap is unverified is uncertain.
+A key with no usable values or a PRR file index is unusable.
+
+`kill-catch` reads one STDF file per side, earlier first.
+Text output and JSON show the earlier candidate counts and any advice for verifying unlinked caught units, including when to retest with continue-on-fail and open the result as the later run.
+With no explicit keys, `--ids auto` requires a single suitable shared ID and prints the candidates on standard error when it cannot choose.
+`--ids settings` uses the saved Default profile's Part identification settings.
+Use `--key` more than once to pass several ID specs, or build a wafer/X/Y spec with `--wxy-tests W X Y`.
+For `kill_catch` operation JSON and the direct `--key` flag, use commas inside a spec such as `w_x_y:80100,80101,80102`.
+For `ops run -s keys=...`, use semicolons within a spec because that option splits the list of keys on commas.
+
+Without `--catch-test`, the command uses the later test failed by the most parts.
+`--filter` scopes both runs, `--test` adds evidence about an earlier test, and `--analyse-missed` includes evidence for linked caught parts missed by the kill set.
+The text summary shows the first 10 ranked tests by default, and `--top` sets the ranking limit for text, JSON and CSV.
+`--json` includes the operation result, including `attribution_note`, and adds `ids_used`.
+The link summary counts repeated rows for the chosen ID, including retests, and reports caught parts left unresolved by conflicting ID values.
+Each run's ID tests are left out of its own ranking or automatic catch-test selection.
+In a hypothesis, **Match** compares the number flagged with the number caught, and **Could explain** uses known hits and unlinked catches to cap the count.
+The **Symptom group** number identifies tests connected through overlapping flagged parts.
 
 ## Status and measurement exports
 
@@ -210,7 +254,9 @@ stdf-cypher ops list
 stdf-cypher ops describe find_parts
 stdf-cypher ops run find_parts lot.stdf -s q=W1X2Y0 -s by=part_id,test_xy -s wafer_test=80100 -s x_test=80101 -s y_test=80102
 stdf-cypher ops run abnormal_tests lot.stdf -s inside=true   # results inside limits only
-stdf-cypher ops run part_history lotA.stdf lotA_retest.stdf -s q=1 -s keys=part_id -s test=1000
+stdf-cypher ops run part_history lotA.stdf lotA_retest.stdf -s q=LOTA-W01-X0Y0 -s keys=part_txt -s test=1000
+stdf-cypher ops run kill_catch earlier.stdf later.stdf -s early=0 -s late=1 -s test=7066   # why 7066 ranks, or why it does not
+stdf-cypher ops run id_detect lot.stdf -s ds=0   # tests that look like part IDs
 ```
 
 `part_history` gives each traced part's results in every file, from oldest to newest, up to `limit` rows.

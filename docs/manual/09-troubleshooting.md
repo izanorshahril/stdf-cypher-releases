@@ -28,7 +28,9 @@ It may be off in Settings, Pages.
 The file may not log PRR X/Y; set the wafer, X and Y tests and offsets in Settings, Part identification, Die coordinates from tests.
 
 **Parts are not matched across files.**
-Check the IDs in Settings, Part identification, and the ID pickers on the page. Part IDs and X/Y restart in every file, so part text or wafer, X, Y match best.
+Check the IDs in Settings, Part identification, and the ID pickers on the page.
+Use part text, wafer and die X/Y, or a configured test ID to link the same part across files.
+PRR Part ID can restart in each file and retest.
 
 **A file opened but has fewer parts than expected.**
 A file cut off inside a part keeps that part without a bin; Yield counts them as **Cut off**.

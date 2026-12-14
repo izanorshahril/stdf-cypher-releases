@@ -120,7 +120,7 @@ On the chart pages (Test, Yield, Bin, Dashboard, Abnormal Part, Abnormal Test, A
 - **Settings** (the gear): the chart's look, see below;
 - **Expand** (⤢), so the chart fills the page, or on Test the space between the tests and the statistics; Escape or the button again puts it back in its grid cell;
 - **More** (⋯, or a right click on the header): minimise the card to its title strip, hide it, copy the chart as an image, save it as PNG, or reset the zoom.
-- Hover, focus, or click the **Export chart** button to open **Save as PNG** and, if the browser supports image copying, **Copy to clipboard**.
+- Hover, focus, or click the **Export chart** button to open **Save as PNG**, which asks where to put the file, and, if the browser supports image copying, **Copy to clipboard**.
 - Both actions export the displayed chart at twice its on-screen resolution.
 - **Include background in chart exports** in **More** applies the current theme's background to both copied and saved PNGs.
 - Charts without a card header have the same export controls in the chart toolbar.
@@ -152,7 +152,7 @@ Cards remember this count across reloads.
 When the source supplies fewer fine bins than requested, the field shows how many it could draw and its tooltip shows the request.
 Move the slider to use its preset sizes again, or choose **Default** to restore automatic binning.
 Tick **All charts** beside 2D/3D or opacity to set it for every chart instead.
-**Dynamic opacity** applies to all charts and starts off.
+**Dynamic opacity** is one setting for all charts and starts on; it changes only layers drawn over one another (overlaid histograms and bars, and 3D), never side-by-side bars, boxes or points.
 With several visible series, it steps evenly from 25 percentage points above the opacity setting at the back to 25 points below it at the front, with a ceiling of 100% and a floor of 15%.
 It works on 2D overlays and 3D bars and histograms.
 The header of a card has the switches people reach for most, each with its choices and the current one pressed: **%** or **Count**, **2D** or **3D**, **Mean/σ** or **Box only**, **Dots** or **Lines**, and the axis range.

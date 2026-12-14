@@ -2,6 +2,36 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.20: Part tracing, Chipper lookups and save dialogs (2026-12-14)
+
+### Added
+- **Kill & Catch** explains how far the caught parts could be traced, and names possible earlier parts for a caught part whose IDs disagree or could not be trusted. When caught parts have no usable ID, it shows how many earlier parts are ruled out and how many are left.
+- **Retest advice** on Kill & Catch: when the result is uncertain, it suggests retesting the units with continue-on-fail so they reach the wafer, X and Y tests.
+- Kill & Catch ranks every earlier test that flags a part when too few parts link, gives the reason for each one, marks near-misses, and names no prediction on a tie.
+- **Not tested** column on Kill & Catch: linked parts a test never ran on are counted apart instead of as passes.
+- A warning on Kill & Catch when parts have no ID under your settings, with a button to use a test that looks like an ID.
+- `stdf-cypher id-check` and `stdf-cypher kill-catch` check part IDs and trace caught parts from the command line.
+- `stdf-cypher ops run` takes `--html` and `--png` to write a result as an offline page or an image.
+- Chipper can look up data in the open files, open a file from Recent, close a dataset and pick slicers. Lookups start only after you agree again in Settings, AI mode, and opening or closing a file asks you first.
+- **Fields** on the Auto slicer picks the slicers shown, and **Lot matching** on Summary picks the fields that make one lot.
+
+### Changed
+- Every button that saves, exports or downloads a file now asks where to put it, starting in the last folder used, instead of using the Downloads folder. A dashboard opened from another PC saves on that PC.
+- PRR Part ID no longer identifies parts automatically, because it can restart in each file. It stays visible and can still be picked by hand. Saved ID orders are updated without it.
+- Kill & Catch links parts by wafer, X and Y from tests together with part text. Equal text links a part that stopped before the W,X,Y tests, and IDs that point to two different known parts are left unresolved instead of linked.
+- Dashboard paretos are named **Hard bin**, **Soft bin** and **Test pareto** and show their top 15 as horizontal bars. Chart settings switch each one to All or Vertical.
+- Histograms grouped by file start as counts for one lot and as % for several lots, and each choice is kept.
+- **Dynamic opacity** is on by default, so overlaid histograms read front to back.
+- In Failure Investigation, **Save as...** replaces **Save next to the files**.
+
+### Fixed
+- A Kill & Catch rule set's held-out check needs caught parts in the held-out group, or the page says it cannot be measured.
+- A duplicated tab no longer releases the lot results of the first tab, and other windows are told when a lot result they show is removed.
+
+### Known limits
+- Kill & Catch can link the wrong parts when part text is a shared label, such as a lot name, or restarts its numbering while few parts have W,X,Y readings to check it against. Products without part text are not affected.
+- When W, X and Y are held in one combined test, changed PRR coordinates between the two runs can leave parts unlinked. Three separate W, X and Y tests are not affected.
+
 ## v0.4.19: Kill & Catch rule sets, per-window settings and limit labels (2026-12-11)
 
 ### Added
