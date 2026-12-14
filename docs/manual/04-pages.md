@@ -33,7 +33,11 @@ Shared settings kept on this PC, one editor for each (see [Settings](07-settings
 ### Chipper
 
 Select **Open full page** in Chipper’s side-panel widget to use a wider Ask box and read longer answers.
-The answer and its **Undo** are shared with the side panel.
+The question, the answer and its **Undo** are shared with the side panel.
+Chipper remembers the conversation, so a follow-up such as “and site 3?” works.
+**Earlier questions** lists the last 50 questions and answers; click a question to put it back in the box.
+**New conversation** forgets them, so the next question starts without them.
+The conversation is kept in memory only: it is never saved, each window has its own, and closing or reloading the window ends it.
 **Back** returns to the page you opened Chipper from.
 Every page that uses one shows its value with a link back here.
 
@@ -191,6 +195,7 @@ Each side restores its scroll position when you return to the same results.
 ### Yield, this file
 
 The file's facts (parts, yield, cut-off parts, tests, wafers, sites, retests, lot and program), one yield chart, the source files and the alarms.
+With a part filter or **Good parts only**, the Parts tile shows a selected count and the Yield tile uses those parts and their passes.
 When the part filter leaves no parts, Yield shows **no parts**.
 The chart opens on **Yield trend**: the yield in consecutive windows of parts in test order.
 A dataset of several files (a lot result, a merged file) has one line per file, each over its own parts, so a first pass and its retest are two lines.
@@ -874,5 +879,9 @@ Finds the same physical parts in two files by part text, wafer and X/Y, or datal
 The key picker also offers PRR Part ID as a manually selected file index.
 If the file has no usable identity, pick one in **Settings > Part identification**.
 Pick each file, its ID and its filter separately.
+A repeated ID is a retest of one part, and its last test is paired.
+An ID that several dies of one file share, such as wafer, X and Y tests read without their offset tests, names no single part: those parts are left unpaired, and a note says how many.
+Such dies are told apart by the wafer, X and Y of their part records, so a file without them, such as most final test files, cannot be checked this way.
+Correlation, Bad Candidate, Failure Investigation and Kill & Catch leave them out too.
 From there: find marker tests, make matched and unmatched datasets, open Split with the groups filled in, the **dual view** (test X of file A against test Y of file B over the same units), and all results of one matched unit side by side.
 The dual view starts by colouring parts by A's pass or fail and lets you change the field and which file supplies it.

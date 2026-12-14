@@ -276,7 +276,17 @@ The filter expression stays on your computer.
 Follow-up requests send the lookup arguments and results to the provider, which may include file names, lot or wafer IDs, part IDs and measured values.
 Lookup results omit folders, and operator and supervisor names.
 Each result is capped at about 16 KB of JSON, with omissions reported, and Chipper lists the lookups used below its answer.
-Each follow-up includes the earlier lookup calls and results, with a 128 KB cap on that transcript.
+Each of these requests includes the question's earlier lookup calls and results, with a 128 KB cap.
+If Chipper reaches its lookup limit and gives an answer with another lookup, the answer is shown and no app changes are applied.
+A question also sends the conversation before it: its questions, answers and, while lookups are agreed to, the results in each question's last request.
+Follow-ups reuse the conversation at the same provider and address, and signed APIs also need the same application and service.
+The newest turns fit first within the history size limit, with lookup results left out when needed.
+**Ask Chipper** about a record type sends no conversation.
+**Context window, tokens** under **Reply settings** starts at 272,000 (32,000 to 2,000,000): set it to what your model takes, or lower to leave room or lower the cost.
+The reply limit for an API request uses at most half the context window.
+When a request would not fit, Chipper leaves out the oldest lookup results first, then cuts the oldest answers short, then leaves out the oldest questions; no AI is asked to do this.
+**Context**, under an answer, estimates how much of the window its largest request took, how many earlier questions went with it and whether older parts were shortened.
+When a reply is cut off, the part that arrived is shown and nothing in the app is changed; **Longest reply, tokens** under **Reply settings** allows a longer one.
 Switching off **Let Chipper change the app** also switches off data lookups; you can turn them back on together under the same agreement.
 An older agreement still covers questions and any app changes you agreed to.
 Use **Agree to data lookups** or **Agree to app changes and lookups** in Settings, AI mode to extend it.

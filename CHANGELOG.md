@@ -2,6 +2,24 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.22: Chipper memory and safer part matching (2026-12-14)
+
+### Added
+- Chipper remembers the conversation, so you can ask follow-up questions. It is kept in memory in that window only, never on disk; **New conversation** starts over, and **Earlier questions** lists what you asked.
+- **Context window, tokens** in Settings, AI mode (272,000 by default). Chipper shows how full it is and shortens the oldest parts of the conversation when it fills up.
+- Your question stays on screen above its answer.
+
+### Changed
+- An ID that several dies of one file share, such as wafer, X and Y read without their offset tests, no longer pairs parts on Match Part, Correlation, Bad Candidate, Failure Investigation and Kill & Catch. A note says how many parts were left out. Set the offset tests in Settings, Part identification, to match them. A file whose part records hold no wafer and X/Y cannot show this by itself, so a repeated ID there still counts as a retest.
+
+### Fixed
+- Chipper shows the answer instead of raw JSON when the model sends a lookup and an answer together, or when a reply is cut off.
+- Match Part: the dual view draws its charts again.
+- Yield, This file: the Yield tile and its pass count follow the part filter and **Good parts only**, and the trend axis no longer goes below 0%.
+- Selected buttons are readable in ProMaxUltra light.
+- Failing bins no longer share the pass colour on wafer maps, and the first two compared files differ in WorkLife dark.
+- Two Excel exports started at the same moment no longer mix their sheets.
+
 ## v0.4.21: Summary column list fix (2026-12-14)
 
 ### Fixed
