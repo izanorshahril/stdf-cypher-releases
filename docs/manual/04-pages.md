@@ -158,8 +158,11 @@ Hard and soft bin headers use HB and SB.
 **Sites** in Columns shows a column per site, on at first.
 **Tests** in Columns stays off until you confirm the warning about wide tables, and is asked again on each visit.
 **Download CSV** holds the columns and values shown, with each header naming its unit (% or a count).
+**Download Excel** holds the same table as a workbook that keeps the colours: the rules of **Settings > Formatting** become Excel conditional formatting, so a value you change there is coloured again.
+The colours are those of your theme on white cells; a later pass is faded and a run left out is grey, as on the page.
+They belong to the cells, so filter the sheet rather than sort it.
 Use **Jump to tests** on a lot to reveal its first test column.
-The table and CSV include only test numbers recorded as a first failure on a rejected part.
+The table and both downloads include only test numbers recorded as a first failure on a rejected part.
 Each column counts the rejects whose first failing test had that number.
 
 - The last row of a lot is its final result after the retests, with the first-pass yield.
@@ -365,7 +368,7 @@ Files or groups of files side by side, laid out like Test (This file): every tes
 - With more than eight entries, the cards above the charts show the reference's yield, the lowest and highest yield and the tests that moved; each entry's yield is listed beside it on the right.
   An empty entry shows **no parts** and has no yield difference from the reference.
 - **Filter by** works as on Test (This file), on every entry's parts; the test list, its columns and filters and the dock buttons work as there too.
-- **Columns** starts with Test and Fail %.
+- **Columns** starts with Test and **Worst fail %**, the highest fail rate of the test over the entries.
   The comparison columns **Flag**, **Most σ** and the reference **Fail %** column (for example **Fail % D1** or **Fail % G1**) are off by default so the test list loads quickly when there are many tests.
   Turning on any of them asks first because computing per-test comparisons across all entries takes extra processing time, then fetches the full comparison for the rest of the session (off again after the app restarts).
   The selected test's shift and flag are always computed on demand when you view it.
@@ -456,7 +459,7 @@ It jumps to the matching touchdown, highlights every occurrence of the part on t
 The searched part stays tracked when you switch datasets (using the same strong-ID matching rule as Part Trace when wafer/X/Y or part text is present, or the search query otherwise) and reports clearly if it is absent from the selected dataset or hidden by the active part filter.
 Beside the grid are the yield, the lot and equipment header, bad parts by bin and the site-to-site yield.
 Right-click a part to mark it or show it on Test (This file or Compare) or Part Trace; marked parts have a ring and a cross.
-STDF does not number touchdowns, so they are estimated; **Touchdowns start at** numbers them from 1 (the default) or 0.
+STDF does not number touchdowns, so they are estimated, and Records names the same number; **Touchdowns start at** numbers them from 1 (the default) or 0.
 
 ### Part Trace
 
@@ -677,18 +680,32 @@ Every STDF record of the dataset: the file map at the top draws how the file is 
 A record opens from either: pick it in the map, or pick its type in **Record type** and click its row.
 The record card explains what the record does and where it appears in the file.
 Open **Record reference** for practical examples, how the app uses the record, and the types and meanings of its fields, including optional fields absent from the selected record.
+**Reference** opens the same for the record type in the table, in a compact card under the table that follows the type you pick.
+Hovering a column header in the table tells what that field holds.
+**Search** (the box under the controls) is the page's one search, and what it applies shows as chips under it, each with **×** to remove it and **Clear all** for every one:
+- a field, when you do not remember its record: its name (`hand id`, `part txt`) or what it holds (`lot`); every record with such a field is listed, and a pick lists that record type with the field's column marked and its reference open under the table;
+- a record type, by abbreviation or full name;
+- a part: `#12` is part #12 of the part table, `3,-2` an X,Y, and other text a part ID, part text or WXY as on Datalog; its chip has arrows to step to the previous or next part.
+  For WXY text, parts found by the configured W, X, Y tests are listed first.
+- a test, by number or name, for PTR, MPR, FTR, STR and TSR.
+  One Test item stands for every test with that number, and digits with no test row offer `Test number N`.
+- text, to filter the rows of the page shown (or of the part table).
+  With a text chip, the pager tells how many rows of the page match.
+Fields come first, except for text that looks like a part (`#12`, `3,-2`, `W24X111Y146`) or a number, which lists parts or tests first.
+Use the arrow keys and Enter, or click; Escape closes the list, and Backspace in an empty box removes the last chip.
+A chip the record type shown does not use (a test on MIR) stays dimmed until you pick a type that does.
 Use **Ctrl+K** to find a reference by record abbreviation or full name, even when that record type is absent from the current file.
+Ctrl+K also finds a field when you do not remember its record: type its name (`hard bin`, `PART_TXT`) or what it holds (`temperature`), and every record with such a field is listed.
+Picking one does what **Search** does.
 PRR opens as the part table (part text, alarms and first fail, with the part filter applied); click a part for its results and its raw PIR to PRR records.
 **Touchdown and loop per part** (off by default) adds a touchdown summary and estimated touchdown and loop columns.
 Choose where touchdowns start (1 or 0) and how loops are counted.
 Automatic mode uses repeated part text.
 You can explicitly choose the Part ID file index, part text or no loops.
 **PRR as** switches to raw fields.
-**Rows per page** starts at 200 and offers 100, 500 or 1,000.
+**rows** beside the page arrows starts at 200 and offers 100, 500 or 1,000.
 For a combined dataset, **File** picks which source file to read.
-PTR, MPR, FTR, STR and TSR can be filtered by test number.
 Records inside a part (PIR, PTR, MPR, FTR, STR and PRR) show its **part #** and **part ID** first.
-**Part** lists only one part's records: `#12` is part #12 of the part table, other text a part ID (the first part with it), and typing suggests parts by ID, X/Y, part text or WXY as on Datalog; the arrows step to the previous or next part, and **All** lists every part again.
 Click a record for its part's results, or to list only that part's records.
 Unknown records are listed by type and subtype, such as `UNKNOWN 180/10`, with a hex preview.
 
@@ -702,10 +719,11 @@ The block names sit above the blocks, and the picked block drops toward the row 
 That row, joined to the picked block by two lines, breaks it into its record types (for the setup: FAR, MIR, SDR and the rest; for the part blocks: PIR, PTR, PRR and the rest), each as wide as its share of the block over the full width, so a small type is still easy to see.
 It follows **2D** and **3D**, and the record type the table lists is lifted.
 Click a record type in that list to show its records in the table; the block of the type the table shows is marked.
-A touchdown here is the parts tested at the same time: the parts open between a PIR with no part open and the PRR that closes the last of them.
+The touchdown count is Part Trail's estimate, and the most part records open at once is shown separately.
 Zoom in a step at a time; the line above the blocks goes back.
-**Part blocks** offers the first part, the first failing part and the largest part block, or any part by its # in the part table.
-Zooming into a part sets the table's **Part** box to it, and a part picked in the **Part** box or the part table zooms the map to it; **Whole file** lists every part again.
+**Part blocks** offers the first part, the first failing part and the largest part block; **Search** finds any other part.
+Zooming into a part sets the table's part chip to it, and a part picked in **Search** or the part table zooms the map to it; **Whole file** lists every part again.
+When the page is too narrow for both, the map's card moves under the table.
 A part shows its records from PIR to PRR, records of one type in a row as one block; a block with a failing test is drawn in the fail colour.
 Click a record in the map, or a row of the table, to see its fields (a table row's JSON is under **Raw JSON**): each field is a block as wide as its bytes, and the record's bytes show as hex, 16 to a row, coloured by field.
 Click a field or a byte for the field's type, offset, length, value and meaning; fields a record leaves out at its end are listed, since STDF lets a record stop early.
@@ -742,7 +760,10 @@ The list can also show just the selected or unselected parts.
 
 ### Merge, Split & Export
 
-- **Merge**: files of the same lot and test step, in the order you set, into one dataset or one merged STDF. Parts the files share are reported. Part IDs can be renumbered to continue from file to file.
+- **Merge**: files of the same lot and test step, in the order you set, into one dataset or one merged STDF. Parts the files share are reported, each part once however many files hold it.
+  Parts are compared by PRR wafer and X/Y, else by the W, X and Y tests set in **Settings > Part identification**, else by part text.
+  With the W, X and Y tests, the page also says how many parts have no reading, as those cannot be compared.
+  Part IDs can be renumbered to continue from file to file.
 - **Export**: an offline HTML report, a CSV with all or selected tests, or the filtered parts as a new STDF.
 - **Split**: by hard bin (the default), soft bin, site, head, wafer, pass or fail, part ID, part text, X/Y, a test's value, a pasted list of parts or your own groups.
   A named group gets each part it matches first.

@@ -45,7 +45,9 @@ You can make more with `stdf-cypher synthetic-sample` (see [Command line](08-com
 
 ## A first look
 
-1. Open a file. Home lists it under **Open datasets** and offers **Next steps**.
+1. Open a file.
+   Opening files from Home keeps you on Home, where the file is listed under **Open datasets** with **Next steps**; click a dataset or **Analyse** to open **Dashboard**.
+   Opening files from another page, from the command line or by dropping them on `stdf-cypher.exe` opens **Dashboard** directly with every open file at a glance.
 2. Open **Summary** for the runs and yields, **Yield** for the yield trend, or **Bin** for bins and fail pareto.
 3. Click a test in the fail pareto to open it on **Test**.
 4. Use **+ Filter** at the top of the side panel to add a filter such as `site in (1,2)`.

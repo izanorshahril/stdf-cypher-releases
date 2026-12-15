@@ -2,6 +2,30 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.23: Records search and Summary in Excel (2026-12-15)
+
+### Added
+- **Summary** downloads as Excel: the same table as the CSV, with the page's cell colours kept as real Excel conditional formats, in % and in Count.
+- **Records** has one search box. Type a field name (`hand id`, `part txt`) or what it holds (`lot`) to find which record holds it; a record type; a part (`#12`, `3,-2`, a WXY or a part ID); a test; or text to filter the page. What it applies shows as chips under it, each with ×, and **Clear all**.
+- **Ctrl+K** finds STDF fields too, and opens Records on that record with the field marked.
+- **Reference** on Records opens a compact card under the table with what the record is for and what each field holds. Hovering a column header tells what that field holds.
+- **Merge** compares files whose PRR holds no wafer and X/Y by the wafer, X and Y tests set in Settings, and says how many parts have no reading.
+
+### Changed
+- The app opens on **Dashboard** instead of Yield after files load from another page, the command line or a drop on the exe. Opening files from Home keeps you on Home.
+- A wafer is its lot and name everywhere, so wafers with the same name in two lots are no longer joined. A blank lot falls back to the source file.
+- Records: the Part, Test number and Find field boxes, the table's own search box and the map's Part # box are replaced by the one search; **rows** per page sits beside the page arrows. The map card moves under the table when the page is narrow.
+
+### Fixed
+- Count mode labels bins with part counts, and outside labels are no longer cut off.
+- Records and Part Trail show the same touchdown estimate.
+- A wafer or part held in several files counts once, also in Merge's shared parts.
+- Long chart titles wrap to two lines, and a legend that would wrap goes below the plot.
+- The Auto slicer **Fields** list closes on Escape and outside clicks, and stays open after a tick.
+- Narrow windows start with the side panel closed, and stacked panes use the full width.
+- Test Compare's list column says **Worst fail %**, and the matched parts chart names its test.
+- **Tester message** can be picked as a record type on Records.
+
 ## v0.4.22: Chipper memory and safer part matching (2026-12-14)
 
 ### Added

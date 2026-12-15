@@ -39,6 +39,7 @@ Ctrl+K, or **Search** at the top of the side panel (the magnifier on its rail), 
 - pages and tabs;
 - tests of the dataset, with their Cpk (a test opens on Test);
 - recent filters, to apply again;
+- STDF record types and their fields, by field name (`part txt` finds PART_TXT on PRR) or by what a field holds (`lot`), which open on Records;
 - Chipper's facts about the data in scope;
 - actions, such as switching light and dark or hiding the side panel;
 - sections of this manual;
@@ -77,7 +78,7 @@ Under them are small widgets:
 - **Insight**: ranked facts about the parts in scope, each from a fixed rule with its number: yield, top fail bin, most frequent first fail, a site or wafer at least 2 points under the rest, and tests under the Cpk warning threshold. Each has a button to the page that shows more and, where it fits, **Filter to these**.
 
 The arrow at the bottom collapses the panel to a thin rail with icons for search and help, the number of filters in use and a **×** that clears them, then one per widget; click one, or the rail, to open it again.
-On narrow windows the panel floats above the page; click outside it or press Escape to close it.
+A window 1,100 pixels wide or less starts with the panel closed, and opened there it floats above the page; click outside it or press Escape to close it.
 
 ## Status bar
 
