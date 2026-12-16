@@ -244,6 +244,7 @@ stdf-cypher synthetic-sample lotA_t2.stdf --meas-noise 0.3 --tester-offset 1.5
 
 `ops` runs the same operations the app's pages run, with JSON in and JSON out, so a script or an AI agent can use STDF Cypher as a tool.
 The files open as datasets 0, 1, ... in the order given; most operations take `ds` (0 by default) and `filter`, and the global `-f` fills `filter`.
+Each STDF member of a ZIP gets a dataset ID in archive order before the next input file.
 Use `-s key=value` for individual parameters, or pass a JSON object in a file or on standard input (`--params -`) to avoid shell quoting problems.
 A value set with `-s` takes precedence over the one in the JSON object.
 The result goes to standard output and messages to standard error; an unknown or wrong parameter is an error with a non-zero exit code.

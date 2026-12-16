@@ -66,14 +66,24 @@ Automatic [lot results](03-files.md#lot-results) require **group** to be on.
 It is shown in the File pane, Dashboard slicers, Compare by CMOD and other views so you can separate lot results from real CMOD G files, and it is kept per profile with the other Auto lot settings.
 It is never written into a saved STDF file, where CMOD is a single character.
 
+### Environment
+
+**Environment** is a field the app works out from the step name (OPER_FRQ) and the flow (FLOW_ID), as some testers keep the test environment in one and some in the other.
+It takes the **Words** found in the first of the two that holds any, upper-cased and joined by `-` in the order listed, so `XX-QA-TEST-AMB` gives `QA-AMB`; other words, such as TEST, are left out.
+A word ending in `*` also takes longer words (`AMB*` takes `AMB25`); one without it must match whole.
+When neither field holds a word, the environment is the step name as it is.
+The default words are `QA, AMB*, HOT*, COLD*`, and **Default** restores them.
+**Read the flow before the step name** decides which field wins when both hold a word.
+The words apply to every profile and to open files at once; lot results are built again.
+
 ### Lot matching
 
-Runs must share Lot, Program and Step name (OPER_FRQ) by default to belong to one lot.
-Tick at least one field, such as lot, program, step name, or a populated SDR equipment field.
+Runs must share Lot, Program and Environment by default to belong to one lot.
+Tick at least one field, such as lot, program, environment, step name, or a populated SDR equipment field.
 For an SDR field, runs match when they have the same distinct equipment values, including any Lot details overrides.
 **Default** restores that set; **Uncheck all** clears the boxes so you can tick a new set, which is saved once one field is ticked.
 Summary puts such runs in one table, and a Files group gets one lot result for them.
-Engineering runs (MODE_COD E) are left out of lot results.
+Engineering runs (MODE_COD E) are left out of lot results unless ticked under **Include** on Summary.
 A change builds the lot results again.
 
 ### Run type
@@ -91,9 +101,9 @@ The choice also applies in Summary.
 With **rename** enabled in the File pane's **Auto** row, the app builds short dataset names from patched MIR values.
 With only one eligible file open, it keeps the file's own name unless **Rename a single file too** is ticked.
 Add or remove fields, drag the chips or use the arrow buttons under each one to reorder them, and edit the separator after each field.
-The default template is `{Eng_ID}-{Lot_ID}_{Node_Name}_{Job_Name}-{Oper_Frq}-{Mode_Cod}{Cmod_Cod}`.
-Its slices use the last three characters of Eng_ID, characters 7–10 of Lot, character 4 onward of Tester, characters 5–6 of Program and character 10 onward of Step name.
-Mode and CMOD use their whole values.
+The default template is `{Eng_ID}-{Lot_ID}_{Node_Name}_{Job_Name}-{Environment}-{Mode_Cod}{Cmod_Cod}-{Job_Rev}`.
+Its slices use the last three characters of Eng_ID, characters 7–10 of Lot, character 4 onward of Tester and characters 5–6 of Program.
+Environment, Mode, CMOD and Rev use their whole values.
 A blank slice uses the whole field, `7-10` takes characters 7 through 10, `10-` starts at character 10 and `-3` takes the last three characters.
 A `/regex/` uses the first capture group if present, or the whole match.
 The preview updates as you edit.

@@ -3,7 +3,7 @@
 A **dataset** is what the pages work on: one STDF file, or several files combined.
 Files chooses the active one; the top of the side panel names it.
 
-While files open, a bar shows how much of them is read: the file, whether it is being unpacked (a `.gz`, `.bz2` or `.zip` file) or read, the percent and size, the time so far and, for several files, which one.
+While files open, a bar shows how much of them is read: the file, whether it is being unpacked (a `.gz`, `.bz2`, `.Z` or `.zip` file) or read, the percent and size, the time so far and, for several files, which one.
 Once every byte is read, the bar stays full while the dataset is built.
 
 ## File pane
@@ -35,7 +35,8 @@ Your order lasts while the app window is open.
 - With two or more selected, a bar above the list offers **Compare** and **Merge into one dataset**; **…** adds **Group them**, **Close** and **Clear the selection**, and so does a right click on any selected dataset.
 - Compare takes the selection as its entries, in the order they were picked.
 
-Under each name is a short details line: by default lot, step name, CMOD, yield and parts (`1.4K` is about 1,400).
+Under each name is a short details line: by default lot, environment, CMOD, yield and parts (`1.4K` is about 1,400).
+The environment (such as `AMB` or `QA-HOT85`) comes from the step name or the flow, as set in [Settings, Auto lot](07-settings.md#environment).
 **Info** above the File list or Home's **Open datasets** opens the same field picker, with Lot first when selected.
 Click outside the picker or press **Esc** to close it.
 **Default** goes back to the five, and **Clear all** shows none.
@@ -82,10 +83,12 @@ That menu also lets you override a mapped code for an individual run.
 
 ## Lot results
 
-The runs of a group that share the fields under Settings, **Auto lot** (Lot, Program and Step name by default) get one more dataset at the group's top, marked **LOT**, if their run types make a valid recipe.
+Open runs that share the fields under Settings, **Auto lot** (Lot, Program and Environment by default) get one more dataset, marked **LOT**, if their run types make a valid recipe.
+Runs are matched as Summary matches them, whichever group (folder) each is in; the lot result goes to the top of its first run's group.
 Run types come from the [configured MIR field and codes](07-settings.md#run-type), with CMOD T, R, C and F as the default codes.
-A group holding runs of two steps gets one lot result for each.
-Engineering runs (MODE_COD E) can show their run type in Files and are left out of lot results.
+Runs of two environments (or other matched values) get one lot result for each.
+Engineering runs (MODE_COD E) can show their run type in Files and are left out of lot results unless ticked under **Include** on Summary.
+A run type changed on Summary, and a run ticked or unticked there, change the lot result too, so the lot result, the Dashboard's Run type and CMOD slicers and Summary's last row always agree.
 
 - Pass 1 is the first run (T) with its continuations (C); each retest of rejects (F) starts the next pass; a 100% retest (R) starts the count over.
 - Every good part of every pass is kept.
@@ -111,9 +114,12 @@ Turning it off also closes the lot results it built, so pages such as the Dashbo
 
 A file with a missing or wrong lot, step, program, CMOD or mode in its MIR can still join its lot.
 The **Edit** button in the Files list or on Home opens **Lot details**.
-The editor shows the five MIR values and an **SDR** section with the equipment recorded for each site's group.
+Its columns are the File list's details fields (**Info**), so Home and the File list show the same values; counts and SDR fields are left out.
+Lot, step (TEST_COD), program, CMOD and mode can be changed when shown; add a field under **Info** to see it here.
+An edit to a field that is not shown stays in force.
+An **SDR** section in each row holds the equipment recorded for each site's group.
 An outlined box shows an override, which applies to the whole file.
-Clear an override or use **Reset** to restore the file's recorded values.
+Clear an override or use **Reset** to restore the file's recorded values, also of fields not shown.
 The app stores these edits separately from the STDF file and uses them in Summary, the File pane and the part filter.
 **Edit lot details** in a dataset's right-click menu opens the same.
 After a change, a lot result the change undoes (a CMOD changed, say) is built again.

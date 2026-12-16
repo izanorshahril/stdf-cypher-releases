@@ -2,6 +2,29 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.25: Environment, .Z files and Compare by everywhere (2026-12-16)
+
+### Added
+- **Environment**: a field worked out from the step name (OPER_FRQ) or the flow (FLOW_ID), as some testers swap the two. It keeps the environment words, so `XX-QA-TEST-AMB` gives `QA-AMB` and `TEST-AMB-01` gives `AMB`. The words (`QA, AMB*, HOT*, COLD*` by default) and which field is read first are set in **Settings, Auto lot**.
+- `.Z` (Unix compress) STDF files open like `.gz` and `.bz2` ones.
+- **Compare by** on the hard and soft bin paretos (bars as % of each group's parts), on site, wafer, file and lot yield, and on the yield and bin trends. Each chart offers only fields that vary in its own data, never its own category.
+- New Compare by fields on every chart that has one: run type, environment, step, step name, program, tester and the SDR equipment fields.
+- A hint beside the Dashboard's Auto slicer, and a tooltip on its Run type and CMOD slicers, say that they follow Summary.
+
+### Changed
+- Environment replaces Step name by default in Auto lot matching, Summary's columns, the File list's details line, the Auto slicer and Auto rename. Auto rename's default name now ends with the program revision (JOB_REV).
+- Lot results always follow Summary: runs are matched by the Auto lot fields whichever folder they are in, and a run ticked or unticked under Include on Summary, engineering runs too, joins or leaves the lot result.
+- Home's lot details show the same fields as the File list's details line. Lot, step, program, CMOD and mode stay editable when shown, and an edit to a field not shown stays in force.
+- Compare by and colour-by choices start with a capital letter.
+
+### Fixed
+- Trimming, splitting, merging or saving a file from inside a zip can no longer overwrite the zip itself.
+- Highlighted bin charts count each bin by its number, name and pass flag, so files that name one bin number differently no longer share counts.
+- **Filter by** inside or outside the test's limits uses the focused test's own readings and limits, not every test of the same number, and leaves out parts with no reading.
+- Two files in one zip whose names differ only in case open as two files.
+- Compare by keeps a real group named Other when it puts many groups together, offers only fields that vary in that chart's readings, and the selected Fail Pareto keeps every column past its first ten rows.
+- `ops run` opens every STDF in a zip, refuses blank Filter by values and interactions naming a widget that does not exist, and a zip with thousands of entries opens faster.
+
 ## v0.4.24: Dashboard interactions, test charts and correlation (2026-12-16)
 
 ### Added

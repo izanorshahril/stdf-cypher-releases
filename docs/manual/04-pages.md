@@ -72,9 +72,16 @@ A chart's type picker switches to an available figure, and chart settings contro
 In a histogram, box plot, trend, CDF or probability plot, open the test picker in the header to search by test number or name.
 Use **Failing**, **Low Cpk** or **Same units** to narrow the results.
 Add a test chart directly from the gallery to start on the focused test, the top failing test if there is no focus, or the first test if there are no failures.
-The header's **Compare by** menu splits that chart into series using a field such as Site, File, Lot, CMOD, or a trace field.
-It offers **All parts** and fields that vary in the current data.
+The header's **Compare by** menu splits test charts, hard and soft bin paretos, yield by site, wafer, file or lot, and yield and bin trends.
+It offers **All parts** and fields that vary among the parts shown, including Run type, Environment, Step, Step name, Program, Tester, SDR equipment and trace fields.
+Run type follows the Summary run settings and overrides.
+Test charts use finite readings, and Test scatter uses paired readings.
 A saved field with a single remaining value stays selected and is labelled **(one value)**.
+On bin paretos and yield bars, each group gets a bar for the same bin or category, and the category itself is omitted from the menu.
+Bin percentages use each group's part count, and a bar click selects its bin or category across all groups.
+Yield trends compare lines at the same part-order windows, or at the same percentage through each file when several files are open.
+With a Compare by field, a hard or soft bin trend shows one line per group for the most common bin in the current slice, named in its chart title.
+Hard and soft bin trends need a single file.
 Turn on **Overlay** in a histogram, box plot or trend and pick two to six tests for one series per test on a shared scale.
 The picker starts with **Same units** on, and overlays of tests with different units show a note below the chart title.
 Compare by is disabled during an overlay, and chart selections filter the overlay to the selected parts.
@@ -130,6 +137,7 @@ Open a finding's actions to slice to its parts or apply its clause to the app, f
 Resize the card to reveal more findings.
 Use a **Section header** to label related widgets; its grip and **More** menu appear on hover or keyboard focus.
 The **Auto slicer**, between the toolbar and grid, shows varying fields in collapsible **Lot**, **Process**, **Equipment**, **Test**, **Part** and **Other** groups, each title on the line of its fields.
+Its **Run type** and **CMOD** follow Summary: a run type corrected there, a run included or left out there, and the lot results built from the runs Summary puts in one lot (the hint beside **Auto slicer** says so).
 **Fields** picks the fields it shows.
 Tester type, Operator, Handler type, Load board ID, DIB ID, Sublot, Product, Step, Probe card ID, Contactor ID, Part ID and Test number start off, and **Default** restores that list.
 A field with a selection stays shown while it is off.
@@ -153,10 +161,12 @@ Slicer counts reflect the app filter and selections in the other slice fields.
 Dashboard slicers are a dashboard-only layer ANDed with the app-wide part filter in the side panel, save immediately with an **Undo** toast, and show each tile's unsliced baseline beside the Key numbers.
 Use **Filter by** in the Auto slicer to show good or bad parts, choose bins, sites, parts or retest positions, or enter a custom part filter.
 The inside and outside limits choices use the focused test and appear when a test is focused.
+They read that exact test or pin and exclude parts with no numeric reading.
 Filter by is saved with the dashboard and applies to every widget and the slicer counts.
 Clear it from its chip alongside the slicer chips.
 Remove individual slicer chips with **×**, or select **Clear all** to drop the dashboard slice.
 Click a hard bin, soft bin, site, wafer, file or lot yield bar to select its parts within the current slice.
+Each bin bar selects the bin number, name and pass flag shown for that definition.
 Use **Ctrl**/**Cmd**+click to add or remove values from the same chart.
 Click the sole selected bar again, press **Escape** while focused in the grid, or use **×** on the selection chip to clear it.
 **Apply to the app** adds the dashboard slice, Filter by choice and chart selection to the app-wide part filter.
@@ -184,7 +194,7 @@ A widget the file cannot show (a test it lacks, yield by wafer with one wafer) i
 
 Every opened file as one run of its lot, in test order: good, bad, total and yield, the yield of each site and the parts in each hard or soft bin.
 **Columns** picks the MIR and SDR fields shown beside them, in one list grouped as **Run**, **Equipment** and **Results**.
-Mode, CMOD, step name, flow, engineering ID, tester, station, program, rev, start and finish are shown by default, along with equipment fields that hold values.
+Mode, CMOD, environment, engineering ID, tester, station, program, rev, start and finish are shown by default, along with equipment fields that hold values.
 **Settings > Field names** renames the MIR and SDR columns.
 **Lot matching** ticks the fields runs must share to be one lot, the same setting as **Settings > Auto lot**; a change counts the lots again and rebuilds their lot results, and **Default** restores the app's fields.
 **Values** switches every number column between % and Count; its hint says what each means.
@@ -209,7 +219,7 @@ Each column counts the rejects whose first failing test had that number.
   Engineering runs (MODE_COD E) start unchecked.
   Choose a type for an unmapped run before it can contribute.
 - Runs belong to one lot when they share the fields under Settings, **Auto lot**.
-  By default these are Lot, Program and Step name.
+  By default these are Lot, Program and Environment.
 - A bad part in a bin listed under **Bins not retested** (hard bins 2, 5 and 6 by default) is a final bad part from whichever pass.
   Select hard bins, soft bins, or both in **Bins not retested**.
   A bad part counts if either bin matches, even when only the other bin type is displayed.
