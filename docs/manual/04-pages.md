@@ -58,6 +58,7 @@ Every move or resize saves immediately and shows an **Undo** toast.
 Under 760 px, moving and resizing are off and the grips and corner handles are hidden.
 Use **Add widget** to open the gallery, or point at an empty grid spot and choose **Add here**.
 Browse by question or family, or search for a widget.
+Each tile names the visual it draws (Bar, Line, Scatter, Histogram, Table, Card and so on), and the type picker adds it to a name that does not already say it, such as **Trend (Scatter)**.
 Recommendations describe the loaded data and stay the same while you slice; the preview shows the current slice.
 Tiles that need a different data shape show the reason they are unavailable.
 Choose **Add now** to use the defaults, or **Configure & add** to set the title, fields, and Small, Default, or Full width size.
@@ -67,7 +68,27 @@ The dashboard holds up to 24 widgets, including hidden widgets, notes, and secti
 Each widget has a header with a grip and a **More** menu, with a type picker and chart controls where applicable.
 From **More** you can select **Open full page** to jump to that view's dedicated page (carrying any active dashboard slice to the app-wide part filter), **Minimise** (or **Restore**) to collapse the widget to its title strip while keeping its saved height, **Hide** to move it out of the grid, or **Remove** to delete it with an **Undo** toast.
 Hidden widgets appear in the **Hidden (N)** button in the bar, where you can restore any widget or show all hidden widgets.
-A chart's type picker switches to an available figure, and chart settings can change its test, axis range, and **Compare by** grouping (**All parts**, **Site**, **File**, **Lot**, or **CMOD**) where applicable.
+A chart's type picker switches to an available figure, and chart settings control its axis range and appearance.
+In a histogram, box plot, trend, CDF or probability plot, open the test picker in the header to search by test number or name.
+Use **Failing**, **Low Cpk** or **Same units** to narrow the results.
+Add a test chart directly from the gallery to start on the focused test, the top failing test if there is no focus, or the first test if there are no failures.
+The header's **Compare by** menu splits that chart into series using a field such as Site, File, Lot, CMOD, or a trace field.
+It offers **All parts** and fields that vary in the current data.
+A saved field with a single remaining value stays selected and is labelled **(one value)**.
+Turn on **Overlay** in a histogram, box plot or trend and pick two to six tests for one series per test on a shared scale.
+The picker starts with **Same units** on, and overlays of tests with different units show a note below the chart title.
+Compare by is disabled during an overlay, and chart selections filter the overlay to the selected parts.
+**Test scatter** plots one dot per part with both readings and shows both tests' limits and Pearson r with the paired part count.
+When limits vary across the included parts, the scatter shows the lowest and highest value of each limit.
+When the view samples dots, its title gives the number shown and Pearson r still uses every paired reading.
+Use the **X** and **Y** test pickers in the header, **Swap X and Y**, or **Compare by** to split the dots into groups.
+A new scatter starts on the focused test and its strongest correlation partner when available, or the two highest-ranked failing numeric tests when available.
+**Correlation matrix** shows signed Pearson r for up to 8, 12, 20 or 30 of the most variable numeric tests, with 12 as the default.
+Hover over a cell for the test names and r, or click a cell to open a scatter for that pair or retarget an existing one.
+Both widgets follow the Auto slicer and **Filter by**.
+Selections from other dashboard charts filter these widgets when interactions are set to Highlight or Filter.
+Right-click a point on a trend, probability plot or Test scatter and choose **Mark this part** to show it with a cross wherever it appears in dashboard charts.
+Right-click the cross to unmark it.
 The hard- and soft-bin Pareto widgets switch to a **Bin table** in the same slot, and the test Pareto switches to **Top failing tests**.
 The **Hard bin pareto**, **Soft bin pareto** and **Test pareto** show their top 15 entries as horizontal bars, the largest at the top.
 Their chart settings offer **Show** (**Top 15** or **All**; the Test pareto lists up to 100 tests) and **Direction** (**Horizontal** or **Vertical**), kept for each chart.
@@ -82,7 +103,8 @@ Click the focused row again, or choose **Clear focus** from the Test table's **M
 Tables and slicer lists keep their scroll position when the dashboard redraws, and the selected row stays in view.
 From a row's actions, choose **Filter the app to parts first failing this test** to apply the current slice and the first-failing test to the app filter.
 Use **Follow focused test** in a test chart's **More** menu to link it to the focused test.
-Test charts added while a test is focused follow it by default, and their titles show that test.
+Test charts added while a test is focused follow it by default and show it in the picker.
+Picking a different test stops the chart from following the focus.
 The **Site × bin matrix** shows each site's yield and the shares of its parts in failing hard bins.
 Click a failing-bin cell to slice by its site and hard bin together, keeping the other slice fields; click it again to clear that site and bin.
 Use **Ctrl**/**Cmd**+click to add a cell's site and bin to the slice.
@@ -108,7 +130,8 @@ Open a finding's actions to slice to its parts or apply its clause to the app, f
 Resize the card to reveal more findings.
 Use a **Section header** to label related widgets; its grip and **More** menu appear on hover or keyboard focus.
 The **Auto slicer**, between the toolbar and grid, shows varying fields in collapsible **Lot**, **Process**, **Equipment**, **Test**, **Part** and **Other** groups, each title on the line of its fields.
-**Fields** picks the fields it shows; Tester type, Operator, Handler type, Load board ID, DIB ID, Sublot, Product, Step, Flow, Probe card ID and Contactor ID start off, and **Default** restores that list.
+**Fields** picks the fields it shows.
+Tester type, Operator, Handler type, Load board ID, DIB ID, Sublot, Product, Step, Probe card ID, Contactor ID, Part ID and Test number start off, and **Default** restores that list.
 A field with a selection stays shown while it is off.
 A field appears when its values differ across open files, site groups or parts.
 The equipment fields follow the head and site of each part, and MIR and SDR labels use the aliases in **Settings > Field names**.
@@ -127,16 +150,30 @@ Click a value to toggle it, use **Clear** to reset that field, and use the list'
 A selected value that the other slice fields leave with no parts stays in the list, pressed, with a count of 0.
 Parts with no value for the field (no wafer) are listed but cannot be sliced.
 Slicer counts reflect the app filter and selections in the other slice fields.
-With **Drill-through** off, clicking a bar on a hard bin, soft bin, site yield, wafer yield, file yield or lot yield widget slices the dashboard to that value, and **Ctrl**/**Cmd**+click adds or removes values in that field.
 Dashboard slicers are a dashboard-only layer ANDed with the app-wide part filter in the side panel, save immediately with an **Undo** toast, and show each tile's unsliced baseline beside the Key numbers.
-Remove individual chips with **×**, select **Clear all** to drop the dashboard slice, or select **Apply to the app** to add the slice to the app-wide part filter.
+Use **Filter by** in the Auto slicer to show good or bad parts, choose bins, sites, parts or retest positions, or enter a custom part filter.
+The inside and outside limits choices use the focused test and appear when a test is focused.
+Filter by is saved with the dashboard and applies to every widget and the slicer counts.
+Clear it from its chip alongside the slicer chips.
+Remove individual slicer chips with **×**, or select **Clear all** to drop the dashboard slice.
+Click a hard bin, soft bin, site, wafer, file or lot yield bar to select its parts within the current slice.
+Use **Ctrl**/**Cmd**+click to add or remove values from the same chart.
+Click the sole selected bar again, press **Escape** while focused in the grid, or use **×** on the selection chip to clear it.
+**Apply to the app** adds the dashboard slice, Filter by choice and chart selection to the app-wide part filter.
 **Apply to the app** and **Open full page** switch to the dataset that holds the selected files when necessary.
 Both actions are unavailable when a file slice spans several datasets or matches no open file.
 If a redraw fails, the toolbar shows the error with **Retry** and the widgets are dimmed: they still show the last data drawn.
-Turn on **Drill-through** to select a hard or soft bin from the corresponding widget or the bin picker.
-The Fail Pareto and its table use that bin's parts within the current dashboard scope and slice.
-Select a test to open its histogram, trend, and box plot for the same parts below the dashboard.
-Test charts with their own saved tests keep those tests when you drill through a bin.
+**Clicks** defaults to **Highlight**, which draws the selected parts over the faded totals in bars and histograms.
+Widgets that cannot highlight filter to the selected parts.
+Choose **Filter** to show only selected parts, or **Off** to disable clicks wherever the page default applies.
+Slicers always filter the dashboard.
+Open **Interactions** in the toolbar or a clickable widget's More menu to set how individual targets respond to a source chart.
+The relationship diagram lists the clickable charts on the left and every widget on the right: a solid line filters, a dashed line highlights, and no line means the widget ignores that chart's clicks.
+A thick line is a link you set; a thin one follows the page mode.
+Point at a chart to see its lines and a one-line summary, click it to pick it, then click a widget on the right (or use its dropdown below) to choose Filter, Highlight, None or Page default.
+**Reset** returns all targets for that source to the page default.
+The **Fail Pareto** and **Linked test** sections appear below the grid when parts are selected.
+Select a test in the Fail Pareto to view its histogram, trend, and box plot for the same parts.
 With AI and app changes enabled, select **Ask Chipper** and describe a dashboard to generate, such as “Generate a dashboard with yield by site and a histogram of test 1000.”
 Chipper replaces the layout with widgets from the catalog, and **Undo** restores the previous dashboard.
 Once changed, the dashboard is yours and is used for every file; **Reset to automatic** drops it.
@@ -147,7 +184,7 @@ A widget the file cannot show (a test it lacks, yield by wafer with one wafer) i
 
 Every opened file as one run of its lot, in test order: good, bad, total and yield, the yield of each site and the parts in each hard or soft bin.
 **Columns** picks the MIR and SDR fields shown beside them, in one list grouped as **Run**, **Equipment** and **Results**.
-Mode, CMOD, step name, engineering ID, tester, station, program, rev, start and finish are shown by default, along with equipment fields that hold values.
+Mode, CMOD, step name, flow, engineering ID, tester, station, program, rev, start and finish are shown by default, along with equipment fields that hold values.
 **Settings > Field names** renames the MIR and SDR columns.
 **Lot matching** ticks the fields runs must share to be one lot, the same setting as **Settings > Auto lot**; a change counts the lots again and rebuilds their lot results, and **Default** restores the app's fields.
 **Values** switches every number column between % and Count; its hint says what each means.

@@ -2,6 +2,34 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.24: Dashboard interactions, test charts and correlation (2026-12-16)
+
+### Added
+- **Dashboard** clicks: a click on a bin or yield bar selects those parts, and the other widgets **Highlight** them (the rest fades) or **Filter** to them. **Clicks** sets Highlight, Filter or Off for the page; Ctrl or Cmd+click adds values. Fail Pareto and Linked test show the selection.
+- **Interactions** draws a relationship diagram: the clickable charts on the left, the widgets they change on the right, solid lines for Filter and dashed for Highlight, with a one-line summary. Click a widget to set Filter, Highlight, None or Page default for that pair.
+- Test charts on Dashboard (histogram, box plot, trend, probability) get a searchable test picker in their header, so a chart no longer needs setting up before it is added, and a **Compare by** list per chart that offers only fields with two or more values.
+- **Overlay** draws two to six tests in one histogram, box plot or trend.
+- **Filter by** in the Auto slicer (first try, last try, odd or even parts, inside or outside a test's limits, and more), shown as a chip.
+- Right-click a point on a dashboard trend or probability chart to mark its part on every chart.
+- New widgets: **Test scatter** (one test against another, with both limits, Pearson r, swap and Compare by) and **Correlation matrix** (the top 8 to 30 tests; a cell opens that pair in the scatter).
+- A zip that holds several STDF files opens each of them.
+- Lot results show their own CMOD name, **G\*** by default (Settings, Auto lot, Lot result CMOD), so they can be sliced apart from real G files. The saved STDF keeps the real CMOD.
+
+### Changed
+- The widget picker names each widget's chart type, such as Trend (Scatter) or Hard bin pareto (Bar).
+- **Flow** is on by default in the Auto slicer and in Summary's columns.
+- Dashboard Fail Pareto reads like the Tests table: first-fail parts, yield loss and fail contribution, shaded by the cell rules.
+- The bin drop-down on dashboard drill-through is gone; clicks and slicers do its work.
+- Test number is off by default in the Auto slicer, as each test chart picks its own test.
+- Light and dark is no longer in the right-click menu; the side bar has the switch.
+
+### Fixed
+- Turning **Auto lot** off closes the lot results it built.
+- Find tests by name finds wafer tests named `WF`, `WAFER_NO`, `WAFNUM` or `CHIP_ID_WNO`.
+- Menus opened inside a dialog open on top of it.
+- Highlighted bin charts label their bars with their own share of parts, also in Count.
+- A dropped zip's copy is deleted once none of its files is open; Show in folder and split output names work for files inside a zip.
+
 ## v0.4.23: Records search and Summary in Excel (2026-12-15)
 
 ### Added

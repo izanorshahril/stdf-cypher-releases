@@ -62,6 +62,9 @@ Type a name in the box under the record field name, such as OPER_FRQ or HAND_ID,
 
 **Auto lot: build the lot result of each file group** is on by default and mirrors **lot** in the File pane's **Auto** row.
 Automatic [lot results](03-files.md#lot-results) require **group** to be on.
+**Lot result CMOD** sets the display CMOD name shown for lot result datasets (1 to 24 characters, trimmed; empty restores `G*`).
+It is shown in the File pane, Dashboard slicers, Compare by CMOD and other views so you can separate lot results from real CMOD G files, and it is kept per profile with the other Auto lot settings.
+It is never written into a saved STDF file, where CMOD is a single character.
 
 ### Lot matching
 
@@ -141,7 +144,8 @@ A number shared by several tests shows how many; the first one is used.
 
 At the top of Part identification; its hint icon sums up how names match.
 When Settings opens with a file, it looks for the wafer, X and Y tests, the X and Y offset tests and the WXY test by their names.
-Wafer, X and Y are tests whose names carry the **ID word** and the axis, such as `CHIP_ID_X`, `ID X`, `IDX`, `ECID_X`, `CHIPID_Y` or `WAFER_ID`.
+X and Y are tests whose names carry the **ID word** and the axis, such as `CHIP_ID_X`, `ID X`, `IDX`, `ECID_X` or `CHIPID_Y`.
+The wafer test is named by `W`, `WF`, `WAF`, `WAFER` or `WFR`, alone or with a number word (`WAFER_ID`, `CHIP_ID_WF`, `WFNO`, `WAFNUM`); without the ID word it is still offered, marked as a name without the ID word.
 The ID word may end a longer word (`ECID`), but a word that only starts with it (`IDDQ`) does not count.
 The ID word is `id` by default; change it to the word your program uses, such as `chip`, `coord` or `rom`, or leave it blank to match any name with the axis.
 The offsets are tests whose names carry `OX` or `OY`, or an offset word with the axis, such as `ID_OX` or `OFFSET_Y`; they never count as X or Y.

@@ -93,6 +93,7 @@ Engineering runs (MODE_COD E) can show their run type in Files and are left out 
 - Every other bad part is kept from the last pass only, because the earlier ones went on to a retest.
 
 These are the parts the Summary counts as the lot's final result, so its yield matches.
+A lot result shows `G*` as its display CMOD by default (configurable in **Settings → Auto lot → Lot result CMOD**), so you can slice or compare lot results separately from real CMOD G files without changing any saved STDF.
 The runs stay open on their own.
 Each window sees the lot results it builds with its recipe.
 Tabs on the same server reuse a result when the open runs, match fields, run types and exclusions agree.
@@ -104,6 +105,7 @@ A result is freed once every tab that used it has released its claim.
 The lot result is built when the group first matches, and built again when a run is added to the group; **Build the lot result** in the group's right-click menu builds it again; the menu offers it only for a group with two runs or more that the recipe can combine.
 Closing a run closes its lot result.
 Use **Settings → Auto lot** or the **lot** checkbox in the File pane to turn off automatic builds.
+Turning it off also closes the lot results it built, so pages such as the Dashboard show the runs again; one built with **Build the lot result** stays, and turning it back on builds the others again.
 
 ## Lot details
 
