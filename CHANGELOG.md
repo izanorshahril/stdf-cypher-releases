@@ -2,6 +2,13 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.27: Dashboard filters across files (2026-12-18)
+
+### Fixed
+- A custom Dashboard filter can name tests that live in different open files, such as `t[100] > 0 or fail(200)`: a file without one of the tests reads it as no reading. A test that no open file has, or a name that matches several tests in one file, still shows an error.
+- When the open files change, a custom filter is also cleared when its head, sublot, X, Y, XY, first fail or first fail key value is gone, or when one of its tests is in no open file.
+- First-pass yield on a lot result keeps its first attempts under a filter on a test that only another open file has.
+
 ## v0.4.26: Dashboard Sync, statistic markers and Chipper actions (2026-12-17)
 
 ### Added
