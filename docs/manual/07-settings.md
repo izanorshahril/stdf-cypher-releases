@@ -281,7 +281,10 @@ The initial summary omits file names, lot or wafer IDs, part IDs and measured va
 Changing the provider, any part of its address (scheme, host, port or path) or **Connect directly (no proxy)** asks you to agree again.
 For HTTP, Settings and Chipper show the full address and explain that the API key, question summary and lookup data travel unencrypted on the network.
 **Show what a question sends** previews the initial request with the key left out, and **Test the connection** sends only "Reply with the word OK.".
-**Let Chipper change the app** lets an answer open a page, change the theme, light or dark, the part filter, the dashboard (add, take out, move or widen a widget) or the Auto slicer **Fields**, and rename or close the dataset in view after you confirm.
+**Let Chipper change the app** lets an answer open a page, change the theme, light or dark, the part filter, the dashboard (add, update in place, take out, move, resize, hide, show or slice widgets), the Auto slicer **Fields**, or mark parts with instrument alarms, and rename or close the dataset in view or open a drafted issue in your browser after you confirm.
+When you specify both a test and an alarm ID, Chipper marks only parts with both on the same record.
+Alarm records identify tests by number, so Chipper cannot distinguish tests that share a number.
+If a drafted issue is too long for the browser link, Chipper shows the shortened text before you confirm.
 Under an agreement that covers lookups, it can also open a file of **Recent** after you confirm: Chipper is sent the names of your recent files that are not open, never their folders, and **Undo** closes the file again.
 With app changes on, a question also sends the names of the pages and themes and the dashboard's widgets.
 Under the new agreement, Chipper can run up to six read-only lookups per question on open datasets.

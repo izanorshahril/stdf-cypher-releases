@@ -698,6 +698,7 @@ LLVM-exception.txt:
 | quote | 1.0.47 | MIT OR Apache-2.0 |
 | rand | 0.8.8 | MIT OR Apache-2.0 |
 | rand_chacha | 0.3.1 | MIT OR Apache-2.0 |
+| rand_core | 0.10.1 | MIT OR Apache-2.0 |
 | rand_core | 0.6.4 | MIT OR Apache-2.0 |
 | rand_distr | 0.4.3 | MIT OR Apache-2.0 |
 | raw-window-handle | 0.6.2 | MIT OR Apache-2.0 OR Zlib |
@@ -5704,7 +5705,23 @@ DEALINGS IN THE SOFTWARE.
 
 ### Text 69
 
-Shipped by: rand_core 0.6.4 (LICENSE-APACHE), rand_distr 0.4.3 (LICENSE-APACHE).
+Shipped by: rand_core 0.10.1 (COPYRIGHT).
+
+```
+Copyrights in the Rand project are retained by their contributors. No
+copyright assignment is required to contribute to the Rand project.
+
+For full authorship information, see the version control history.
+
+Except as otherwise noted (below and/or in individual files), Rand is
+licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
+<http://www.apache.org/licenses/LICENSE-2.0> or the MIT license
+<LICENSE-MIT> or <http://opensource.org/licenses/MIT>, at your option.
+```
+
+### Text 70
+
+Shipped by: rand_core 0.10.1 (LICENSE-APACHE), rand_core 0.6.4 (LICENSE-APACHE), rand_distr 0.4.3 (LICENSE-APACHE).
 
 ```
 Apache License
@@ -5896,7 +5913,39 @@ APPENDIX: How to apply the Apache License to your work.
    identification within third-party archives.
 ```
 
-### Text 70
+### Text 71
+
+Shipped by: rand_core 0.10.1 (LICENSE-MIT).
+
+```
+Copyright (c) 2018-2026 The Rand Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### Text 72
 
 Shipped by: rand_distr 0.4.3 (LICENSE-MIT).
 
@@ -5928,7 +5977,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 71
+### Text 73
 
 Shipped by: raw-window-handle 0.6.2 (LICENSE-MIT.md).
 
@@ -5956,7 +6005,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 72
+### Text 74
 
 Shipped by: raw-window-handle 0.6.2 (LICENSE-ZLIB.md).
 
@@ -5974,7 +6023,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### Text 73
+### Text 75
 
 Shipped by: rayon 1.12.0 (LICENSE-MIT), rayon-core 1.13.0 (LICENSE-MIT).
 
@@ -6006,7 +6055,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 74
+### Text 76
 
 Shipped by: rfd 0.15.4 (LICENSE).
 
@@ -6034,7 +6083,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 75
+### Text 77
 
 Shipped by: rustc_version 0.4.1 (LICENSE-MIT).
 
@@ -6066,7 +6115,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 76
+### Text 78
 
 Shipped by: ryu 1.0.23 (LICENSE-BOOST).
 
@@ -6096,7 +6145,7 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 77
+### Text 79
 
 Shipped by: safe_arch 0.7.4 (LICENSE-MIT.md).
 
@@ -6112,7 +6161,7 @@ The above copyright notice and this permission notice (including the next paragr
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 78
+### Text 80
 
 Shipped by: safe_arch 0.7.4 (LICENSE-ZLIB.md), wide 0.7.33 (LICENSE-ZLIB.md).
 
@@ -6130,7 +6179,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### Text 79
+### Text 81
 
 Shipped by: serde_urlencoded 0.7.1 (LICENSE-MIT).
 
@@ -6162,7 +6211,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 80
+### Text 82
 
 Shipped by: shlex 2.0.1 (LICENSE-APACHE).
 
@@ -6182,7 +6231,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### Text 81
+### Text 83
 
 Shipped by: shlex 2.0.1 (LICENSE-MIT).
 
@@ -6210,7 +6259,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### Text 82
+### Text 84
 
 Shipped by: simd-adler32 0.3.10 (LICENSE.md).
 
@@ -6238,7 +6287,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 83
+### Text 85
 
 Shipped by: slab 0.4.12 (LICENSE).
 
@@ -6270,7 +6319,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 84
+### Text 86
 
 Shipped by: smallvec 1.16.3 (LICENSE-MIT).
 
@@ -6302,7 +6351,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 85
+### Text 87
 
 Shipped by: statrs 0.18.0 (LICENSE.md).
 
@@ -6330,7 +6379,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 86
+### Text 88
 
 Shipped by: strsim 0.11.1 (LICENSE).
 
@@ -6360,7 +6409,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 87
+### Text 89
 
 Shipped by: tokio 1.54.0 (LICENSE).
 
@@ -6388,7 +6437,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 88
+### Text 90
 
 Shipped by: tokio-macros 2.7.2 (LICENSE).
 
@@ -6417,7 +6466,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 89
+### Text 91
 
 Shipped by: tower 0.5.3 (LICENSE), tower-layer 0.3.3 (LICENSE), tower-service 0.3.3 (LICENSE).
 
@@ -6449,7 +6498,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 90
+### Text 92
 
 Shipped by: tracing 0.1.44 (LICENSE), tracing-attributes 0.1.31 (LICENSE), tracing-core 0.1.36 (LICENSE).
 
@@ -6481,7 +6530,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 91
+### Text 93
 
 Shipped by: typenum 1.20.1 (LICENSE).
 
@@ -6489,7 +6538,7 @@ Shipped by: typenum 1.20.1 (LICENSE).
 MIT OR Apache-2.0
 ```
 
-### Text 92
+### Text 94
 
 Shipped by: typenum 1.20.1 (LICENSE-APACHE).
 
@@ -6697,7 +6746,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### Text 93
+### Text 95
 
 Shipped by: typenum 1.20.1 (LICENSE-MIT).
 
@@ -6725,7 +6774,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 94
+### Text 96
 
 Shipped by: unicode-ident 1.0.27 (LICENSE-UNICODE).
 
@@ -6771,7 +6820,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ```
 
-### Text 95
+### Text 97
 
 Shipped by: utf8parse 0.2.2 (LICENSE-MIT).
 
@@ -6803,7 +6852,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 96
+### Text 98
 
 Shipped by: vswhom 0.1.0 (LICENSE), vswhom-sys 0.1.3 (LICENSE).
 
@@ -6831,7 +6880,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 97
+### Text 99
 
 Shipped by: windows 0.62.2 (license-apache-2.0), windows-collections 0.3.2 (license-apache-2.0), windows-core 0.62.2 (license-apache-2.0), windows-future 0.3.2 (license-apache-2.0), windows-implement 0.60.2 (license-apache-2.0), windows-interface 0.59.3 (license-apache-2.0), windows-link 0.2.1 (license-apache-2.0), windows-numerics 0.3.1 (license-apache-2.0), windows-result 0.4.1 (license-apache-2.0), windows-strings 0.5.1 (license-apache-2.0), windows-sys 0.59.0 (license-apache-2.0), windows-sys 0.61.2 (license-apache-2.0), windows-targets 0.52.6 (license-apache-2.0), windows-threading 0.2.1 (license-apache-2.0), windows_x86_64_msvc 0.52.6 (license-apache-2.0).
 
@@ -7039,7 +7088,7 @@ Apache License
    limitations under the License.
 ```
 
-### Text 98
+### Text 100
 
 Shipped by: windows 0.62.2 (license-mit), windows-collections 0.3.2 (license-mit), windows-core 0.62.2 (license-mit), windows-future 0.3.2 (license-mit), windows-implement 0.60.2 (license-mit), windows-interface 0.59.3 (license-mit), windows-link 0.2.1 (license-mit), windows-numerics 0.3.1 (license-mit), windows-result 0.4.1 (license-mit), windows-strings 0.5.1 (license-mit), windows-sys 0.59.0 (license-mit), windows-sys 0.61.2 (license-mit), windows-targets 0.52.6 (license-mit), windows-threading 0.2.1 (license-mit), windows_x86_64_msvc 0.52.6 (license-mit).
 
@@ -7067,7 +7116,7 @@ MIT License
     SOFTWARE
 ```
 
-### Text 99
+### Text 101
 
 Shipped by: winnow 1.0.4 (LICENSE-MIT).
 
@@ -7092,7 +7141,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 100
+### Text 102
 
 Shipped by: winreg 0.56.0 (LICENSE).
 
@@ -7118,7 +7167,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### Text 101
+### Text 103
 
 Shipped by: zerocopy 0.8.63 (LICENSE-APACHE).
 
@@ -7326,7 +7375,7 @@ Apache License
    limitations under the License.
 ```
 
-### Text 102
+### Text 104
 
 Shipped by: zerocopy 0.8.63 (LICENSE-BSD).
 
@@ -7357,7 +7406,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### Text 103
+### Text 105
 
 Shipped by: zerocopy 0.8.63 (LICENSE-MIT).
 
@@ -7389,7 +7438,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Text 104
+### Text 106
 
 Shipped by: zip 9.1.3 (LICENSE).
 
@@ -7417,7 +7466,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Text 105
+### Text 107
 
 Shipped by: zlib-rs 0.6.8 (LICENSE).
 

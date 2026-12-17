@@ -2,6 +2,31 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.26: Dashboard Sync, statistic markers and Chipper actions (2026-12-17)
+
+### Added
+- **Sync** on the Dashboard: clicking a test on the test pareto, the correlation matrix or an overlay chart switches the first histogram to that test. Any histogram, box, trend, probability or CDF chart can be set to follow in **Interactions**, where Sync links show as dotted lines.
+- **Previous / next test** buttons beside the test picker on single-test charts, in test-number order. The test picker opens with the current test in view.
+- **Statistic markers** on histograms, box plots, trends, CDF and probability charts: mean, median, mode, min, max, ±3σ and quartiles, picked under **Markers** in a chart's settings (mean and median by default).
+- **Skew, kurtosis, IQR, robust σ, Q1 / Q3 and Cp** in the Test Explorer's stats card and as columns in the test tables. The Dashboard's Test table adds Sigma, Skew and Kurtosis; skew or kurtosis beyond ±1 is flagged.
+- **Axis low** on bar and yield charts: Auto, Min, 0, Manual or a formula such as `min - 10%`.
+- **Fail type** on the Dashboard's test pareto (First fail, Out of limit, Recorded, Alarm) and a **% / Count** switch.
+- **Labels** show / hide on bar charts, and a range switch on overlay test charts.
+- **Compare by** every MIR and SDR field the Auto slicer reads, including program revision (JOB_REV), sublot, operator, temperature and flow.
+- **Chipper** can change a Dashboard chart's test, grouping or fail type, mark the parts behind instrument alarms, and draft an issue for the project page after you confirm it. Each change can be undone.
+
+### Changed
+- Switching the range between Adaptive, Results and Limits redraws only the test charts instead of the whole Dashboard.
+- The correlation matrix picks the tests with the strongest correlations.
+- Yield charts stop at 100%, and percentages near 0 or 100 keep two decimals (`<0.01%`, `>99.99%`) instead of rounding to the end.
+- Every bin pareto bar is labelled past 12 bins, and the 3D yield view is no longer clipped.
+- Dashboard filters reset once per app launch and are removed when the data they point to is closed.
+
+### Fixed
+- Theme fixes: WorkHeart scale, dotted marks, Glass and the yellow accent.
+- STDF writing: C1 fields keep their Latin-1 bytes, arrays write as many entries as their count, and PLR group arrays are padded to the group count.
+- Fixes from two review rounds: quick clicks during a Sync or range switch no longer leave a chart on an old test, and Undo of Chipper's alarm marks keeps marks you added yourself.
+
 ## v0.4.25: Environment, .Z files and Compare by everywhere (2026-12-16)
 
 ### Added

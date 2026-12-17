@@ -162,7 +162,9 @@ Dashboard slicers are a dashboard-only layer ANDed with the app-wide part filter
 Use **Filter by** in the Auto slicer to show good or bad parts, choose bins, sites, parts or retest positions, or enter a custom part filter.
 The inside and outside limits choices use the focused test and appear when a test is focused.
 They read that exact test or pin and exclude parts with no numeric reading.
-Filter by is saved with the dashboard and applies to every widget and the slicer counts.
+Filter by applies to every widget and the slicer counts.
+Starting the app clears Filter by, chart selections, slicer values, and focused tests while keeping the widget layout.
+When the open files change, the Dashboard keeps selections whose targets still exist and shows a toast for any that it clears.
 Clear it from its chip alongside the slicer chips.
 Remove individual slicer chips with **×**, or select **Clear all** to drop the dashboard slice.
 Click a hard bin, soft bin, site, wafer, file or lot yield bar to select its parts within the current slice.

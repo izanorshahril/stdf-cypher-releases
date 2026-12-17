@@ -146,6 +146,7 @@ A card's **Settings** include histogram bin size, **2D** or **3D** for bars and 
 Histograms start in 3D and other bars start in 2D.
 **Depth** sets the separation between 3D layers and defaults to ×0.5, with ×0 putting every layer in one plane.
 Box plots show the mean and ±σ diamond by default, with **Mean / σ** controlling its visibility.
+Distribution charts (histogram, box, trend, CDF and probability) offer **Markers** to draw lines for mean, median, mode, min, max, ±3σ and Q1 / Q3, defaulting to mean and median.
 Bin size, 2D/3D, opacity and legend position can be set per chart.
 The number beside the **Bins** slider shows how many bins the histogram uses in either view, both in card settings and above standalone histograms.
 Enter a whole number from 2 to 500 and press Enter or leave the field to set a custom count.
