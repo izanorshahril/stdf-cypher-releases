@@ -102,6 +102,7 @@ Pages with charts have a bar of options above them; every chart follows, and the
   **Auto** (the default) puts the legend at the right, or at the left when bars or points sit under the right corner, or below the axis when both corners are taken, the legend has more than eight entries, or it is too big for the plot.
   Untick **Auto position** to have every legend you have not placed yourself take the last position you chose on any chart.
   Tick **All charts** to give every chart the position you choose next, instead of this chart only.
+  Charts with only one layer hide the legend by default; tick **Show for 1 layer** to show it (for example to see the sample count n) and move it like any other legend.
   Hover the legend to show its move arrows and hide button, or use the right-click menu or the card's **Settings**.
   A card keeps a position for each chart type, so its histogram can have the legend at the left and its probability plot below.
   The legend position is kept when you copy or save the chart.

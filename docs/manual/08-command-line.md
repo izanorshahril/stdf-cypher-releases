@@ -61,13 +61,18 @@ Use `--filter-a` and `--filter-b` to scope `compare` and put the filter in each 
 | `synthetic-sample OUT` | A made-up STDF file for demos and tests. `--stop-before-id N` makes `N` parts fail before the traceability ID tests and is unavailable with `--touchdowns`. With `--retest-bins`, use `--first-stop-before-id N` to match a different early-stop count in the first run. |
 | `ops list [--json]` | The app's operations, for scripts and AI agents |
 | `ops describe NAME` | One operation: its parameters (JSON Schema), effect and an example |
-| `ops run NAME [FILES...] [-s KEY=VALUE]... [--params FILE\|-] [--compact] [--html FILE] [--png FILE]` | Run one operation, print JSON and optionally export a visual report |
+| `ops run NAME [FILES...] [-s KEY=VALUE]... [--params FILE\|-] [--compact] [--html FILE] [--png FILE] [--bundle FILE]` | Run one operation, print JSON and optionally export a visual report |
 | `skill [--out DIR]` | Print the agent skill or write it to a skills folder |
 
 `split` uses `split_out` when you leave out `-o`.
 `report` uses `stdf_report.html` when you leave out `-o`.
 With `ops run`, `--html FILE` saves an offline page of the operation's charts, tables and key figures.
 `--png FILE` captures the report in a headless browser and can be used with `--html FILE` to keep both files.
+`--bundle FILE` saves the loader settings, run selection, chart data and insights behind the result as one JSON file.
+Keep bundles private because they can contain file names, lot and test identifiers, and measured values.
+Use `ops run site_reject_compare run1.stdf run2.stdf` to compare each site's yield and first-fail rejects from run to run.
+Add `-s expected_sites=1,2,3,4` to list sites with no finished parts as unobserved, with no yield instead of 0%.
+Use `ops run dashboard_auto run1.stdf run2.stdf -s preset=site_reject` for a dashboard layout of the same comparison.
 `--png` caps capture height at 16,000 px and prints a note on standard error pointing to `--html` when a long report may be cropped.
 Set `STDF_CYPHER_BROWSER` to a compatible browser executable if automatic discovery fails.
 The operation's JSON still goes to standard output, and the export paths go to standard error.

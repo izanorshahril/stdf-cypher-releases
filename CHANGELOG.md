@@ -2,6 +2,19 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.28: Site comparison and evidence bundles (2026-12-23)
+
+### Added
+- **Site and reject comparison**: `ops run site_reject_compare` compares each site's yield, first-fail rejects and reading coverage across an ordered set of runs. Give the expected sites with `-s expected_sites=1,2,3,4` and a site with no finished parts is reported as unobserved, never as 0% yield. `ops run dashboard_auto -s preset=site_reject` makes a dashboard layout for the same comparison (#2).
+- **Evidence bundle**: `--bundle FILE` on `ops run` saves the run selection, loader settings, filters, chart data with units and limits, insights and known limitations behind a result as one JSON file. `ops run evidence_bundle` makes one from an automatic dashboard. The raw STDF is not included, but keep bundles private: they can hold file names, lot and test identifiers, and measured values (#3).
+- **Draft feedback locally** in Chipper, or `/feedback`: drafts an issue on your computer without asking the AI provider. The draft uses general descriptions, counts and public equipment names, and leaves out your own wording, names, IDs and paths. You review it before the browser opens.
+- **Show for 1 layer** in a chart's legend settings keeps the legend when a chart has only one layer.
+
+### Changed
+- Issues that Chipper drafts from an AI answer use the same general descriptions instead of the AI's own text.
+- Charts with one layer hide their legend unless **Show for 1 layer** is on.
+- On medium-size Dashboard charts, a legend placed left, right or below stays where you put it.
+
 ## v0.4.27: Dashboard filters across files (2026-12-18)
 
 ### Fixed

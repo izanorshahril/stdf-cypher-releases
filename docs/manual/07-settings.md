@@ -284,7 +284,14 @@ For HTTP, Settings and Chipper show the full address and explain that the API ke
 **Let Chipper change the app** lets an answer open a page, change the theme, light or dark, the part filter, the dashboard (add, update in place, take out, move, resize, hide, show or slice widgets), the Auto slicer **Fields**, or mark parts with instrument alarms, and rename or close the dataset in view or open a drafted issue in your browser after you confirm.
 When you specify both a test and an alarm ID, Chipper marks only parts with both on the same record.
 Alarm records identify tests by number, so Chipper cannot distinguish tests that share a number.
-If a drafted issue is too long for the browser link, Chipper shows the shortened text before you confirm.
+Choose **Draft feedback locally** or begin a question with `/feedback`, for example `/feedback blank histogram after a site filter`.
+Chipper processes this request locally and leaves it out of later questions to the AI provider.
+Ordinary AI questions still use the provider and the sharing settings above.
+The draft uses general descriptions, suggested steps with synthetic data, app version, operating system and counts of files, parts, tests and observed sites.
+It can include recognized public equipment names you mention.
+Private names, IDs, file paths and free text are excluded from the draft.
+Check the preview before confirming because opening the browser shares the displayed text with the issue site.
+You can edit the issue before submitting it.
 Under an agreement that covers lookups, it can also open a file of **Recent** after you confirm: Chipper is sent the names of your recent files that are not open, never their folders, and **Undo** closes the file again.
 With app changes on, a question also sends the names of the pages and themes and the dashboard's widgets.
 Under the new agreement, Chipper can run up to six read-only lookups per question on open datasets.
