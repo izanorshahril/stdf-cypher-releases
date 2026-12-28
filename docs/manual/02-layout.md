@@ -85,9 +85,14 @@ A window 1,100 pixels wide or less starts with the panel closed, and opened ther
 The status bar lists what is open: STDF files, parts, tests, size on disk, lots and test steps, and the filter in use.
 
 At the right, the resource monitor shows the CPU, memory and GPU the app uses, and the free share of the disk.
-Hover, focus or click a chip for system figures and app storage.
+Hover a chip for a short pause, or focus or click it, for system figures and app storage.
 A chip turns amber when the PC's free share of that resource falls under its limit (5% by default, set in Settings, Resource monitor).
 Resource counters work on Windows; other systems show `n/a`.
+
+Beside it, **Messages** keeps the toasts, load warnings and page errors of this session in memory (the newest 500, with equal messages in a row merged and a badge counting unread warnings and errors).
+Copy and Save hide folders even in unquoted Windows paths with spaces or punctuation.
+Click it to open the log over the page, search or filter by level, jump to an entry's open dataset, or **Copy**, **Save** as plain text or **Clear**; press Escape to close it and return focus to the button.
+Local folder paths are cut to file names, and nothing is written to disk unless you click **Save**.
 
 ## Chart options
 
@@ -125,11 +130,40 @@ On the chart pages (Test, Yield, Bin, Dashboard, Abnormal Part, Abnormal Test, A
 - Hover, focus, or click the **Export chart** button to open **Save as PNG**, which asks where to put the file, and, if the browser supports image copying, **Copy to clipboard**.
 - Both actions export the displayed chart at twice its on-screen resolution.
 - **Include background in chart exports** in **More** applies the current theme's background to both copied and saved PNGs.
+- **Save all charts on this page** in **Export chart**, **More**, or a chart's right-click menu saves every visible chart on the current page into one `.zip` archive of numbered, slide-sized PNGs (`01_<page>_<chart title>.png` in reading order) alongside `index.csv` (number, file name, chart title, page, dataset, filter, time saved, and any error).
+  Cancelling the save or a write error suppresses the saved chart count.
+  Pick **Slide size** in the same menu (`1600 × 900` by default, or `1280 × 720` and `1920 × 1080`); labels scale with the slide, square wafer maps stay centred with their proportions intact, and leaving the page cancels a multi-chart save without affecting the page's charts.
 - Charts without a card header have the same export controls in the chart toolbar.
 - Exports start transparent, and the background preference is remembered.
 - Right-click a bar or point and open **Series appearance** to change opacity, or change the symbol and size on a series of points.
 
 Site and Part Trail keep their workbench layouts and use the same card header on their charts.
+
+### Leave out parts
+
+Right-click a reading chart in Test (This file, Compare or What-if limits) or a single-test Dashboard chart and choose **Leave out parts**.
+With the keyboard, open **More** (⋯) and choose the same menu.
+On a scatter chart choose the X or Y test by name.
+The part filter leaves out the whole part and all its results from every page, yield count and filtered report.
+The original files and loaded readings stay unchanged.
+Compare applies the filter to all compared files and adds up the counts across the compared entries.
+
+- **Above** and **Below** use the pointer's reading rounded to the precision of the axis. A reading equal to the cutoff stays.
+- **Outside the range…** starts with the visible axis bounds and keeps both ends. **Inside the range…** leaves out both ends too.
+- **Outside mean ± N sigma…** uses sample standard deviation. **Outside median ± N robust sigma…** uses 1.4826 times the median absolute deviation from the median. Both start at 6.
+- **Outside the box fences** uses Q1 − 1.5 × IQR and Q3 + 1.5 × IQR, where IQR is Q3 − Q1.
+- **Outside the limits** uses the recorded failures and the original limits of that test. **This part** selects the individual source row on a part marker.
+
+The sigma and box bounds come from the parts the chart shows.
+The counts take every part of the part filter and the good-parts choice, also those that a hidden layer, a slicer, **Filter by** or a missing pair on a scatter keeps off the chart.
+Reading rules keep parts without a reading of the selected test.
+Statistical bounds are fixed when you choose them, rounded outwards to six significant digits.
+A zero count disables the action, and the app refuses an action that would leave no parts.
+Use the entries ending in **…** to enter other bounds and see a fresh count.
+
+Remove an individual chip with **×**, or choose **Put all parts back** to remove only the chart exclusions.
+**Undo** in the notification or menu and **Ctrl+Z** outside fields and dialogs step back through the last 20 chart exclusions across pages.
+On What-if limits, **Ctrl+Z** still undoes limit changes.
 
 ### Chart grid and size
 
@@ -143,6 +177,9 @@ Small cards automatically simplify to compact size tiers (hiding axis titles, pl
 On chart pages, choose **Reset layout** in a card's **More** menu to restore the page's defaults, with **Undo**.
 On the Dashboard, choose **Reset to automatic**.
 
+A card's **Settings** gear opens one properties panel beside the card (when there is room) with up to four sections, each shown only when the chart supports it and each with its own **Reset**: **Layers** (legend position and names, layer colours, series appearance), **Statistics** (normal curve, box mean and ±σ, statistic markers), **Style** (bins, 2D or 3D, depth, % or counts, bar labels, pareto top and direction, lines between points, opacity, axis range, and value-axis low end), and **Reference lines** (per-chart horizontal or vertical lines at a finite value with an optional label, drawn in a theme token colour, included in PNG and slide exports, and excluded from statistics).
+Press **Escape** to close the panel and return focus to the gear button.
+
 A card's **Settings** include histogram bin size, **2D** or **3D** for bars and histograms, point and line appearance, opacity, and axis range.
 Histograms start in 3D and other bars start in 2D.
 **Depth** sets the separation between 3D layers and defaults to ×0.5, with ×0 putting every layer in one plane.
@@ -150,6 +187,11 @@ Box plots show the mean and ±σ diamond by default, with **Mean / σ** controll
 Distribution charts (histogram, box, trend, CDF and probability) offer **Markers** to draw lines for mean, median, mode, min, max, ±3σ and Q1 / Q3, defaulting to mean and median.
 Bin size, 2D/3D, opacity and legend position can be set per chart.
 The number beside the **Bins** slider shows how many bins the histogram uses in either view, both in card settings and above standalone histograms.
+**Normal curve** starts off and applies to histograms throughout the app and reports saved from Reports.
+In a Qualification lot report, **Q** marks the selected lot and **S1** to **S5** mark standards in table and chart order.
+**≠** marks a cell that differs from Q, **Δ pts** means Q minus the standard mean in percentage points, and dashed lines mark recorded limits.
+Each curve uses all readings in its group for the mean and standard deviation, follows the bin width and counts or percent, and hides with the group.
+Groups with fewer than three readings or zero standard deviation have no curve.
 Enter a whole number from 2 to 500 and press Enter or leave the field to set a custom count.
 Cards remember this count across reloads.
 When the source supplies fewer fine bins than requested, the field shows how many it could draw and its tooltip shows the request.
@@ -242,6 +284,11 @@ Shift + right click, or a right click in a text field or on selected text, keeps
 
 | Key | Does |
 |---|---|
+| `[` / `]` | Previous / next test in the selected list’s displayed order, or by test number on dashboard charts. Inactive while typing, with modifiers or with a dialog open. |
+| `[` / `]` in Gage R&R | Step through the filtered tests in table order and update the study charts. |
+| Enter / Escape | In Test, What-if limits, apply the edited limit / restore its last value. Leaving the field also applies it. |
+| Space | In Test, What-if limits, toggle a focused **Use** checkbox. |
+| Ctrl+Z | In Test, What-if limits, undo a step outside input fields, including **Use none** and **Use all** (last 20 steps). |
 | Ctrl+O | Open files |
 | Ctrl+Shift+N | New window (desktop app) |
 | Ctrl+K | Search |

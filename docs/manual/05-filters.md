@@ -10,6 +10,10 @@ Pages and exports that work on the whole file or count whole runs say so.
 |---|---|
 | Fields | `part_id file head site x y xy hbin sbin pass fail part_status wafer lot sublot num_test test_t part_txt index retest alarm inst_alarm first_fail first_fail_key n_fails loadboard site_loadboard odd even` |
 | Test values | `t[1000]` (test number), `t["VDD_LEAK"]` (name), `t["1000:VDD_LEAK"]` (key) |
+| Chart readings | `not t[="1000:VDD_LEAK"] > 3.395` compares at stored reading precision. The equals sign requires an exact key. A missing key gives no reading. |
+| Chart keys | `t[="7:A","8:A" in "mV"]` takes the first available exact key and converts compatible units. In these quoted keys and units, `\x22` means a double quote and `\x5c` a backslash. |
+| Chart failures | `not fail(="7:A")` leaves out only failures with a finite reading of that key. |
+| Chart marker | `not source_row("0123456789abcdef") = 12` leaves out row 12 (counting from zero) of the original file identified by the chart. |
 | Tests logged for a part | `tested(1013, 1020)` (any listed test number or name) |
 | Configured part IDs | `part_key("tests:5100") = "42"`, `part_key("w_x_y:80100,80101,80102") = "W12X-2Y25"` |
 | SDR equipment | `hand_id = "H01"`, `card_id in ("PC-01", "PC-02")` |

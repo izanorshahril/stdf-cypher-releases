@@ -11,6 +11,75 @@ stdf-cypher compare lot1.stdf lot2.stdf
 stdf-cypher split lot1.stdf --by hbin -o out/
 ```
 
+## Report types
+
+```
+stdf-cypher report lot1.stdf lot2.stdf --type compare -f "site = 1" -o sites.html
+stdf-cypher report lot1.stdf --spec mine.json -o mine.html
+stdf-cypher report lot1.stdf --spec mine.json -o mine.pdf
+stdf-cypher report lot1.stdf lot2.stdf --type lot_inquiry --per-lot --out-dir reports
+stdf-cypher ops run report_types
+```
+
+General is the default and accepts `--top-tests` (12), `--group-by` (site), `--no-ml` and `--no-anomaly`.
+These four options are errors with another built-in type or `--spec`.
+Choose a built-in type (`general`, `lot_inquiry`, `compare`, `version_yield` or `site_misalignment`) or a JSON file.
+For example, `stdf-cypher report a.stdf b.stdf --type version_yield -o yield.html` uses Summary’s default run rules.
+In a spec, set `version_yield` option `by` to `program` (default, includes revision), `lot` or `file`.
+For `site_misalignment`, choose `reference` (`first` or `others`), `sensitivity` (`low`, `medium` or `high`) and `n` histograms (default 12).
+The defaults are the first eligible head/site and medium sensitivity.
+Add a `repeated_readings` section with `min_run` (default 5, minimum 3), or run `stdf-cypher ops run repeated_readings a.stdf -s min_run=5`.
+For a run of length L, the share elsewhere is the count of that value outside the run plus one divided by all other readings plus one.
+The number of possible length-L windows at that head and site times a chance raised to L minus one must be below 0.001.
+The chance is the larger of that share and how often two readings in a row are equal in the rest of the test, so a wafer number or die position is not reported.
+For `report_plan` and `report_save`, pass `{"ds":0,"with":[1,2]}` to include three datasets in order.
+Export a type from **Reports** to use with `--spec`.
+A `.pdf` output path in `report` or `report_save` prints with Edge or Chrome, using the first 200 rows of each table.
+HTML needs no installed browser to generate.
+A spec can include the `added` section once.
+The `report` command has no window collection and skips that section.
+Report operations reject overlapping source files and validate Lot Summary settings before planning or saving.
+For `report_plan`, set `has_items` to preview that section.
+For `report_save`, pass `items` separately from the spec, for example `[{"kind":"table","title":"Selected tests","caption":"Run 1","columns":["Test"],"rows":[["Voltage"]]}]`.
+An item may also contain a text `note`.
+For a chart use `kind` of `chart` with `fig` containing `data` and `layout`, or `picture` with a PNG data URL in `png`.
+Set `normal_curve` to true to draw curves on the report's histograms.
+Lot inquiry includes yield by wafer, first failures, bin maps, stacked maps, test statistics and messages.
+Use `--per-lot --out-dir reports` instead of `-o` with any type or spec to group files by lot ID, program and environment as in Lot Summary.
+Each STDF member of a ZIP counts as a file.
+Each file without a lot ID gets its own report.
+Report outputs cannot replace the spec, an input file or its ZIP archive.
+The command prints each output path and counts all passes by default.
+Use `--dedup first` or `--dedup last` to keep the first or last pass of each part in each input file.
+Compare two files uses the first two files and includes a summary, comparison, unit correlation and messages.
+Each side uses its own limits, including changes by part, and the report lists differing limits.
+Compare and unit correlation skip incompatible units without conversion.
+The header shows the filter applied to every section and names files with no matching parts.
+
+For example, save this as `mine.json`.
+
+```json
+{
+  "schema": "stdf-cypher/report/v1",
+  "name": "Site review",
+  "title": "{lot} - {step}",
+  "sections": [
+    {"kind": "summary"},
+    {"kind": "tests", "options": {"n": 5, "group_by": "site"}},
+    {"kind": "note", "text": "Check site differences before release."},
+    {"kind": "messages"}
+  ]
+}
+```
+
+Use 1 to 40 sections in display order, including repeats.
+Each section can have a `title` or `"hidden": true`.
+Report and section titles accept `{lot}`, `{product}`, `{program}`, `{step}` and `{date}`.
+The command-line `--title` overrides the report title with literal text.
+Notes accept up to 2,000 characters of plain text.
+Include `messages` to see skipped sections, display limits and load warnings.
+The `report_types` operation lists the built-in specs and available options.
+
 ## Common options
 
 | Option | Does |
@@ -52,7 +121,7 @@ Use `--filter-a` and `--filter-b` to scope `compare` and put the filter in each 
 | `anomaly FILES... [--only-passing]` | Abnormal-part screening |
 | `ml pca FILES... [--clusters K]` | PCA and k-means |
 | `ml explain FILES... [--target pass\|hbin\|sbin\|site\|TEST]` | Random-forest drivers (pass by default) |
-| `report FILES... [-o report.html] [--title T]` | An interactive HTML report in one file; it carries its chart library and opens without internet |
+| `report FILES... [-o report.html] [--title T] [--type TYPE \| --spec FILE]` | Interactive offline HTML, or PDF with `-o report.pdf` |
 | `part-trace FILES... -o out.xlsx` | Each part's history across files in an XLSX workbook |
 | `id-check FILES... [--json]` | Check which IDs cover the parts in each file and overlap across files |
 | `kill-catch EARLY.stdf LATER.stdf [--catch-test T] [--json] [-o out.csv]` | Rank earlier tests against parts that failed a later test |
@@ -119,7 +188,8 @@ The **Symptom group** number identifies tests connected through overlapping flag
 
 ## Status and measurement exports
 
-The legacy `tests.fails` (JSON `stats.fails`) counts finite matrix values outside the catalog limits.
+The `tests.fails` field (JSON `stats.fails`) counts finite matrix values outside each part’s effective limits, including encoded functional failures.
+Cp and Cpk are blank when the selected readings have different limits.
 The matrix keeps the last result of each test on a part.
 `numeric_out_of_limits_count` uses the limits effective for that matrix result.
 Each of `recorded_fail_count`, `alarm_count`, `invalid_count`, `not_executed_count` and `unknown_count` counts a part once when any of its records for the test has that status.
@@ -127,7 +197,10 @@ The counts overlap and are not a partition of `n`.
 Recorded failure requires a valid TEST_FLG verdict with the fail bit set.
 Invalid covers unreliable, aborted, timed-out, or invalid parametric results and nonfinite measurements, while unknown requires a record with no valid verdict.
 MPR record flags apply to every result logged by that record, and the numerical check applies to each pin separately.
-The `verdict_scope` field identifies MPR record verdicts, and the datalog result column evaluates pin measurements against their effective limits; a pin with no limit takes the MPR's recorded verdict.
+The `verdict_scope` field identifies MPR record verdicts.
+For a failed MPR, the loader assigns the failure to pins outside their limits or equal to a limit where PARM_FLG makes equality fail.
+If no pin qualifies, every pin receives the failure.
+The datalog result also counts a pin outside its effective limits even when the record passed or had no verdict.
 Instrument alarm records in GDR/DTR have their own count in the API.
 `part_datalog` in `csv_long` format includes the raw flags and alarm text for flagged executions in a JSON array per part/test row.
 `info --json` reports confirmed pass, confirmed fail and unknown totals independently of bin counts.

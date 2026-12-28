@@ -2,6 +2,66 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.29: Lot reports, what-if limits and control charts (2026-12-29)
+
+### Added
+- **Reports** under Data offers General, Lot inquiry, Compare two files, Yield of two versions and Site misalignment.
+  Pick and reorder sections, add notes, save your own report type and export to offline HTML or PDF.
+- **Add to report** on a chart or **+ Report** beside a table's CSV button takes a snapshot you can annotate and arrange in Reports.
+- **Qualification lot** in Reports compares the first lot with up to five standards and flags differences in yield, bins, test averages, spread and limits.
+- **Tester migration** in Reports checks Old against New on 11 items, including matched parts, repeatability and test time.
+  If retest results are missing, it shows the shortfall and leaves yield and bins unjudged.
+- **Per-lot reports** on the command line use `report --per-lot --out-dir reports` to write a separate report for each lot.
+- **What-if limits** on Test lets you edit limits on the histogram, try a target Cpk or apply Static PAT, then inspect yield loss, bin moves and affected parts without changing the data.
+  Yield shows a range when missing tests leave recoveries uncertain.
+- **Dynamic PAT** under What-if limits fits separate limits by wafer, lot or site and counts passing parts they would reject.
+  A wafer shift can be within spec, and a flag alone cannot tell you whether a part is bad.
+- **Calculated test** beside Tests lets you preview a formula such as `T1001 - T1000` and chart or compare the result.
+  Its limits give capability without changing failures, bins or yield.
+- **Normality / Cnpk** under Test > Figures compares Cpk with percentile capability.
+  A high p-value does not prove normality, and Cnpk needs at least 1,000 readings, fixed limits and a positive percentile spread.
+- **Control chart** under Test > This file plots X-bar / R or EWMA for one test by touchdown or fixed-size group, with limits you can freeze on the first groups.
+- **Shift against Cpk** under Test > Compare lets you click a point to inspect a test with a large shift from the reference and low Cpk.
+- **By family** at the bottom of Test > Compare groups tests by name pattern so you can compare related readings across environments, steps, revisions or lots.
+- **Gage R&R** ranks tests by repeatability and reproducibility when you select files in trial order and click **Run study**.
+- **Statistical Bin Limits** under Experimental estimates yield or bin limits from past lots or wafers and flags later results for review.
+  Choose **Control chart** for an I-MR chart of yield, a bin rate or a test mean with limits fixed from history.
+- **Golden lot baseline** in Drift Report saves an approved lot's statistics so you can check later lots for shifts in readings, spread, yield and bin rates without reopening the original file.
+- **Revision Comparison** under Investigate shows changes in tests, units, limits and bins.
+  Review possible renames under **Unresolved** and check filtered results under **Impact**.
+- **File check** in Records checks the whole file for missing records, conflicting totals, suspect readings, verdict disagreements and duplicate part IDs or die positions.
+- **Across steps** in Part Trace follows parts through each lot's test steps and shows missing steps, bin changes and parts that went on after failing.
+- **Compare with** on Wafer aligns two maps and shows recoveries, degradations, bin changes and unmatched positions.
+  With missing or different IDs, matching positions alone cannot identify the same die.
+- **Zones** on Wafer lets you click a ring or quadrant with low yield to highlight its dies on the map.
+- **Stepper field** under Zones checks whole exposures and repeated failures at the same position within a field.
+  **Try offsets** suggests alignments from failure clusters, but a local patch can mimic a failed exposure and a repeating defect can go undetected.
+- **Site occupancy** and **Multisite efficiency** under Part Trail > Lot and equipment show gaps by site, active sites per estimated touchdown and estimated time per part across the unfiltered file.
+- **Quick leads** in Failure Investigation ranks differences between failing and reference parts.
+  Select a lead to inspect the supporting parts before drawing conclusions about the cause.
+- **Functional failure matrix** in Correlation shows which tests fail together.
+  Expand **Failure coverage** to see which caught failures alone and where results are missing.
+- **Test redundancy & skip replay** in Correlation lists failures that would escape if you skipped selected tests and estimates time saved from times you enter.
+  Testing may have stopped at the first failure, so zero observed escapes cannot prove a test is safe to drop.
+- **Repeated readings** in Abnormal Test lets you open a test with a long run of identical values at one head and site or include the table in Reports.
+  **Site score** shows the worst site misalignment for each test.
+- **Leave out parts** on a Test or Dashboard reading chart's right-click menu previews how many parts a removable filter would exclude.
+- **Save all charts on this page** in a chart's export menu saves the visible charts as numbered, slide-sized PNGs with a CSV index in one ZIP file.
+- **Saved sessions** on Home lets you review changed or missing files before restoring file order, groups, reference, filters and calculated tests.
+- **Messages** on the status bar lets you search load warnings, errors and other notices from this session and save them as text.
+
+### Changed
+- **Chart settings** on the gear button group layers, statistics, style and reference lines in one panel.
+  Add labelled lines, fit a normal curve on histograms or show a parts ellipse on two-test scatter plots.
+- **Test** shows failure counts and percentages by default, follows Files order for file layers and lets you step through tests with `[` and `]`.
+- **Retest warnings** in Summary, Yield, Compare files and the general report point to **Bins not retested** when missing retests may inflate final yield.
+- **Reports and exports** protect open inputs and their archives from being overwritten.
+  While a report builds, you can follow each section's progress or click **Cancel**.
+
+### Fixed
+- **Test limits** now follow each reading's source in merged files and each side in Compare. Cpk stays blank when the selected limits vary.
+- **Compare and Unit correlation** skip tests with different units so readings on different scales no longer count as a shift or correlation.
+
 ## v0.4.28: Site comparison and evidence bundles (2026-12-23)
 
 ### Added
