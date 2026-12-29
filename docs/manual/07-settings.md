@@ -56,7 +56,13 @@ Set the names used for MIR and SDR fields in Summary, **Auto lot**, Home, Lot de
 The **SDR** section covers the type and ID fields for handlers, probe cards, load boards, DIBs, cables, contactors, lasers and extra equipment.
 Lot details shows the equipment recorded for each site's group.
 An SDR override applies to the whole file, and clearing it restores the recorded site-group values.
-Type a name in the box under the record field name, such as OPER_FRQ or HAND_ID, or leave it empty to use the app's name.
+Type a name below a field code such as OPER_FRQ or HAND_ID and leave the box to save.
+Press Esc while typing to restore the last saved name.
+An empty box shows the default in grey.
+Custom names have an accent border and a reset arrow beside the default name.
+Point at a shortened name to read it in full.
+**Changed only** shows just the custom names counted at the top.
+Use the arrow to restore one default or **Reset all** to restore every name after confirmation.
 
 ## Auto lot
 
@@ -241,10 +247,46 @@ The monitor at the right of the status bar is always shown (see [Layout](02-layo
   In the desktop app it searches the fixed drives in the background and warns about older, preview or several copies; the resource monitor lists them.
 - **Warn when free falls under** sets a separate threshold from 0 to 50% for CPU, memory, GPU and disk, each starting at 5%.
 
+## Lot history
+
+Off by default.
+When turned on, each opened STDF file leaves one small summary record in the app's data folder on this PC: time tested, lot, step, program and revision, product, tester, parts, first-pass and final yield, hard bin shares, and per-test count, mean, sigma, Cpk and fail rate.
+Lot details edited on Home are respected, and opening the same file again replaces its record.
+A file without its end record (MRR) is not recorded, since its yield is not final.
+A test's mean or Cpk is left out for a lot when its unit changed within the file, and its Cpk also when its limits did.
+The mean over time uses the latest lot's unit; lots in another unit are left out and counted.
+Operator names, part identifiers, single readings and folder paths are never stored.
+The store is bounded (default 2,000 lots, oldest first out) and written safely so a crash or another window cannot corrupt older records.
+A damaged or newer-version file is set aside with a notice and never overwritten.
+Settings show the saved count and size, **Export CSV** and **Clear history**.
+
+## Folder watch
+
+Off by default.
+Choose one folder (with optional subfolders) to watch while the app is open.
+New STDF files (including `.gz`, `.bz2`, `.z` and `.zip`) that have stopped growing are summarized read-only, one file at a time, at low priority, then listed on Home with parts, yield (flagged using the app's own Yield rule) and top fail bin.
+Clicking a file opens it.
+Folder watch never opens a page by itself and never changes, moves or deletes files in the watched folder.
+  Files already in the folder when watching starts are listed only when they changed within the last 24 hours.
+  There is no size limit by default. **Advanced** can skip files over a size you choose (a compressed file counts by its unpacked size) and change how long a file must stay unchanged before it is read.
+  A file without its end record (MRR) is marked Incomplete, since it may be cut short or still copying.
+  A zip that holds several STDF files shows the first one and says how many there are.
+If a network folder becomes unavailable, it shows one quiet message and recovers automatically when the folder returns.
+Turning Folder watch off stops it at once.
+
 ## AI mode
 
 AI starts off.
 Choose an API or command-line provider in Settings, AI mode.
+Open **Advanced** and enter up to 2,000 characters in **Extra instructions**, then choose **Save**.
+For example, “Answer in Malay and check the knowledge base before expanding product names.”
+Chipper sends these preferences with every provider question, including plain questions, but leaves them out of the connection test.
+They stay on this computer in the AI settings and apply even after you switch providers, so leave out secrets.
+They cannot change the reply format, permit more lookups or actions, or override the rule against inventing data.
+In a small context window, Chipper can shorten the reply budget to leave room for your instructions and a lookup result.
+Use **Clear** and then **Save** to remove them.
+**Show built-in prompt** lets you read and copy the saved rules and preferences locally, even with AI off.
+The app generates the lookup and action rules from the saved permissions and current app context.
 For an API provider, **Edit connection…** opens a window for the **API address**, the **API key**, the proxy route and, for signed requests, the headers; enter them and **Save** before selecting a model.
 The section itself shows only whether an address is set and a key is stored, so they are not on show whenever Settings is open.
 For GitHub Copilot, the optional access token is entered in the same window.
@@ -295,6 +337,19 @@ You can edit the issue before submitting it.
 Under an agreement that covers lookups, it can also open a file of **Recent** after you confirm: Chipper is sent the names of your recent files that are not open, never their folders, and **Undo** closes the file again.
 With app changes on, a question also sends the names of the pages and themes and the dashboard's widgets.
 Under the new agreement, Chipper can run up to six read-only lookups per question on open datasets.
+With lookups agreed and app changes on, **Product hints** includes part type, family, test program (job name) and revision, step, package, design revision and temperature.
+Chipper takes up to four distinct values per field, each up to 64 characters, from the first 64 sources in the current dataset or the files shown on Dashboard.
+These hints exclude folders, lot IDs, operator and supervisor names and serial numbers.
+For tests named in your question, the initial request includes number, name, unit, limits, count, fails, mean, sigma and Cpk from the filtered open file.
+Chipper checks the number first, then the name, then a unique part of the name, listing up to five choices for ambiguous matches.
+Select **what is sent** to preview the first request.
+For questions about products, tests, processes, people or documents, Chipper asks the service to use its own knowledge base or search and identify its source.
+If Chipper infers the product from the program name, it should say so.
+With app changes on, ask Chipper to plot a test as a histogram, box plot, trend, probability plot or CDF, optionally grouped by a field such as site.
+An answer can show two charts, with **Open in Test** and, when available, **Add to dashboard**.
+**Undo** removes the answer's charts along with its other changes.
+Earlier questions load their plots only when you choose **Show chart**.
+To draw a local histogram without contacting the provider, type just a test name or number, such as `test 1000` or `plot 1000`, then choose **Show chart** instead of pressing Enter.
 A Kill & Catch lookup on that page uses the displayed analysis's runs, IDs, exclusions, catch test and filter.
 The filter expression stays on your computer.
 Follow-up requests send the lookup arguments and results to the provider, which may include file names, lot or wafer IDs, part IDs and measured values.

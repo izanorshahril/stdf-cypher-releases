@@ -126,6 +126,7 @@ Use `--filter-a` and `--filter-b` to scope `compare` and put the filter in each 
 | `id-check FILES... [--json]` | Check which IDs cover the parts in each file and overlap across files |
 | `kill-catch EARLY.stdf LATER.stdf [--catch-test T] [--json] [-o out.csv]` | Rank earlier tests against parts that failed a later test |
 | `endurance FILE -o out.xlsx` | Endurance check of a looped file |
+| `watch FOLDER [--subfolders] [--once] [--min-yield N] [--settle-ms MS] [--max-mb MB]` | Watch a folder for newly finished STDF files and print one JSON line per file; `--min-yield N` exits non-zero in `--once` mode when a file is incomplete, still changing or empty, and when a file is below yield or unreadable |
 | `loop-compare OLD NEW -o out.xlsx` | Loop compare of an old and a new test program |
 | `synthetic-sample OUT` | A made-up STDF file for demos and tests. `--stop-before-id N` makes `N` parts fail before the traceability ID tests and is unavailable with `--touchdowns`. With `--retest-bins`, use `--first-stop-before-id N` to match a different early-stop count in the first run. |
 | `ops list [--json]` | The app's operations, for scripts and AI agents |

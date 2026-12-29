@@ -2,6 +2,42 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.31: Workspace layout, undo and lot history (2026-12-30)
+
+### Added
+- **Workspace** is a new layout and the default. Your files, lot and settings are on the left; dashboards, pages and insights are on the right, under Chipper.
+  **Classic**, the layout you know, is one click away at the bottom of the left bar.
+- **Ready-made dashboards** for yield, bins, tests, sites and wafers open without changing your own. Keep the ones you like under **Mine**.
+- **Insight** tells what stands out in the lot as a thread of questions and answers, each with a small chart, and you can add your own steps.
+- **Undo and redo** (Ctrl+Z, Ctrl+Y) step through your recent filter, layer, limit and dashboard changes across pages.
+- **Lot history** keeps a small summary of each lot you open and shows yield and tests over time by product and step.
+  It is off until you turn it on in Settings, stays on your PC, and never stores operators, part IDs or folder paths.
+- **Folder watch** lists newly finished STDF files on Home, and `stdf-cypher watch` prints one line per file for scripts.
+  It is off by default and never changes the files.
+- **Characterization** in Reports compares tests across temperature, voltage and revision.
+- **Bad neighbourhood** on Wafer flags passing dies that sit among failing ones.
+- **Log axis** and **Stacked** bars are new views on charts that support them.
+- **Average test time** appears on Test when the tester records it.
+- **Extra instructions** in Settings, AI mode, Advanced tells Chipper your product names, preferred terms or answer language.
+  **Show built-in prompt** shows what Chipper is told.
+- **Chipper** can use the knowledge base of a connected service and draw the chart of a test you ask about.
+- **Fails** on a bin pareto leaves the pass bins out of that chart, so the fail bins stand out. Nothing is filtered.
+
+### Changed
+- **Home** is one large drop area until you open a file, with a short list of recent files and one line for files that are missing.
+  The left bar starts collapsed until a file is open, unless you have chosen otherwise.
+- **Field names** in Settings use compact boxes with the default beside each changed name, a **Changed only** filter and **Reset all**.
+- **Theme switching** is faster: the page changes colour first, then the charts.
+- **Abnormal tests** answers about five times faster on large files.
+- **Full lines** markers are light, fine dots, so limit lines stand out.
+- **Statistical bin limits** leave out lots beyond 6 sigma by default, and you can change the cut-off.
+- **Chipper's bubble** keeps one height and scrolls when a tip is long.
+
+### Fixed
+- **The right side panel** stays collapsed after you drag it shut.
+- **Limit labels** no longer sit on top of their lines.
+- **Bin Compare** can stack bars when a file has none of the failing bins shown.
+
 ## v0.4.30: Layer markers, quick controls and card views (2026-12-29)
 
 ### Added

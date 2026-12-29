@@ -47,7 +47,7 @@ The filter box matches file names, paths, lots, steps and group names.
 The **Recent** group starts folded and remembers whether you expand it for the rest of the session.
 Filtering reveals matching items even while the group is folded.
 Reopen up to five recent files and five recent folders from the group, or forget them from their right-click menu.
-The same menu, and **Clear recent** on Home, empties the whole list; the files on disk stay.
+The same menu and **Show all > Clear recent** on Home empty the whole list without touching files on disk.
 In the shrunk side bar, the Files icon opens the pane in a flyout.
 
 ## Groups
@@ -129,7 +129,7 @@ Another app window uses the new values for files it opens after the change.
 
 ## Combining and merging
 
-Files opened together can be combined into one dataset (set on Home, next to where files are opened).
+Files opened together can be combined into one dataset under **Opening options** on Home.
 Files of the same lot and test step are offered for merging on **Merge, Split & Export**, where they can also be saved as one merged STDF.
 See [Pages](04-pages.md#merge-split--export).
 

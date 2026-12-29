@@ -24,7 +24,7 @@ Windows briefly shows a console window before the app hides it.
 - Files you open are added to the files already open.
 - Drag files or folders anywhere onto the window.
 - Drop files onto the `stdf-cypher.exe` icon, or set it as the "Open with" program for `.stdf`.
-- Reopen a file or folder from **Recent files and folders** on Home or expand **Recent** in the File pane.
+- Reopen a file from **Recent** on Home, choose **Show all** for folders, or expand **Recent** in the File pane.
 
 STDF Cypher reads `.stdf` and `.std` files, also compressed as `.gz`, `.bz2`, `.Z` or `.zip`.
 A zip that holds several STDF files opens each of them as its own file; other files in it, such as a readme, are skipped.
@@ -47,7 +47,7 @@ You can make more with `stdf-cypher synthetic-sample` (see [Command line](08-com
 ## A first look
 
 1. Open a file.
-   Opening files from Home keeps you on Home, where the file is listed under **Open datasets** with **Next steps**; click a dataset or **Analyse** to open **Dashboard**.
+   Opening files from Home keeps you on Home, where the file is listed under **Open datasets** with **Start by task**; click a dataset or **Analyse** to open **Dashboard**.
    Opening files from another page, from the command line or by dropping them on `stdf-cypher.exe` opens **Dashboard** directly with every open file at a glance.
 2. Open **Summary** for the runs and yields, **Yield** for the yield trend, or **Bin** for bins and fail pareto.
 3. Click a test in the fail pareto to open it on **Test**.

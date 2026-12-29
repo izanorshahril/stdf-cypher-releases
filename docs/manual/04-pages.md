@@ -4,7 +4,7 @@ Pages use the dataset, population (all parts or good parts only) and part filter
 Raw records, the Datalog, Find a part and Edit & Trim work on the whole file.
 
 A page or tab has its own address, such as `#data/trim`, and old addresses such as `#parttrace` still open their page.
-Settings, Pages, removes a page you do not use from the side bar.
+Settings, Pages, removes a page you do not use from the side bar and the **Pages** tab.
 
 ## General
 
@@ -12,11 +12,18 @@ Settings, Pages, removes a page you do not use from the side bar.
 
 Home opens files (dialog, drag and drop or recent files) and lists the open datasets, each with **Analyse**, **Rename** and **Close**.
 **Close all files** starts fresh; the files on disk are not changed.
-The order of opened files, retest handling and combining files are set here, next to where files are opened.
+With nothing open, choose **Open files** or **Open folder**, or drop files and folders anywhere in the window.
+The side bar starts collapsed and expands when the first file opens unless you have chosen to expand or collapse it yourself.
+**Opening options** controls file order, retest handling and combining files.
+The button says **Changed** when any choice differs from the defaults.
 By default files open separately, in test start order (file time if missing), with every retest kept.
 Choose file name or as given for the order, keep only the first or last test of each part, or combine the files you open into one dataset.
 Each dataset card has **Edit**, for the lot, test step, program, CMOD and mode the app reads for its files (see [Files and datasets](03-files.md#lot-details)).
-**Next steps** offers a few pages that fit what is open.
+**Recent** appears when there is history and lists up to four available files, newest first.
+Choose **Show all** for older files, folders, opening up to five recent files together, removing individual entries and **Clear recent**.
+Choose **Show** to see missing entries or **Clean up** to forget only those entries after confirmation.
+Neither action changes files on disk.
+When files are open, expand **Start by task** for links to analyse a file, compare files, check a retest, make a report or use tools.
 Opening files from Home keeps you on Home.
 
 **Saved sessions** on Home (and **Save session…** / **Open session…** in the File pane and right-click menu) stores a named comparison setup in `ui-state.json` beside the app's settings, without storing part values.
@@ -62,6 +69,9 @@ The dashboard counts each source once, using Auto lot results first, then datase
 File layers follow the order of the Files list.
 Tests match across files by test number and name, and a test missing from a file contributes no parts from that file.
 The stacked bin map (Hard-bin wafer map) is on the Bin page; add it here as a widget when you want it.
+On a bin pareto, **All** and **Fails** in the chart's header show every bin or leave the pass bins out, so the fails stand out.
+It changes only that chart: no data is filtered, and percentages stay of all parts.
+In the Workspace layout the main chart is the largest, a strip above adds charts, and ready-made dashboards are one click away (see [The window](02-layout.md#workspace-and-classic)).
 Widgets sit on a 24-column snap grid at 760 px and wider, and stack into 1 column under 760 px without changing the saved layout.
 Drag any widget by its header grip to move it, or drag its bottom-right corner handle to resize it down to its kind's minimum size.
 Small widgets show a simpler chart without axis titles, legend or plot toolbar, and wrap key numbers across rows.
@@ -683,7 +693,7 @@ Every map spans the die positions of all the parts in view, so a wafer tested on
 **Coordinates** starts at PRR X/Y and the WIR when the file has wafers, or die X/Y from tests otherwise.
 In die X/Y mode, **Apply OXY** uses the configured offsets by default, while **flip X** and **flip Y** turn the map (see [Settings](07-settings.md#die-coordinates-from-tests)).
 
-Expand **Zones** (collapsed by default) to screen centre, middle and edge rings, four quadrants, ring-by-quadrant zones, or a **Stepper field** across the wafer or gallery in view.
+Expand **Zones** (collapsed by default) to screen centre, middle and edge rings, four quadrants, ring-by-quadrant zones, a **Stepper field**, or **Bad neighbourhood** across the wafer or gallery in view.
 The gallery and zones use the first 24 eligible wafers in the same order and report how many were omitted.
 Repeated PRR wafer names include the file and wafer index.
 Zone centres and radii come from the extent of all unfiltered die positions of each wafer so a filter never moves a zone.
@@ -708,6 +718,14 @@ If any wafer exceeds that tolerance, the results stay separate.
 A repeating position points at the mask or the stepper only as a possibility and still needs process or mask confirmation.
 Each zone shows dies, known verdicts, good, bad, yield and the difference in points from the rest of the wafer; zones below the minimum die count are listed apart as **Too few dies** and are never flagged.
 Zone or field borders draw on the map, clicking a row dims the other dies, and **CSV** and **HTML report** export the table and exclusions.
+
+**Bad neighbourhood** flags passing dies that sit among failing neighbours within 1 to 3 rings.
+Each passing die scores the weighted share of failing dies among judged neighbours present in the radius, with equal weights or inverse Euclidean distance weights.
+Missing sites are never counted as fails, partial or untested dies are neither pass nor fail, and retested positions use the final result matching the wafer map.
+Set the ring radius, weighting, fail-share threshold, minimum judged neighbours present, and whether all fail bins or chosen hard or soft bins count.
+  A die needs at least 3 judged neighbours by default, so one failing neighbour at the edge does not flag it alone.
+Flagged dies are outlined on the map without resetting your zoom, summarised with count, yield before, yield after and yield cost, listed in a table with **CSV** export, and can be added to the app's marked parts.
+This is a screening rule to review, not a recommendation to scrap.
 
 Choose a file in **Compare with** to compare two wafers, including two wafers from the same file.
 The reference starts in the current dataset.
@@ -997,6 +1015,8 @@ Drift above the threshold (5% by default) is red and Cpk below the minimum (from
   Golden converts compatible readings within each lot before calculating statistics and marks incompatible units as not comparable.
   For part IDs, part text or marked sets, the summary and report show the count and a filter digest.
   Keep the selection separately to reproduce it.
+- **Lot history** (collapsed by default): tracks yield (final or first pass), a chosen hard bin share, or a test's Cpk or mean over time by product and step when **Lot history** is turned on in Settings.
+  Currently open lots are marked on the chart, and usual-range limits (I-MR: mean +/- 3 sigma) are drawn once at least 5 lots are in the series.
   Baselines over 16 MiB are refused before writing.
 
 Both modes default to 25 compared loops and skip 0 loops at the start.
@@ -1113,6 +1133,9 @@ For multiple datasets, Reports and Qualification apply the part filter once afte
 For example, `file = 1` selects the second source file in that order.
 **Data** offers the current file or, when Compare has at least two individual files without their own filters, those files in Compare order.
 The current filter and population apply to each file.
+Add the **Characterization** section to compare parameters across temperature, voltage or revision conditions from test-condition names in one file or across several open files.
+By default (`auto`) the app proposes the condition that varies; each parameter gets a summary row ranked by lowest Cpk, a box or mean-with-spread chart with limits drawn, and a per-condition table (limits, N, mean, sigma, min, max, Cpk low, Cpk high, Cpk, fails and worst condition).
+Conditions with different units or limits are shown as they are and never pooled, missing conditions are marked missing, Cpk from fewer than 30 parts is marked as based on few parts, functional tests are listed apart, and parameters beyond **Most parameters** are counted in the lead and Messages.
 
 **Qualification lot** uses the unfiltered entries in Compare order, including files in groups.
 **Tester migration** compares an Old side and a New side across an 11-item checklist (test list, yield, bins, mean shift, spread and Cpk, matched parts, sites, repeatability, good-part test time, failure coverage and wafer zones).
@@ -1334,7 +1357,7 @@ You can use each retest value and keep the observed range, widen it to the neare
   Stop-on-fail can hide later outcomes, so zero sole failures cannot establish that a test is safe to remove.
   Select a nonzero count to see matching parts, mark a part or download the current page.
   **Coverage CSV** exports all selected tests and their counts, and the HTML report includes both coverage and pairs.
-  Expand **Test redundancy & skip replay** (collapsed by default) to inspect parametric and functional tests together for unique, shared and unresolved catches, greedy covering sets, and skip replay.
+  Expand **Test redundancy & skip replay** (collapsed by default) to inspect parametric and functional tests together for unique, shared and unresolved catches, greedy covering sets, and skip replay with per-test time savings pre-filled from TSR `TEST_TIM` when the file carries it (typed values override the file).
   Pins of one multi-pin record count as one test record (shown with its pin count), so pins never cover each other and skipping any pin skips the record.
   A failing result on a good-binned part is not a catch; catches and replay outcomes count only bad parts, and every test is judged against all non-ambiguous tests in each file even when the table is narrowed by kind.
   A test with zero unique catches, at least the minimum failing bad parts (default 5) and complete evidence is labelled caught nothing alone in these files, never safe to remove; stop-on-fail gaps are counted as not enough evidence in the same summary line.
@@ -1369,6 +1392,8 @@ Estimation settings control the historical yield floor, minimum groups, percenti
 The default minimum is 50 groups.
 Compare the full and trimmed history estimates before reviewing evaluation flags.
 The floor applies to whole historical lots before the part filter, and trimming applies only to history.
+Zero median absolute deviation leaves a series untrimmed.
+**Outlier cut-off (robust σ)** sets how far from the median a lot must be to be left out of the trimmed estimate; the default is 6, the usual practice, and a larger value keeps more unusual lots.
 Margins are observed rate minus limit in percentage points.
 The experimental defaults are unvalidated and resampling cannot establish an unseen tail.
 Use CSV for limits or observations and HTML for the settings, exclusions and results.

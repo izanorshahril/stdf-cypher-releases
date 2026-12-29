@@ -3,9 +3,57 @@
 The window has five parts: the side bar on the left, the banner at the top, the page in the middle, the side panel on the right and the status bar at the bottom.
 The banner only names the page and its tab; the active dataset and the filters in use are at the top of the side panel.
 
+## Workspace and Classic
+
+The app has two layouts, switched at the bottom of the side bar (or with Ctrl+K, *Switch to the Classic layout*).
+Your choice is kept, and your dashboard, filters and files stay as they are.
+
+- **Workspace**, the default, keeps your files, the open lot and the settings on the left, and the dashboards, pages and insights on the right, under Chipper.
+- **Classic** lists every page in the side bar, as earlier versions did.
+
+In Workspace:
+
+- **Side bar:** under the File list are the **Lot** card (step, program, yield and files of the lot; its **⋯** has the lot's actions), **Records**, **Datalog** and **File Tools**, then **Recent files**, the watched folder and **Sessions…**, each shown only while it has something to show.
+  At the bottom are the theme, how numbers are written, whether AI is on, and the gear for all settings.
+- **Chipper** stays at the top of the side panel, above the tabs, with a small button in the corner of its bubble for the full page.
+- **Pages** tab: the dashboards, the ones you kept under **Mine**, then the other pages in their groups.
+- **Insight** tab: what stands out in the lot, told step by step (see [Insight steps](#insight-steps)).
+- **Over the Dashboard**, a strip adds a chart with one click; hover a chart's button to see it with your data first.
+  A dimmed button says why when you hover it, for example when the files have no wafers.
+  **More…** lists every chart, table and card, and **Worth a look** opens the insights that need attention.
+  **Slicers** shows the slicers, chart clicks, hidden widgets and the other tools of the dashboard; they always show while a slicer is in use.
+
+### Dashboards to look at
+
+**Dashboard** is your own: what you change on it is kept, as in Classic.
+**Summary**, **Yield**, **Bin**, **Test**, **Site** and **Wafer** are ready-made, with the main chart largest.
+Looking at one, or changing it, never touches your own dashboard.
+Changes to a ready-made one last until you open other files or close the app: **Keep** saves it under **Mine**, and **Reset** puts it back.
+
+**Keep** saves a copy of any dashboard under **Mine** (up to 24), which works with any file.
+Changes to a kept dashboard are saved as you make them.
+Its slices and filter are not, as they belong to one lot, and its test charts show each lot's worst test.
+Its **⋯** renames, duplicates or deletes it.
+The button with a large and two small boxes on a smaller chart, or **Make this the main chart** in its **⋯** menu, makes that chart the largest.
+Ctrl+Z undoes each of these.
+
+### Insight steps
+
+The steps follow the lot from its yield to what fails most, the test behind it, and any site, wafer or weak test that stands out.
+Each asks a question and answers it in a sentence, with a small chart drawn from the same data, worked out again each time from the open files and the filter in use.
+In the small charts a bin pareto leaves the pass bins out, a histogram shows its limits with the results past them in red, the Cpk step shows the lowest Cpks against 1.33, and yield bars start just under the lowest, so read exact values on the full chart.
+The steps, their small charts and the dashboards they open are about the lot of the file you selected, also while other lots are open; a step you added shows every open file.
+Click a step to open the charts that show it, then **Back** and **Next** to go through the lot.
+A step never filters your data by itself: **Filter to these parts** does, when you click it.
+
+**Add step** over the dashboard puts the view on screen under the current step, and **Add this view** under the thread puts it at the end, with a name you give.
+**Clear** takes your own steps away; Ctrl+Z brings them back.
+Your steps are kept on this PC for that lot (up to 40 a lot, for the last 20 lots), and a saved session carries them.
+A step added while a part filter or slicers were on opens without them, and offers **Use its filter**.
+
 ## Side bar
 
-The side bar lists the pages in groups: Explore, Investigate, Data and Experimental.
+In Classic, the side bar lists the pages in groups: Explore, Investigate, Data and Experimental; in Workspace they are in the side panel.
 Click a group heading to fold or unfold it; the app remembers each group.
 The **File** list under Home stays at the top while the pages under it scroll; it takes at most half the window's height and scrolls its files on its own. Fold it to free the room.
 Home is at the top, with the version on the same line: click the version to check for a new one. It shines with a dot while a newer version is out.
@@ -28,7 +76,7 @@ Widths are kept between launches, and a pane you collapsed opens at the width it
 
 ### Quick settings
 
-Under the pages are the theme picker and the light and dark switch (the half-circle button).
+At the bottom of the side bar are the theme picker and the light and dark switch (the half-circle button).
 
 ## Banner
 
@@ -69,9 +117,10 @@ With no filter in use there is no chip.
 A filter can also come from **Filter to these** or from Search's recent filters.
 Search also switches good parts only on or off.
 
-Under them are small widgets:
+Under them are small widgets (in Workspace, Chipper and then the **Pages** and **Insight** tabs):
 
 - **Chipper**: a helper that shows facts about the data, tips about the app and sections of this manual (**Read more** opens them).
+  Its messages all take the same room: a longer one scrolls inside its bubble, so the panel below stays put.
   With no files open, Chipper offers to open files and folders.
   With AI on (Settings, AI mode), an **Ask** box under Chipper answers questions about the parts in view; the answer is shown as plain text.
   Urgent messages come first, marked **CHECK THIS**: a resource under its limit, and wafer, X, Y settings that look wrong for the open data (most parts missing them, empty placeholder values, many parts on few die positions, or a WXY test that disagrees), with a button to Settings.
@@ -187,14 +236,27 @@ Histograms start in 3D and other bars start in 2D.
 **Depth** sets the separation between 3D layers and defaults to ×0.5, with ×0 putting every layer in one plane.
 Box plots show the mean and ±σ diamond by default, with **Mean / σ** controlling its visibility.
 Distribution charts (histogram, box, trend, CDF and probability) offer **Markers** for mean, median, mode, min, max, ±3σ and Q1 / Q3, defaulting to mean and median.
-**Marker style** sets how they are drawn, on every chart: **On each layer** (the default), **Full lines**, a line across the plot for each marker of each layer, or **Off**, which keeps the ticked markers for later.
+**Marker style** sets how they are drawn, on every chart: **On each layer** (the default), **Full lines**, a fine dotted line across the plot for each marker of each layer, lighter and thinner than the limit lines, or **Off**, which keeps the ticked markers for later.
 On each layer, a box plot carries small shapes on each box for the mean, mode and ±3σ; its median, quartiles, min and max are what the box itself already shows.
 A histogram, CDF or probability chart has a thin strip above the plot with one row per layer on the same value axis, and a trend has the same strip at its right edge, with one column per layer: a light band from Q1 to Q3, a thin line out to ±3σ and a shape for each other marker.
 Point at a shape for the exact values; with one layer the chart also writes them out, as many as fit.
-With more than eight layers the strip shows one row, of the layer whose point or bar you point at.
+Above four visible layers, **Full lines** uses the strip or box markers for that chart and keeps your saved choice.
+Above eight layers the strip shows overall statistics in one row or column.
+Use **Marker layer** in **Quick controls** or **Layers** to pick a layer by touch or keyboard.
+Choose **All layers** to clear the choice.
+Hover shows details without changing the strip or the exported image.
 Markers beyond the value axis are not drawn, but the strip's hover still lists their values.
 **Mean shape**, **Median shape** and so on pick each marker's shape (diamond, square or circle, filled or open, bar or cross) and **Marker size** its size.
 Bin size, 2D/3D, opacity and legend position can be set per chart.
+In **Style**, turn on **Log scale** for a histogram, box, trend or CDF to compare ratios on the value axis.
+Each chart starts on a linear scale.
+The title counts readings at or below zero that the log chart leaves out, and the switch is disabled if no reading is positive.
+Log histograms use equal steps in logarithms and flat bars.
+Log and stacked histograms omit the normal curve.
+Choose **Stacked** under **View** for layered histograms and bin charts.
+In percent mode each segment shows its share of all parts across the layers, including parts outside the displayed bins in the denominator.
+Hover shows the layer and the total for that bin.
+**Reset zoom** returns each axis to its first drawn range, including any chosen low end and reversed direction.
 The number beside the **Bins** slider shows how many bins the histogram uses in either view, both in card settings and above standalone histograms.
 **Normal curve** starts off and applies to histograms throughout the app and reports saved from Reports.
 In a Qualification lot report, **Q** marks the selected lot and **S1** to **S5** mark standards in table and chart order.
@@ -213,6 +275,10 @@ The header of a card has the quick controls people reach for most.
 A choice of two is a switch with the current one pressed: **%** or **Count**, **Dots** or **Lines**, **Mean/σ** or **Box only**, **2D** or **3D**.
 A choice of three or more is a button with its name and value that opens a menu: **Range** (**Adaptive**, **Results**, **Limits**) and **Markers** (**On each layer**, **Full lines**, **Off**; Off keeps the markers you ticked).
 The **Quick controls** button (two sliders) lists every control of the chart, with **Normal curve**, **Legend** and **Opacity** too, and says whether each applies to this chart or to every chart.
+Under **Customise header…**, enter a preset name and choose **Save** to keep the current order and visible controls in your settings profile.
+Use the same name to replace a preset.
+Choose a preset and a chart type, then **Apply** to restore it or copy it to that type.
+Only controls supported by the receiving chart appear.
 Choose **Customise header…** there, or at the end of **Settings**, to tick which controls the header shows and to order them with the arrows, for this type of chart or for all types; **Reset** gives the default back.
 By default a histogram shows Bars, Range and Markers, a box plot Markers, Range and Mean/σ, a trend Lines, Range and Markers, and CDF and probability plots Range and Markers.
 On a narrow card an icon replaces the name first, then the last controls move under **Quick controls**, which shows how many (**+2**); the first one stays longest, on a very narrow card as one button whose tooltip names what the next click picks.
@@ -295,18 +361,43 @@ A page's own column of the same name keeps its own meaning (Abnormal Test's **N*
 
 ## Right-click menus
 
-A right click anywhere offers: open files, switch dataset, go to any page or tab, search, refresh, the side bar and panel switches, light or dark, and the theme.
+A right click anywhere offers: undo and redo (naming the step, when available), open files, switch dataset, go to any page or tab, search, refresh, the side bar and panel switches, light or dark, and the theme.
 On a chart it adds **Reset zoom**, **Save chart as PNG**, **Copy chart as image** and **Include background in chart exports**.
 A click on a legend entry hides or shows that layer and a double click shows it alone, as in any chart; a right click on the legend never hides a layer, it opens the legend's menu: hide or show that layer, show it alone, show all, its **Layer colour** (see Look), or **Move the legend** of this chart (right, left, below or hidden).
 Files, groups and Chipper have menus of their own.
 
 Shift + right click, or a right click in a text field or on selected text, keeps the browser's own menu.
 
+## Undo and redo
+
+**Ctrl+Z** undoes and **Ctrl+Y** (or **Ctrl+Shift+Z**) redoes recent analysis changes across pages in one order, keeping up to 100 steps in memory.
+Both also appear in Search (**Ctrl+K**) and the right-click menu, naming the next step (for example `Undo: hide Site 3`).
+In a text field the keys keep their normal editing meaning.
+
+Covered:
+
+- the part filter, **Good parts only**, parts left out and a page's **Filter by** (clearing all filters is one step);
+- hidden and highlighted layers and layer colours;
+- chart options from the gear panel, quick controls and applied presets (a slider drag is one step);
+- chart type, card size, card position, hide, minimise and layout reset;
+- Dashboard edits and Chipper actions, joined into the same order of steps.
+
+Not covered: opening or closing files, app settings such as themes, exports and AI agreements.
+
+Each step belongs to its file and page.
+Undoing a step made on another page or file shows a short toast and stays on the current page.
+Closing a file drops its steps, and a step that no longer applies is skipped with a plain message.
+
 ## Keyboard
 
 | Key | Does |
 |---|---|
+| Ctrl+Z | Undo the last analysis change outside text fields (on Test, What-if limits, undoes limit edits while any are on its stack). |
+| Ctrl+Y / Ctrl+Shift+Z | Redo the last undone change outside text fields. |
 | `[` / `]` | Previous / next test in the selected list’s displayed order, or by test number on dashboard charts. Inactive while typing, with modifiers or with a dialog open. |
+| `Q` | With the chart card focused, open Quick controls. Use Tab or Shift+Tab to move, Space or Enter to choose and Escape to close. |
+| `L` | From the focused card, go to the layer checkboxes or the chart's Layers settings. Use Tab to move and Space to toggle a layer. |
+| `J` / `K` | From the focused card, move to the next or previous visible chart. Use Tab to focus a card. |
 | `[` / `]` in Gage R&R | Step through the filtered tests in table order and update the study charts. |
 | Enter / Escape | In Test, What-if limits, apply the edited limit / restore its last value. Leaving the field also applies it. |
 | Space | In Test, What-if limits, toggle a focused **Use** checkbox. |
