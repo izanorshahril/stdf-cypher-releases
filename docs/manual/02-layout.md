@@ -21,8 +21,10 @@ The arrow at the bottom shrinks the side bar to one icon per group.
 Hover or click a group icon to open its pages in a flyout; the arrow keys and Escape also work there.
 
 Drag the inner edge to change the width, or focus the edge and use the arrow keys.
+Drag well past the smallest width and the side bar collapses to its icons; drag back, or drag the edge of the collapsed bar outwards, to open it again at the width you drag to.
+The side panel collapses the same way.
 Double-click the edge for the default width.
-Widths are kept between launches.
+Widths are kept between launches, and a pane you collapsed opens at the width it had.
 
 ### Quick settings
 
@@ -184,7 +186,14 @@ A card's **Settings** include histogram bin size, **2D** or **3D** for bars and 
 Histograms start in 3D and other bars start in 2D.
 **Depth** sets the separation between 3D layers and defaults to ×0.5, with ×0 putting every layer in one plane.
 Box plots show the mean and ±σ diamond by default, with **Mean / σ** controlling its visibility.
-Distribution charts (histogram, box, trend, CDF and probability) offer **Markers** to draw lines for mean, median, mode, min, max, ±3σ and Q1 / Q3, defaulting to mean and median.
+Distribution charts (histogram, box, trend, CDF and probability) offer **Markers** for mean, median, mode, min, max, ±3σ and Q1 / Q3, defaulting to mean and median.
+**Marker style** sets how they are drawn, on every chart: **On each layer** (the default), **Full lines**, a line across the plot for each marker of each layer, or **Off**, which keeps the ticked markers for later.
+On each layer, a box plot carries small shapes on each box for the mean, mode and ±3σ; its median, quartiles, min and max are what the box itself already shows.
+A histogram, CDF or probability chart has a thin strip above the plot with one row per layer on the same value axis, and a trend has the same strip at its right edge, with one column per layer: a light band from Q1 to Q3, a thin line out to ±3σ and a shape for each other marker.
+Point at a shape for the exact values; with one layer the chart also writes them out, as many as fit.
+With more than eight layers the strip shows one row, of the layer whose point or bar you point at.
+Markers beyond the value axis are not drawn, but the strip's hover still lists their values.
+**Mean shape**, **Median shape** and so on pick each marker's shape (diamond, square or circle, filled or open, bar or cross) and **Marker size** its size.
 Bin size, 2D/3D, opacity and legend position can be set per chart.
 The number beside the **Bins** slider shows how many bins the histogram uses in either view, both in card settings and above standalone histograms.
 **Normal curve** starts off and applies to histograms throughout the app and reports saved from Reports.
@@ -200,8 +209,13 @@ Tick **All charts** beside 2D/3D or opacity to set it for every chart instead.
 **Dynamic opacity** is one setting for all charts and starts on; it changes only layers drawn over one another (overlaid histograms and bars, and 3D), never side-by-side bars, boxes or points.
 With several visible series, it steps evenly from 25 percentage points above the opacity setting at the back to 25 points below it at the front, with a ceiling of 100% and a floor of 15%.
 It works on 2D overlays and 3D bars and histograms.
-The header of a card has the switches people reach for most, each with its choices and the current one pressed: **%** or **Count**, **2D** or **3D**, **Mean/σ** or **Box only**, **Dots** or **Lines**, and the axis range.
-On a narrow card each switch becomes one button showing its current choice whose tooltip names what the next click picks; narrower still, the switches hide and **Settings** keeps every choice in all three states.
+The header of a card has the quick controls people reach for most.
+A choice of two is a switch with the current one pressed: **%** or **Count**, **Dots** or **Lines**, **Mean/σ** or **Box only**, **2D** or **3D**.
+A choice of three or more is a button with its name and value that opens a menu: **Range** (**Adaptive**, **Results**, **Limits**) and **Markers** (**On each layer**, **Full lines**, **Off**; Off keeps the markers you ticked).
+The **Quick controls** button (two sliders) lists every control of the chart, with **Normal curve**, **Legend** and **Opacity** too, and says whether each applies to this chart or to every chart.
+Choose **Customise header…** there, or at the end of **Settings**, to tick which controls the header shows and to order them with the arrows, for this type of chart or for all types; **Reset** gives the default back.
+By default a histogram shows Bars, Range and Markers, a box plot Markers, Range and Mean/σ, a trend Lines, Range and Markers, and CDF and probability plots Range and Markers.
+On a narrow card an icon replaces the name first, then the last controls move under **Quick controls**, which shows how many (**+2**); the first one stays longest, on a very narrow card as one button whose tooltip names what the next click picks.
 Lines between points default to 0.5 px (the minimum width in Settings), while any width you already chose is kept.
 Clicking a point or bar on a chart filters the first matching table right under it in the same section and shows a removable **From chart** filter chip on that table; clicking the chip or the same point again clears it.
 Charts with no matching table under them in their section (such as Test in its docked workbench) keep their own click behaviour.
@@ -225,6 +239,7 @@ On both tabs of Test and on Site the boxes around the charts are panels you arra
 
 - The dock buttons in a panel's head put it on the left, on the right or at the bottom.
 - Drag a side's inner edge, or the bottom's top edge, to resize it; a double click gives the default size back.
+- Drag it well past its smallest size to minimize its panels to a strip, and drag the strip's edge back to open them.
 - The minus button in a panel's head minimizes it to its title bar, and the other panels on that side take the room.
   Click the title bar or **+** to open it again.
 - A side whose panels are all minimized becomes a narrow strip with their titles; a click opens them all.
@@ -255,6 +270,13 @@ Every table works the same way, on every page:
   Until you pick, a table also shows the alarm columns wherever the data has alarms.
 
 Widths, highlights and the columns' order are kept for each table that keeps its columns.
+
+Tables that compare files, layers, bins or tests also have a **Cards** / **Grid** switch above them.
+**Grid** is the table: one line per row, to compare down a column.
+**Cards** shows each row as a card with every value named, so a row with many columns is read without scrolling sideways.
+Search, filters, colours, clicks and right-click menus work the same in both.
+Cards have no headers, so **Sort** above them picks the column and its arrow turns the order round.
+The choice is kept for each table.
 
 ### Test tables
 

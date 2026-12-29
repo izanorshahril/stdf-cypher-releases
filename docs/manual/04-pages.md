@@ -420,7 +420,16 @@ The tests on the left, the charts of one test in the middle and the statistics o
   When comparing by site, sites 1 to 64 keep the same palette slots as you filter the parts.
   Custom layer colours can change the drawn colour.
 - **Figures** above the layers in Statistics picks what each layer shows: Fails (the failure count, total results and fail share), mean, sigma, Min / Max, LL / UL (the limits), median, Cp / Cpk and Skew / Kurtosis by default; N, quartiles, robust σ and **Normality / Cnpk** can be added.
+  With two layers or more, **Cards** / **Grid** beside it switches between a block per layer and one table with a line per layer.
+  In the grid a click on a header sorts the layers by that figure, combined figures such as Min / Max get a column each, and **CSV** and **Copy** take the table out.
+  Test and Compare share the choice.
   When **Normality / Cnpk** is ticked, each layer shows its Anderson-Darling result, percentile capability Cnpk (with Cpk - Cnpk), any unavailable reason, and the large-sample note when N > 5,000.
+  On Test, select **Trimmed statistics** in **Figures** to compare the count, mean and sample sigma of all finite readings in each layer with those kept after trimming.
+  Set **Trim per tail (%)** to a whole percentage from 0 to 49 (default 5).
+  Each layer drops that percentage of its lowest and highest readings, rounding the count down separately at each end.
+  For example, 5% of 43 removes two low readings and two high readings, leaving 39.
+  Equal values are trimmed by count, and sample sigma needs at least two readings.
+  Trimming leaves the chart, capability, normality results and pass/fail counts unchanged.
   A long test name is cut to fit; hover it for the whole name.
 - Dashed limit lines mark the test's lower and upper limits where available.
   Labels stagger when they would overlap and reposition as you zoom or resize, with each line still marking its exact value.
@@ -572,6 +581,10 @@ When you change the filter, a proposal applies only to the same test key and uni
 **Alone** shows the yield change in percentage points if only that test changed.
 **Lost only here** counts good parts that would stay good if you switched off just this change.
 When several changes lose the same part, the first new failure in test order gets the first-failure count and none gets an exclusive loss.
+
+In **Suggest limits**, leave **Round outward by** blank for automatic rounding or enter a positive step in each test's units.
+For example, a step of 0.05 rounds a proposed low of 1.23 down to 1.20 and a high of 1.87 up to 1.90.
+The same step applies to every selected test, so check the units before applying it across tests.
 
 1. In **Suggest limits**, choose **Static PAT** and **All tests**, then **Apply**.
    PAT uses the median ± N × robust sigma of selected good parts (N defaults to 6 and robust sigma is 1.4826 × the median absolute deviation from the median).

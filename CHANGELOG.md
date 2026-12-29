@@ -2,6 +2,31 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.30: Layer markers, quick controls and card views (2026-12-29)
+
+### Added
+- **Cards** / **Grid** above layer statistics and comparison tables switches between a card per row and one sortable table.
+  Search, filters, colours and right-click menus work in both, and each table keeps your choice.
+- **Quick controls** in a chart's header puts the axis range, markers, bars, lines, normal curve, legend and opacity one or two clicks away.
+  Controls that do not fit move under one button that counts them.
+- **Customise header** picks which quick controls each type of chart shows and in what order, for one type or all of them.
+- **Trimmed statistics** under Figures on Test compares each layer's count, mean and sigma before and after removing an equal share of readings from both ends.
+  The chart, capability, normality results and pass/fail counts stay as they are.
+- **Round outward by** in What-if limits sets the step for suggested limits.
+- **`--first-meas-noise`** on `synthetic-sample` makes a retest pick the right parts when the first run was made with noise.
+
+### Changed
+- **Statistic markers** now sit on each layer instead of crossing the whole plot: small shapes on each box, and a thin strip with a row per layer beside histograms, CDFs, probability charts and trends.
+  Choose the shape and size of each marker, or set **Marker style** to **Full lines** or **Off**.
+- **Suggested limits** always round outward, the low limit down and the high limit up, so rounding never tightens a proposed limit.
+- **Side bar, side panel and docked panels** collapse when you drag them well past their smallest size, and open at the width they had.
+- **Wafer comparison** is faster on dense wafers.
+
+### Fixed
+- **Dense wafer comparison maps** no longer lose their dies to the gaps between them.
+- **Reset zoom** keeps an axis that is drawn reversed, such as a wafer map's Y, the right way round.
+- **Escape** closes a dialog before the chart panel under it.
+
 ## v0.4.29: Lot reports, what-if limits and control charts (2026-12-29)
 
 ### Added
