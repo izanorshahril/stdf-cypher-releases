@@ -2,6 +2,23 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.32: Insight compares and exports (2026-12-30)
+
+### Added
+- **What changed since the last lot?** in Insight compares final yield with the lot tested before it, for the same product and test step.
+  It uses Lot history when that is on, otherwise the lots you have open.
+- **Add step** on a Chipper answer keeps the question, its opening sentence and a small chart in the lot's Insight thread.
+  It is greyed out, with the reason, when the answer may be about more than one lot.
+- **HTML report** on Insight saves the thread and its charts as one page you can open offline or send.
+  It names the part filter in use.
+
+### Changed
+- **Is it one site or wafer?** also says so when it checked and nothing stands out, with the rule it used.
+
+### Fixed
+- **Chipper's actions** work again in the Workspace layout.
+  In v0.4.31 they were refused with "Chipper was closed while it answered".
+
 ## v0.4.31: Workspace layout, undo and lot history (2026-12-30)
 
 ### Added

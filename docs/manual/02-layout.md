@@ -40,16 +40,38 @@ Ctrl+Z undoes each of these.
 ### Insight steps
 
 The steps follow the lot from its yield to what fails most, the test behind it, and any site, wafer or weak test that stands out.
-Each asks a question and answers it in a sentence, with a small chart drawn from the same data, worked out again each time from the open files and the filter in use.
+With multiple sites or wafers, Insight also tells you when none stands out.
+It checks groups with at least 30 parts and 5% of the parts in scope (rounded down) for a yield at least 2 percentage points below the overall yield.
+Each step asks a question and answers it in a sentence, with a small chart drawn from the same data, worked out again each time from the open files and the filter in use.
 In the small charts a bin pareto leaves the pass bins out, a histogram shows its limits with the results past them in red, the Cpk step shows the lowest Cpks against 1.33, and yield bars start just under the lowest, so read exact values on the full chart.
-The steps, their small charts and the dashboards they open are about the lot of the file you selected, also while other lots are open; a step you added shows every open file.
+The steps, their small charts and the dashboards they open are about the lot of the file you selected, also while other lots are open.
+A dashboard you added as a step shows every open file in the app.
 Click a step to open the charts that show it, then **Back** and **Next** to go through the lot.
 A step never filters your data by itself: **Filter to these parts** does, when you click it.
+
+**What changed since the last lot?** compares final yield with the last lot tested before it for the same product and test step, by test start time.
+With **Lot history** on, that yield comes from the latest matching file summary.
+Otherwise Insight uses open lots, preferring a lot result over its individual runs.
+A lot tested in several files, such as a run and its retest, is compared only through its lot result while that is open, because one of those files does not show the yield of the lot.
+The bars show the previous lot first and the selected lot second.
+The step stays hidden when there is no earlier match or a part filter is active.
+The single-lot HTML report leaves this comparison out.
 
 **Add step** over the dashboard puts the view on screen under the current step, and **Add this view** under the thread puts it at the end, with a name you give.
 **Clear** takes your own steps away; Ctrl+Z brings them back.
 Your steps are kept on this PC for that lot (up to 40 a lot, for the last 20 lots), and a saved session carries them.
 A step added while a part filter or slicers were on opens without them, and offers **Use its filter**.
+
+In Workspace, **Add step** beside a Chipper answer keeps the question, the opening sentence and a small copy of the first chart with that lot.
+When the dashboard spans several lots, or the answer or an earlier one in the conversation drew on another lot, the button is greyed out: open a lot step and start a **New conversation** before asking, so the answer belongs to just that lot.
+You can also add an answer from **Earlier questions** while its lot is selected.
+The small chart keeps the original scope, while opening the step shows the lot under the current filter.
+Adding and opening the step work locally without asking Chipper again.
+
+**HTML report** saves the thread as a single file you can open offline or send.
+It includes the questions and answers, including any Chipper steps you kept, and draws added dashboard charts using only this lot; a trend of the saved lots is left out.
+A part filter in use is named under the title.
+Review the text before sharing.
 
 ## Side bar
 
