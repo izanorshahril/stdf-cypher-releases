@@ -39,7 +39,7 @@ Yield shows a **Cut off** count, so a lost PRR is never silent.
 The `synthetic_samples` folder holds made-up files, not from a tester:
 
 - three wafer-sort demo files: a lot, a shifted lot, and the same lot tested again on a second tester;
-- looped final-test files for the Drift Report.
+- looped final-test files for Drift.
 
 Each comes in the plain and the custom test-cell (TC) profile.
 You can make more with `stdf-cypher synthetic-sample` (see [Command line](08-command-line.md)).

@@ -48,6 +48,11 @@ A picked colour is darkened or lightened until it reads on the theme's backgroun
 - **Corner radius**.
 - **Texture** on the background: dot grid, scan lines, squared paper or film grain.
 - **Chart effect** on marks: neon glow, gloss, soft shadow or 8-bit shadow.
+- **Long names**: how often a name too long for its place in the side panes (files, the open file, dashboards and pages) runs to its end and back, every 10 seconds at first, or **Stay still**.
+- **Names on hover**: how often a long name runs under the pointer, every 3 seconds at first, or **Pause**.
+  This holds for every name cut short with "…", also chart titles, table cells and lists, which run only under the pointer.
+  A very long name takes longer than set, so that it can still be read.
+  When Windows is set to show fewer animations, long names stay still and end in "…".
 
 ### Chart colours
 
@@ -88,4 +93,4 @@ A cell past a threshold pops in the fail or warning colour.
 | Rule colours only | Only cells past a threshold are coloured; the rest stay plain. |
 | Off | No shading. |
 
-Test's Cpk column, the Bin page's fail pareto and bin tables, the Site page's values, Summary's yields and fail-bin shares, and the Drift Report's defaults use these rules.
+Test's Cpk column, the Bin page's fail pareto and bin tables, the Site page's values, Summary's yields and fail-bin shares, and Drift's defaults use these rules.

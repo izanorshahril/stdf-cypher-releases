@@ -1,10 +1,10 @@
 # Pages
 
 Pages use the dataset, population (all parts or good parts only) and part filter at the top of the side panel where they apply.
-Raw records, the Datalog, Find a part and Edit & Trim work on the whole file.
+Raw records, the Datalog, Find a part and File Tools, edit work on the whole file.
 
 A page or tab has its own address, such as `#data/trim`, and old addresses such as `#parttrace` still open their page.
-Settings, Pages, removes a page you do not use from the side bar and the **Pages** tab.
+Use Settings, Pages to hide a page in the **Pages** section in Workspace or the side bar in Classic.
 
 ## General
 
@@ -42,7 +42,7 @@ Sessions can be renamed or deleted with undo; newer-version or damaged records a
 
 This manual.
 The list on the left opens a chapter; the search box finds a word in every chapter.
-**Help** in the side panel, or F1, opens the section of the page you are on.
+Press F1 or click **?** beside the app name for help on the current page.
 Under the chapters, the project, release and problem-reporting links open in your browser.
 
 ### Settings
@@ -52,15 +52,19 @@ Shared settings kept on this PC, one editor for each (see [Settings](07-settings
 ### Chipper
 
 Select **Open full page** in Chipper’s side-panel widget to use a wider Ask box and read longer answers.
-The question, the answer and its **Undo** are shared with the side panel.
+Chipper shows the same question, answer and **Undo** in both views.
 Chipper remembers the conversation, so a follow-up such as “and site 3?” works.
+Ask it how a value or a limit is calculated: when lookups are on, it reads this manual and answers with the app's own formula ([How values are calculated](10-calculations.md)).
+To ask about a picture, paste it into the Ask box or select the picture button beside it.
+**Picture attached** and a small copy confirm that Chipper has it, and **×** takes it out again.
+It goes with the next question only, and the answer then says **Sent with a picture**.
 **Earlier questions** lists the last 50 questions and answers; click a question to put it back in the box.
 **New conversation** forgets them, so the next question starts without them.
 The conversation is kept in memory only: it is never saved, each window has its own, and closing or reloading the window ends it.
 **Back** returns to the page you opened Chipper from.
 Every page that uses one shows its value with a link back here.
 
-## Explore
+## Overview
 
 ### Dashboard
 
@@ -68,10 +72,33 @@ All open files at a glance, made from their data: the key numbers, the hard bins
 The dashboard counts each source once, using Auto lot results first, then datasets made with **Merge into one dataset**, then the remaining files.
 File layers follow the order of the Files list.
 Tests match across files by test number and name, and a test missing from a file contributes no parts from that file.
-The stacked bin map (Hard-bin wafer map) is on the Bin page; add it here as a widget when you want it.
+**Site map** shows the Site page values in the same layout across the open files.
+Choose the value in the heading, then the test or bin if needed.
+Use the gear and **Edit layout** to arrange the sites.
+Use **+** for sparklines on a common scale by start date when there are at least three days and room to draw them.
+Click a site or use Tab, arrow keys and Enter to select it.
+Ctrl adds to the selection and a second click clears it.
+An empty site has no parts in the selection.
+
+**Volume map** sizes tiles by the part count and colours them by the Yield rule.
+Final results count under the first run of a retested lot.
+Choose the fields in **Parts by Tester then Product**, or remove the second field for one level.
+Each level shows up to 24 tiles including **Other** when needed.
+Hover for the full label, parts and yield, or click to select that field.
+
+Choose **Edit groups…** in the bin picker, select hard or soft bins, name a group, tick its bins and save.
+A bin belongs to at most one group of its type.
+Choose an existing group to rename or delete it, and use Undo to restore it.
+The bin chart, **Rejects by bin** and bin table offer groups once defined.
+Ungrouped bins stay separate.
+Selecting a group selects its bins.
+Saved dashboards carry their own groups.
+
+**Hard-bin wafer map** shows one wafer at a time with the same coordinates as the Wafer page.
+Choose the wafer in the card heading.
 On a bin pareto, **All** and **Fails** in the chart's header show every bin or leave the pass bins out, so the fails stand out.
 It changes only that chart: no data is filtered, and percentages stay of all parts.
-In the Workspace layout the main chart is the largest, a strip above adds charts, and ready-made dashboards are one click away (see [The window](02-layout.md#workspace-and-classic)).
+In the Workspace layout the main chart is the largest, a strip above adds charts, and **Add** makes more dashboards (see [The window](02-layout.md#workspace-and-classic)).
 Widgets sit on a 24-column snap grid at 760 px and wider, and stack into 1 column under 760 px without changing the saved layout.
 Drag any widget by its header grip to move it, or drag its bottom-right corner handle to resize it down to its kind's minimum size.
 Small widgets show a simpler chart without axis titles, legend or plot toolbar, and wrap key numbers across rows.
@@ -88,23 +115,61 @@ Choose **Add now** to use the defaults, or **Configure & add** to set the title,
 In the gallery, press **/** for search, use the arrow keys to move between tiles, press **Enter** to configure, **Ctrl**+**Enter** to add, or **Escape** to close.
 Use **Reset to automatic** to drop your saved layout.
 The dashboard holds up to 24 widgets, including hidden widgets, notes, and section headers.
-Each widget has a header with a grip and a **More** menu, with a type picker and chart controls where applicable.
+Each widget has a header with a grip and a **More** menu.
+Chart cards with choices read like a sentence in their header, such as **Yield First and final Line by Start date, compare by Program** or **Hard bins Pareto Bar**.
+Select any underlined word in the sentence to open its picker, use the arrow keys, **Home**, **End** or typing to choose an option, press **Enter** to apply, or press **Escape** to close and return focus.
+Each picker shows how many values a field has, greys out choices that cannot be used with a short reason, adds a search box for long lists, and offers **Apply to all cards** to update every compatible card in one undo step.
+Use **+** at the end of the sentence to add options that fit the card, such as **Compare by**, **Total parts**, **Rejects by bin**, **Overlay tests** or **Swap X and Y**, and **×** beside an added word to remove it.
+In a narrow card, secondary words collapse into a **+N** menu and the gear and expand buttons move under **More**.
+A custom title you type appears as a small line above the sentence; PNG exports, reports, printing and screen readers use the plain-text caption of the sentence.
+Drag a card by its grip or empty header space; clicking a word never starts a drag.
 From **More** you can select **Open full page** to jump to that view's dedicated page (carrying any active dashboard slice to the app-wide part filter), **Minimise** (or **Restore**) to collapse the widget to its title strip while keeping its saved height, **Hide** to move it out of the grid, or **Remove** to delete it with an **Undo** toast.
 Hidden widgets appear in the **Hidden (N)** button in the bar, where you can restore any widget or show all hidden widgets.
-A chart's type picker switches to an available figure, and chart settings control its axis range and appearance.
-In a histogram, box plot, trend, CDF or probability plot, open the test picker in the header to search by test number or name.
+Select the first word of a chart sentence to switch to another available figure, and use the gear button for chart settings such as 2D/3D, count/percent and axis range.
+**Simulated test** shows a delta, a match, a formula or new limits from [Simulate](#simulate).
+In a histogram, box plot, trend, CDF or probability plot, select the test name in the sentence to search by test number or name.
 Use **Failing**, **Low Cpk** or **Same units** to narrow the results.
 Add a test chart directly from the gallery to start on the focused test, the top failing test if there is no focus, or the first test if there are no failures.
-The header's **Compare by** menu splits test charts, hard and soft bin paretos, yield by site, wafer, file or lot, and yield and bin trends.
-It offers **All parts** and fields that vary among the parts shown, including Run type, Environment, Step, Step name, Program, Tester, SDR equipment and trace fields.
-Run type follows the Summary run settings and overrides.
+Add **Yield** or **Bins** and select the axis word in the sentence to change the horizontal axis.
+Choose lot, site, wafer, file, start date, step, program, tester, loadboard or part order.
+When grouping by start date, the same picker offers **Start date** (each run), **Day**, **Week** (starting Monday), **Month** and **Quarter**, pooling counts across runs in each period.
+Runs without a start time appear under **Unknown** at the end.
+The menu keeps your current choice and offers other axes that vary in the selected data.
+Select the style word to switch between **Bar**, **Line** and, for **Bins** over an axis, stacked **Area**.
+Start date and part order start as lines, and the other views start as bars.
+Start date places each run in time order.
+For final yield, a retest group counts under its first run (and that first run's period), even if another tester ran the retest.
+Click a file, start date, period or tester on a first or final yield chart to select the complete set of files behind that point.
+Lines by lot, step, program, tester or loadboard follow the earliest start in each group.
+Click a bar or point to select its category where a slicer is available.
+Changes are saved with the dashboard and support **Undo**.
+
+On **Yield**, choose **Every run** to count every part record in the selection.
+**First pass**, **Final** and **First and final** use the same runs and exclusions as the number cards.
+A missing first pass leaves a gap.
+If a retest cannot be assigned to the original site or wafer, or the loadboard varies by site within a run, grouping by that field shows **First pass !** with the reason in its tooltip.
+On **Yield** by any axis other than part order, use **+** to add **Total parts** (counting each part once by its first run) or **Rejects by bin** (the five largest failing hard bins and Other as stacked % of total parts, equal to 100 % minus yield).
+Select the added bar word to place the bars **Behind** the lines or in a strip **Below** the plot, or to split **Total parts** by another field.
+Comparison panels share a single strip below the plots so the total appears once per category.
+Quick switches appear beside the heading when they fit.
+Use the sliders button, **⋯** then **Quick controls**, or press **Q** with the card focused to reach all switches.
+Hovering a category on a combo chart shows the yield, parts or rejects, and the up-to-three bins that changed most against the previous category.
+Hovering a legend entry or stack segment dims the other series without redrawing the chart.
+On **Bins**, choose **Hard bins** or **Soft bins** and select **Pareto** for ranked counts.
+With a grouping axis, stacked bars, lines or areas show each of the five largest bins as a percentage of all parts in each group.
+
+Use **Compare by** in the sentence (or **+** to add it) to split test charts, **Yield** and **Bins**.
+Its picker offers **Overlay**, **Panels** (small multiples with shared axes, at most six, the rest pooled as Other) and, on **Yield** and **Bins**, **Difference from** a chosen baseline group (or the largest group) in percentage points.
+Overlaid histograms draw as step outlines so overlapping groups stay readable, and when comparing **First and final** yield by a group, each group uses one colour with first pass solid and final dashed.
+It offers fields that vary among the parts shown, including Run type, Environment, Step, Step name, Program, Tester, SDR equipment and trace fields.
+Run type follows the Summary run settings and overrides, and a continuation counts with the run it continues: the first run or the retest before it.
 Test charts use finite readings, and Test scatter uses paired readings.
 A saved field with a single remaining value stays selected and is labelled **(one value)**.
 On bin paretos and yield bars, each group gets a bar for the same bin or category, and the category itself is omitted from the menu.
 Bin percentages use each group's part count, and a bar click selects its bin or category across all groups.
 Yield trends compare lines at the same part-order windows, or at the same percentage through each file when several files are open.
-With a Compare by field, a hard or soft bin trend shows one line per group for the most common bin in the current slice, named in its chart title.
-Hard and soft bin trends need a single file.
+With a Compare by field and a single file, a hard or soft bin trend shows one line per group for the most common bin in the current slice, named in its chart title.
+With multiple files, **Part order** shows bin shares in windows within each file.
 Turn on **Overlay** in a histogram, box plot or trend and pick two to six tests for one series per test on a shared scale.
 The picker starts with **Same units** on, and overlays of tests with different units show a note below the chart title.
 Compare by is disabled during an overlay, and chart selections filter the overlay to the selected parts.
@@ -119,8 +184,8 @@ Both widgets follow the Auto slicer and **Filter by**.
 Selections from other dashboard charts filter these widgets when interactions are set to Highlight or Filter.
 Right-click a point on a trend, probability plot or Test scatter and choose **Mark this part** to show it with a cross wherever it appears in dashboard charts.
 Right-click the cross to unmark it.
-The hard- and soft-bin Pareto widgets switch to a **Bin table** in the same slot, and the test Pareto switches to **Top failing tests**.
-The **Hard bin pareto**, **Soft bin pareto** and **Test pareto** show their top 15 entries as horizontal bars, the largest at the top.
+**Bins** switches to a **Bin table** in the same slot, and the test Pareto switches to **Top failing tests**.
+The **Pareto** view in **Bins** and the **Test pareto** show their top 15 entries as horizontal bars, the largest at the top.
 Their chart settings offer **Show** (**Top 15** or **All**; the Test pareto lists up to 100 tests) and **Direction** (**Horizontal** or **Vertical**), kept for each chart.
 The **Bin table** starts with the pass bin and lists failing bins by part count, with a bar for each bin's share of the selected parts.
 Click a bin row to slice by it, or use **Ctrl**/**Cmd**+click to toggle it alongside other bins.
@@ -336,7 +401,7 @@ Bin and Dashboard remember the switch separately, and changing the dataset or ba
 Open **Bins** on the hard or soft bin chart to show or hide those bins, with **All**, **None**, and **Hide pass bins**.
 **Bins as** switches between counts and percentages for that chart.
 The bin tables keep every bin.
-The Dashboard can add the stacked bin map as a widget; it is not on the Dashboard by default.
+The Dashboard offers a separate hard-bin map with a wafer picker.
 
 ### Bin, compare files
 
@@ -357,7 +422,8 @@ The part filter of the side panel applies to every entry.
 
 ### Test
 
-**This file** shows the open file's parts, **Compare (N)** shows the files or groups you compare, and **What-if limits** estimates the effect of changing one or more tests.
+**This file** shows the open file's parts, and **Compare (N)** shows the files or groups you compare.
+To try new limits, use [Simulate](#simulate).
 Switching sides carries over the selected test using Compare's **Match tests by** setting, which defaults to number and name.
 If the other side has no matching test, it shows a short note.
 This file asks you to pick a test, and Compare opens its usual fallback test.
@@ -373,6 +439,7 @@ The old addresses `#explorer`, `#multichart` and `#compare` open the matching ta
 Choose **Calculated test** beside Tests, enter a name and a formula, then check the preview and choose **Add test**.
 Open the same control to edit or remove one of up to 16 definitions in the window.
 Saved sessions keep the definitions.
+A part filter may name a calculated test on the Test pages, **Compare**, **Correlation**, **Simulate**, **Pins** and **Instruments**.
 Each file needs the exact recorded keys used in the original file.
 Open the form to see missing keys, counts and warnings for the current file.
 
@@ -475,10 +542,12 @@ A part with neither stays marked in its own file only.
 A part that has both shows both on its card in Statistics, and a file that has only one of them still finds it.
 Marking the same part again from another file keeps one mark and adds the ID that file has.
 
-Statistics counts the marked parts on the chart, and the side panel lists them.
-In the side panel, **Find in files** lists the open files the parts are in and opens one, **Undo** takes back the last change, and **Clear all** unmarks every part.
+Statistics counts the marked parts on the chart.
+**Marked parts** lists them in **Pages** in Workspace or the side panel in Classic.
+**Find in files** lists the open files the parts are in and opens one.
+**Undo** takes back the last change and **Clear all** unmarks every part.
 Right-click a cross to unmark that part, copy its ID or find it in the other files.
-The crosses are labelled by one ID, the first in Settings order, or the one picked with **Name by** in the side panel's Marked parts.
+The crosses use the first ID in Settings order or the one you pick with **Name by** in Marked parts.
 Right-click a point or a cross for **Show this part in**: Compare, Part Trace or Part Trail open with the part marked; Part Trace looks it up, Part Trail opens at its touchdown.
 Marks last until the app closes.
 
@@ -548,105 +617,6 @@ Files or groups of files side by side, laid out like Test (This file): every tes
 The filters of the side panel and Filter by apply to every entry alike; an entry has no filter of its own.
 Ranking marker tests, group against the rest and drift are on [Marker Search](#marker-search).
 
-### Test, what-if limits
-
-Open **Test > What-if limits** to try limits without changing the file, its results or any other page.
-
-Choose **Dynamic PAT** in **Mode**, then **Run dynamic PAT** to check every numeric test independently of your editable proposals.
-Split by wafer (default), lot or site, or use **None** to fit all selected parts together.
-The current filter and population apply, with each selected part record counted once, including any retained retests.
-Each group uses finite readings from passing parts, with limits at the median ± K × 1.4826 × median absolute deviation (K defaults to 6).
-The limits shown never go beyond the widest logged limits of the group's passing parts, and each part also keeps its own logged limits when they vary.
-The filter and population decide which parts set the limits, are judged and count in the yield, so with good parts only **Yield now** is always 100%.
-Groups with fewer than the minimum readings (default 100), at most eight distinct values, zero spread, missing group identity or incompatible limits are skipped.
-Tests with conflicting units are skipped.
-Avoid small groups and coarse tests, and check for real wafer shifts that the specification already allows.
-
-**Tail gap** is off by default.
-Beyond either quartile, a gap toward the centre strictly greater than 1, 2 or 3 interquartile ranges flags that reading and all readings farther out on that side.
-Flags alone never change limits or yield.
-Yield uses all selected records as its denominator and subtracts each newly rejected pass once across tests.
-Unjudged passes retain their recorded outcome and are counted separately.
-These parts passed the program; whether they are bad is not known.
-
-Select a test to inspect its groups, then select a flagged part to mark it.
-The parts list shows the first rejecting test and first detached reading in test order.
-The CSV buttons and HTML report include all results for the run, regardless of table search or the selected test.
-For scripts, use `stdf-cypher ops run limits_dpat lot.stdf -s split=wafer -s minimum=100 -s k=6 -s tail=0`.
-
-Return to **Edit and suggest** to change static limits.
-The part filter and **Filter by** apply together.
-Every pass through the tester counts separately unless you pick the first or last test of each part.
-
-Edit **New low** or **New high** in the test list, or the two fields above the chart, and press Enter or leave the field.
-The page opens on the test most parts fail.
-Escape restores the applied value, blank keeps the logged side and `none` removes it.
-Equal readings are inside, with limits rounded to the same precision as the readings.
-For varying limits an edited side applies to every part and the untouched side follows each part.
-Cp and Cpk use the limits shared by the selected readings.
-If the logged or proposed limits vary, the corresponding capability values are blank.
-MultiPin pins are separate tests and functional tests have no editable limits.
-If selected readings have different units, suggestions skip the test and manual changes are refused.
-When you change the filter, a proposal applies only to the same test key and units.
-**Alone** shows the yield change in percentage points if only that test changed.
-**Lost only here** counts good parts that would stay good if you switched off just this change.
-When several changes lose the same part, the first new failure in test order gets the first-failure count and none gets an exclusive loss.
-
-In **Suggest limits**, leave **Round outward by** blank for automatic rounding or enter a positive step in each test's units.
-For example, a step of 0.05 rounds a proposed low of 1.23 down to 1.20 and a high of 1.87 up to 1.90.
-The same step applies to every selected test, so check the units before applying it across tests.
-
-1. In **Suggest limits**, choose **Static PAT** and **All tests**, then **Apply**.
-   PAT uses the median ± N × robust sigma of selected good parts (N defaults to 6 and robust sigma is 1.4826 × the median absolute deviation from the median).
-   It rounds outward, adds missing limits and keeps any tighter logged side across the whole dataset, including parts outside the filter.
-   Applying PAT replaces earlier proposals for the requested tests, clearing those it skips.
-   One **Undo** restores all of them.
-   Tests with no tighter proposal count as **logged limits are tighter**.
-2. Edit limits or clear **Use** beside the chart or in the table to keep a proposal out of the calculation without losing its values.
-   **Use none** and **Use all** affect only changes in the rows shown.
-3. Read **Yield loss** by file, lot, wafer or site and choose **Save limits** to write the changes to CSV.
-   Multiple source files default to file groups, a single file to no grouping.
-   Wafer groups distinguish lots as in Summary.
-   The first 2,000 groups appear in selection order, with a total over all groups.
-   Select a group to narrow the listed changes together with the outcome filter, and click its chip to clear it.
-
-| Outcome | What it means |
-|---|---|
-| Lost | A passing part falls outside a new limit. |
-| Recovered | Every recorded failure clears and all expected results are present. |
-| Unproven | Every recorded failure clears but expected results are missing. |
-| No change | All other parts, including those without a verdict or with a fail verdict and no recorded failing test. |
-
-A failure clears only if a reading outside its logged limits comes inside.
-A tester flag inside the logged limits remains a failure.
-Testing may have stopped at the first failure, so a cleared part cannot be assumed to pass the missing tests.
-Expected tests have results on at least 95% of passing parts in the same source file before filtering, or on any part if none passed.
-A result needs a finite reading or an executed test with a known verdict.
-Yield divides good parts by all selected parts.
-The lower end excludes unproven parts and the upper end includes them.
-Click an outcome to filter the first 2,000 changes, then click a part to mark it and open Part Trace.
-**Estimated bin changes** lists the hard (H) and soft (S) bins whose count changes.
-They use the most common bins for the first failing test, or for good parts on recovery.
-The bins and Pareto use the recorded first failure if it still fails, otherwise the first failure in test order.
-Missing evidence gives **No bin known** and unproven parts keep their bins.
-
-Select a test to see readings inside both sets of limits, newly outside, newly inside and outside both.
-Right-click the histogram to set a side at that point.
-For other rules, use **Suggest limits** for this test, the filtered list, changed tests or all tests, using good parts or all selected parts.
-Choose median ± 6 robust sigma, mean ± 6 sigma, target Cpk (mean ± 3 × target × sigma, default 1.33), percentiles (default 0.1 and 99.9), or move both sides by a percentage of the range (default 5%, negative tightens).
-Suggestions round outward using four significant digits of sigma or range.
-Cpk in the list covers all selected parts, so limits suggested from good parts can show a little less than the target.
-Except for PAT, only logged sides are filled unless you choose a single unlimited test.
-Skipped counts explain missing limits, functional tests, fewer than 20 readings or zero sigma.
-Moving both sides by a percentage needs both limits but no readings.
-
-**Undo** keeps 20 steps, including resets and a whole import.
-Edits follow matching test keys and units in this window until it closes.
-**Save limits** writes a CSV of changes with columns `test,name,units,low,high,new low,new high,use`.
-The last column is `yes` or `no`, with older seven-column files treated as all `yes`.
-**Load limits** matches by key, then number and name, and lists unused rows including units mismatches.
-The same blank and `none` rules apply to the new columns.
-
 ### Site
 
 In a single file, the yield, bad-part rate and bin cells can show a sparkline for their metric where the site has results.
@@ -676,7 +646,7 @@ The part filter changes the values shown while keeping the layout and recorded s
 In a custom layout, only omitted sites that actually recorded parts are appended below the layout.
 **Layout** changes the rows, columns and site in each place for the open dataset.
 Leave a place blank for no site, click **Apply** to redraw or **Reset** to restore the automatic layout.
-The next file starts from its own sites.
+The app keeps one layout per set of sites for the Site page and Dashboard, including after reopening files.
 Use the minus button on **Layout** to hide its editor, or on **Values** to hide the values table.
 Click the remaining title or strip to reopen it.
 Both panels can dock left, right or at the bottom and resize from the edge.
@@ -748,6 +718,121 @@ If the coordinates are too spread out to draw, the table is still available.
 **Visible rows CSV** saves the selected category and **Full HTML report** includes all positions, alignment, populations and exclusions.
 **Exit comparison** returns to the gallery or single wafer.
 
+### Pins
+
+Experimental.
+Shows which pins have the most rejected parts, from the pin records of the STDF file.
+Each tile gives the share of tested parts that failed a test of that pin, and the number of rejects.
+A part counts once per pin, however many of the pin's tests it failed.
+A pin with no executed test is hatched and has no value.
+Pins without rejects fold into one line at the end.
+
+Click a pin to see its tests first in the table and one bar per site with its channel.
+Click a test to light up its pins, also when the test never fails.
+Ctrl+click adds to the selection, and the figures and bars then cover everything selected.
+Click again, or press Escape, to clear.
+A channel opens **Instruments** with its group selected, and **Back** returns.
+If the figures cannot be read, the reason stands beside the selection with **Retry**.
+With the keyboard, use the arrow keys to move and Enter to select.
+
+**Pins** in the table shows how many pins a test has, and how the app knows them.
+**File** means the file records them, as multiple-result and functional records do, and **Name** means the test name holds the pin name as a whole word.
+**Signal** is a weaker link, used when neither of these gives a pin.
+It takes the resource ending off a pin name, such as `VBAT` for the pin `VBAT_AB_DGT` with the physical name `X.ab_dgt`, and finds the signal in the test name.
+The file does not say which resource such a test used, so a reject counts for every pin of the signal.
+With several files open, a test name is read with the pins of the test's own file; a file without pin records uses those of the others.
+When a functional test reports its failing pins, only those pins count the reject.
+To set the pins of a test yourself, choose **Pick pins…** in the row's menu; the table then shows **Picked**.
+Picked pins are saved with the settings for that test and program, and replace the other links until you choose **Remove picked pins**.
+
+### Instruments
+
+Experimental.
+Shows the rejects of each group of tester channels on each site, so a fault on one board or one site stands out from a bad pin.
+**Group by** offers what the file has: the resource (physical name), the channel group, the channel type or the pin group.
+The channel group is the part of the channel name before its last separator, such as 22 for `22.1`, or all but the last two digits when the names have the same number of digits, with or without letters after them.
+At least nine in ten names must follow the pattern, and a name that does not is a group of its own.
+The page starts with the resource, or with the channel group when that gives fewer groups or when most links are by **Signal**, since such a test counts for every resource of its pins.
+A choice that would say nothing is greyed with the reason.
+
+A cell counts the parts of that site rejected by any pin with a channel of the group there.
+**Total** counts them over all sites.
+When all pin records of a file name one site although parts ran on several, the records count for every site.
+Click a group or a cell to see its pins and tests, and click one of the pins to open it on **Pins**.
+
+## Diagnose
+
+### Drift
+
+Shows whether the readings move from the first parts of a run to the last ones, or between two files.
+Every test at every site is ranked by its drift; the chart shows the chosen one.
+
+Drift is the change of the mean in percent: `100 × ABS(mean2 - mean1) / (USL - LSL)`, or divided by the absolute mean of the first group when **Drift in percent** says **of the first value**.
+With a mean of zero, or without both limits, the drift stays empty and the comment gives the reason.
+A drift above **Threshold %** (5 at first) is red, and so is a Cpk below **Least Cpk** (from the Cpk warning rule).
+
+The chart has three views: **Over the run** shades the two groups of one site and draws their means and the limits, **All sites** lays the sites over each other, and the last one sets the two groups side by side as boxes.
+Click a test in the table to see its chart.
+
+**Report** saves the setup, the sites, every test and the charts of up to twelve tests above the threshold (at least the first three) as HTML, **Excel** the same as a workbook, and **Excel, every test** one row for each test and site with its statistics.
+Reports, **From a page**, makes the same reports from the setup of this page.
+The part filter applies; **Good parts only** does not, since the yield needs every part.
+
+### Drift, one file
+
+For one file of the same units tested over and over: the first good parts of each site against its last good ones.
+**Parts at each end** is 25 at first.
+**More** holds what decides which parts count:
+
+| Setting | At first | |
+|---|---|---|
+| Compared parts | First and last good parts | Or the first and last as they are, which must all pass. |
+| Leave out first | 0 | Parts at the start of each site. |
+| Most parts, Most minutes | 1,000 and 90 | Where the run ends; 0 for no end. |
+| Least yield % | from the yield warning rule | A site below it is not compared. |
+| Trim | No trim | Leaves failing parts out for every site at once, at the ends or anywhere, until the sites reach the yield. |
+| Trim at most % | 20 | A site that needs more is not compared. |
+
+**Sites** lists what was compared at each site, and why a site was not.
+**Save compared parts** writes a new STDF from the first compared part of each site to its last, without the trimmed ones.
+
+### Drift, two files
+
+For the same units on an old and a new test program: as many good parts of each site from both files, the first or the last ones.
+Tests pair by number and name, else by number and pin when that is unique.
+Readings of the new file are shown in the units of the old one.
+The detailed workbook also has the signed sigma change, `100 × (SD new - SD old)` divided by the limit range or the old sigma.
+Rename a file to change its name in the reports.
+
+### Drift, baseline
+
+- **Golden lot baseline**: **Save as baseline** writes a versioned, checksummed JSON summary of an approved lot (aggregate test statistics, bins, yield, metadata, tolerances, filter and population; never part values or part IDs). **Use a baseline** checks a later lot against that file without reopening the old STDF, converting compatible SI units (such as mV and V), warning when product, program, step or temperature differ, refusing damaged or newer-version files, and exporting CSV or HTML reports with the baseline identity.
+
+  Golden converts compatible readings within each lot before calculating statistics and marks incompatible units as not comparable.
+  For part IDs, part text or marked sets, the summary and report show the count and a filter digest.
+  Keep the selection separately to reproduce it.
+- **Lot history**: tracks yield (final or first pass), a chosen hard bin share, or a test's Cpk or mean over time by product and step when **Lot history** is turned on in Settings.
+  Currently open lots are marked on the chart, and usual-range limits (I-MR: mean +/- 3 sigma) are drawn once at least 5 lots are in the series.
+  Baselines over 16 MiB are refused before writing.
+
+### Revision Comparison
+
+Choose a reference and a candidate.
+Each side can be a file, a saved lot result or a file group with one program and revision.
+Groups use the default lot rules, so select a saved result for custom run assignments.
+Use **Swap** to reverse the comparison.
+
+**Changes** compares recorded identities, units and limits across the complete files.
+A test seen on one side may have been skipped on the other.
+Use **Unresolved** to review possible renames or renumbering and pair or reject tests.
+Decisions last for this comparison and can be undone.
+Choose **All tests** to inspect an unchanged test or select a row to see its source limits and available distributions.
+
+**Impact** applies the part filter to measured results and shows yield differences in percentage points.
+Check population warnings before interpreting changes in coverage, test time or capability.
+**Bins** compares hard and soft bin definitions and counts, with percentages taken over complete binned parts (excluding partial records and, for soft bins, missing soft bins).
+CSV exports the visible rows and HTML includes the complete comparison and mapping decisions.
+
 ### Part Trail
 
 Every part in the order it was tested: a column for each touchdown and a row for each site.
@@ -805,8 +890,10 @@ The same physical parts across files, as charts, a parts table and an XLSX workb
 - The workbook export beside the search of Parts writes the part trace report below.
 - A filter under each column of Parts narrows the table: text for the IDs, the outcome, and for each run pass, fail, not tested or one hard bin: only the rejects of R2, say.
 - **Show** lists the parts that failed in a run or all parts, and, while a part is marked, only the marked parts.
-- Right-click a part, or a point of the trajectory chart, for **Mark this part**: it is crossed on every chart of every page, in every file it is in, listed in the side panel's Marked parts, and highlighted in the table. A marked part's menu has **Unmark**; a part's card has **Mark** too.
-  A cross's hover gives the part's site in that file, and a marked part's hint (side panel, Test) the site and file it was marked in.
+- Right-click a part or a point on the trajectory chart and choose **Mark this part**.
+  A cross marks it on charts in every file it belongs to and the table highlights it.
+  Use **Unmark** on its menu to remove the mark.
+  Hover over a cross for the site in that file, or over its entry in **Marked parts** for the original site and file.
   Closing a file, or Close all, unmarks the parts no open file still holds; a part still in another open file stays marked there.
 - The same menu has **Show this part in** Test (This file or Compare) or Part Trail, on the followed test, with the part marked, and copies its failing tests.
 - **Where the fails went** (experimental, at the bottom) draws the parts that failed in at least one run as a flow from run to run. Click a box to list its parts in Parts above.
@@ -826,18 +913,18 @@ The workbook has an ID audit sheet and a Summary sheet.
 
 **Find a part**, on this page, looks one part up by any ID.
 
-## Investigate
+### Retest Recovery
 
-### Alarms
-
-Instrument alarms and the other records of a file (datalog text and generic data), each with the parts it belongs to: the part of the site it names, or every part being tested when it names no site ("all parts being tested (N)").
-A record written between parts has **No linked part**.
-**Alarms** shows the alarm records and **All records** every record; **Group by** counts them by alarm ID, instrument or pin, test, site, part or record, and a click on a group shows its records.
-An alarm belongs to a part, during a test, on a pin; a test shown as **≈** is inferred: the alarm was logged on a measurement or suite, and the test is its first.
-Click a record to see the records written around it and its part's results.
-Tick records and choose **Mark selected**, or **Mark shown** for the parts of every record found (at most 50 marked parts in all), to see them crossed on the charts; **Use as filter** keeps those parts on every page.
-Right-click a record to show its part on another page, and from a marked part's menu choose **Show this part in > Alarms** to see that part's records here.
-Yield shows how many alarms a file has, with **Open Alarms**.
+Follows parts through a chain of runs (R1, a retest of its rejects, and so on; R01, R02… with ten runs or more), matched by part text by default.
+Choose and reorder the runs.
+**Then link by** starts at part text and can use another ID or be turned off.
+**Start with** takes the rejects of run 1 by default, or all its parts, fails of the traced test or a custom filter.
+**Trace test(s)** can follow several tests.
+It shows per run how many parts were due, retested, recovered or failed, a Sankey of where run 1's fails went, a trajectory chart and a run-to-run scatter.
+The **ID audit** finds IDs shared by different parts and placeholder values.
+**Recovery by failing value** finds a hard-bad zone, which **Use as hard-bad range** sends to Bad Candidate.
+It starts with the first failing value, at most 10% recovery and at least 10 parts per zone.
+You can use each retest value and keep the observed range, widen it to the nearest recovered part or add a tolerance.
 
 ### Kill & Catch
 
@@ -981,51 +1068,724 @@ The part filter of the side panel applies to both runs.
 Both runs use the same chart cards as Test (This file), two per side (a histogram above a trend), so the screen holds four; each card's kind can be changed.
 Right-click a point on either trend to mark its part, or choose **Mark** beside an untraced candidate.
 
-### Revision Comparison
+### ID Check
 
-Choose a reference and a candidate under **Investigate**.
-Each side can be a file, a saved lot result or a file group with one program and revision.
-Groups use the default lot rules, so select a saved result for custom run assignments.
-Use **Swap** to reverse the comparison.
+The parts of one run that share an ID: two units with the same ID, or one unit tested twice without a retest flag.
+The list shows every open run with its status, and a click on a run lists its repeated IDs with the part, site, touchdown, bins and result of each.
 
-**Changes** compares recorded identities, units and limits across the complete files.
-A test seen on one side may have been skipped on the other.
-Use **Unresolved** to review possible renames or renumbering and pair or reject tests.
-Decisions last for this comparison and can be undone.
-Choose **All tests** to inspect an unchanged test or select a row to see its source limits and available distributions.
+- **Repeated**: at least one ID is on two or more parts of the run.
+- **Looped** means at least five different IDs repeat and at least half of all IDs repeat, rarely in the same touchdown.
+  These runs give no warning.
+- **Clean**: every ID is on one part.
+- **No ID**: no part has one of the IDs set in Settings, Part identification.
 
-**Impact** applies the part filter to measured results and shows yield differences in percentage points.
-Check population warnings before interpreting changes in coverage, test time or capability.
-**Bins** compares hard and soft bin definitions and counts, with percentages taken over complete binned parts (excluding partial records and, for soft bins, missing soft bins).
-CSV exports the visible rows and HTML includes the complete comparison and mapping decisions.
+**Same touchdown** marks an ID on two sites at once: that cannot be one unit, so the reading or the programmed ID is wrong.
+Touchdowns are estimated from the order of the parts in the file.
+A part the tester flagged as a retest (PART_FLG) replaces its earlier test on purpose, so it is counted under **Retests** and not as a repeat.
+**ID** picks the ID to check by; **Auto** takes the first ID of Settings that at least half of the parts have.
+A combined ID kept in one test can round to the same number as another ID.
+At 16,777,216 and above, the check leaves out repeats that another ID tells apart.
+**Mark** crosses the parts on every chart (at most 50 marks), and **Copy IDs** copies the repeated IDs.
+Each file is also checked after it opens: a file with repeated IDs, and its lot, get an **ID** badge in Files, and the status bar shows the count, which opens this page.
 
-### Drift Report
+### Alarms
 
-Mean drift of every test on every site is exported as XLSX.
-**Drift basis** defaults to **Limit range** (`100 × ABS(mean2 - mean1) / (USL - LSL)`).
-Choose **Reference value** to divide mean drift by the absolute first or old mean.
-Loop Compare also reports signed sigma drift as `100 × (SD new - SD old)` divided by the selected limit range or the old sample standard deviation.
-With a zero reference mean or standard deviation, the corresponding drift is blank and the workbook gives the reason.
-Drift above the threshold (5% by default) is red and Cpk below the minimum (from the Cpk warning rule, 1.33 by default) is yellow.
+Instrument alarms and the other records of a file (datalog text and generic data), each with the parts it belongs to: the part of the site it names, or every part being tested when it names no site ("all parts being tested (N)").
+A record written between parts has **No linked part**.
+**Alarms** shows the alarm records and **All records** every record; **Group by** counts them by alarm ID, instrument or pin, test, site, part or record, and a click on a group shows its records.
+An alarm belongs to a part, during a test, on a pin; a test shown as **≈** is inferred: the alarm was logged on a measurement or suite, and the test is its first.
+Click a record to see the records written around it and its part's results.
+Tick records and choose **Mark selected**, or **Mark shown** for the parts of every record found (at most 50 marked parts in all), to see them crossed on the charts; **Use as filter** keeps those parts on every page.
+Right-click a record to show its part on another page, and from a marked part's menu choose **Show this part in > Alarms** to see that part's records here.
+Yield shows how many alarms a file has, with **Open Alarms**.
 
-- **Endurance check** (one looped file): **Runs at each end** sets how many first and last loops to compare at each site. *Clean* skips failing loops; *Raw* takes them as they are. **Auto trim** leaves out loops at the ends (or also between) until the sites reach the yield threshold. **Save trimmed STDF** writes the compared loops as a new file.
-- **Loop compare** (two files, old and new test program): set **Good loops per site** to compare that many first or last good loops from each file. Tests pair by number and name, else by number and pin.
-- **Golden lot baseline** (collapsed by default): **Save as baseline** writes a versioned, checksummed JSON summary of an approved lot (aggregate test statistics, bins, yield, metadata, tolerances, filter and population; never part values or part IDs). **Use a baseline** checks a later lot against that file without reopening the old STDF, converting compatible SI units (such as mV and V), warning when product, program, step or temperature differ, refusing damaged or newer-version files, and exporting CSV or HTML reports with the baseline identity.
+### Failure Investigation
 
-  Golden converts compatible readings within each lot before calculating statistics and marks incompatible units as not comparable.
-  For part IDs, part text or marked sets, the summary and report show the count and a filter digest.
-  Keep the selection separately to reproduce it.
-- **Lot history** (collapsed by default): tracks yield (final or first pass), a chosen hard bin share, or a test's Cpk or mean over time by product and step when **Lot history** is turned on in Settings.
-  Currently open lots are marked on the chart, and usual-range limits (I-MR: mean +/- 3 sigma) are drawn once at least 5 lots are in the series.
-  Baselines over 16 MiB are refused before writing.
+#### Quick leads
 
-Both modes default to 25 compared loops and skip 0 loops at the start.
-Endurance starts with **Clean**, auto trim off, a window of 1,000 loops or 90 minutes, and a trim cap of 20%.
-Its yield threshold starts with the yield warning rule (95% by default).
-Loop compare starts with the first good loops and lets you name the files for the report.
-**Check sites** previews the result before saving.
+Open **Quick leads** to compare parts without setting up a case.
+It starts with the open raw files, the current part filter and bad versus good parts.
+Choose files, a hard bin, a soft bin or a failed test number (all pins), or enter your own group filters and press **Rank leads**.
+Use a lot result on its own, without its source files.
+Clear the part filter if it leaves only good parts.
 
-The part filter applies; the population does not, because the yield check needs every loop.
+The last attempt wins before filtering, using wafer and X/Y or, failing that, part text.
+Rows without either identity stay separate.
+Runs follow file start time, run name and original row order.
+Distinct first runs keep same-named wafers separate, while a declared retest can replace a matching part in the same lot.
+The failing group wins ties between filters.
+Earlier attempts, cut-off records, filtered rows, missing verdicts and parts outside both groups make up **Neither**.
+Ranking needs 5 failing and 20 reference parts.
+
+Each row compares the failing share for one value with the share among other known values.
+Run order uses up to 20 equal slices of the compared parts.
+Test rows compare each outer 5% of the pooled readings with the rest, keeping ties together.
+Only recorded readings or known functional verdicts enter that comparison.
+Missing readings can reflect stop-on-fail.
+AUC is the chance a failing reading exceeds a reference reading, giving half credit for ties.
+An AUC near 0.5 can still go with extra failures in both tails.
+
+**Strong** lists increased shares by the lower end of their 95% Newcombe-Wilson interval in percentage points.
+Intervals describe individual comparisons.
+The adjusted p value uses Benjamini-Hochberg across all one-sided Fisher comparisons, including both test directions.
+**Weak** keeps increases with adjusted p above 0.05, a lower bound at or below zero, or fewer than 5 failing or 10 reference observations.
+Tests used by the filters, failures sharing the chosen hard or soft bins and the first failing test appear apart from the ranking.
+**Joined leads** compares strong leads sharing at least 80% of the smaller set of failing parts.
+Within-group notes describe the observed direction only when every level allows a comparison.
+These are leads to check, not proof.
+
+Select a lead for a page of supporting parts from both groups.
+**Set part filter** uses all supporting source rows, including other pages, and opens the current page of parts' first dataset.
+**Open Site**, **Open Wafer** or **Open Test** takes you to that dataset for inspection.
+The **CSV** and **HTML report** beside the counts include all results, group definitions, files, exclusions, method and overlap notes.
+If the scan exceeds 200 million part/test pairs or the overlap checks are too large, choose fewer files.
+
+#### Case steps
+
+One case for a failure that spans lots: issue lots, clean lots, files to screen, the failing test, the part identity and the loadboard test.
+Set the issue lot's first run, the retest on which good parts failed and any retests of those rejects.
+**Good parts are** starts at `pass`.
+The recovery window starts at the lot with the most hard-bad parts and uses its observed range.
+You can choose a lot, widen its range to the nearest recovered part or add a tolerance.
+**Save** keeps the case in app settings, and **Save as…** writes it as a file where you choose.
+**Load** can reopen its files from a saved case or a case file path.
+Five steps reuse it: the retest and recovery window, bad candidates, commonality across lots, a signature learned from the first issue lot, and a screen of the other files.
+
+### Correlation
+
+- **Unit correlation**: the same parts on two testers, paired by their IDs. Tests with different units are named and skipped without conversion. Eligible tests are CORRELATED, OFFSET or UNCORRELATED, with a bin-agreement matrix.
+  Pick an ID for each file; the starting thresholds are r of 0.9 and offset of 5% of the limit range.
+- **Test-to-test**: a Pearson or Spearman matrix with the strongest pairs.
+  It starts with Pearson, up to 60 tests and a minimum absolute r of 0.7; you can supply a test list.
+  Any scatter of two tests also offers **Parts ellipse** (off, 90%, 95% or 99%) in its chart options under **Statistics**, drawing a bivariate normal region expected to hold that share of parts (one per group in its colour) from all shown pairs when at least 10 non-singular pairs are present.
+- Choose **Functional failure matrix** under **Analysis** for the current dataset and part filter.
+  The initial selection takes up to 30 functional tests by failure count.
+  Choose up to 100 and set the minimum number of complete rows with both verdicts known.
+  A recorded failure wins over a repeated pass.
+  The conditional percentage uses rows where A failed and B had a verdict.
+  Phi measures association from −1 to 1 and is unavailable for a constant outcome.
+  A dash means unavailable or below the minimum, and zero is an observed value.
+  Select a cell to inspect parts, swap direction, check missing verdicts or mark a part.
+  Vector names come from recorded failures and may be absent.
+  Expand **Failure coverage** to rank tests by sole failures across the applied selection, even when the minimum jointly tested hides all pairs.
+  A failure is **sole** if every other selected test passed, **shared** if another failed, and **unresolved** if no other failure was recorded and at least one verdict is missing.
+  The three counts add up to the test's failures.
+  Stop-on-fail can hide later outcomes, so zero sole failures cannot establish that a test is safe to remove.
+  Select a nonzero count to see matching parts, mark a part or download the current page.
+  **Coverage CSV** exports all selected tests and their counts, and the HTML report includes both coverage and pairs.
+  Expand **Test redundancy & skip replay** (collapsed by default) to inspect parametric and functional tests together for unique, shared and unresolved catches, greedy covering sets, and skip replay with per-test time savings pre-filled from TSR `TEST_TIM` when the file carries it (typed values override the file).
+  Pins of one multi-pin record count as one test record (shown with its pin count), so pins never cover each other and skipping any pin skips the record.
+  A failing result on a good-binned part is not a catch; catches and replay outcomes count only bad parts, and every test is judged against all non-ambiguous tests in each file even when the table is narrowed by kind.
+  A test with zero unique catches, at least the minimum failing bad parts (default 5) and complete evidence is labelled caught nothing alone in these files, never safe to remove; stop-on-fail gaps are counted as not enough evidence in the same summary line.
+  Tick tests to replay skipping them on the same or separate check files (changing **Choose from** clears ticks until redundancy is run again); skipped keys missing from a check file are reported per file, and parts caught only by a same-name test under another number are counted as unknown.
+  Replay checks each source in a merged file separately and lists renumbered catches in the table and exports.
+  A renumbered test contributes no time saving unless you tick its own key.
+  Optionally enter per-test times in ms (one box per ticked test, or paste/load two-column text by test key or unique test number; window-only, since STDF stores no per-test time) to compute per-part time removed from what each replayed part actually executed, total and mean per part, share of recorded part test time over timed parts, lower-bound notices for untimed skipped tests, warnings when entered times exceed recorded part test time, and a parallel-site note when several sites are present.
+  Enter one time for a multi-pin record, shared by all pins.
+  A test that ran with an unknown verdict still contributes time, without changing which tests count as catches.
+  Separate the key and milliseconds with a tab, semicolon or comma and quote fields containing the separator.
+  Use a tab or semicolon for decimal commas.
+  Changing **Choose from** or **Check on** clears entered times.
+  Changing ticks keeps the times and clears the old replay.
+  Review escaped and unknown bad parts page by page, and export full matching parts (up to 10,000) with all warnings and entered times as CSV or HTML reports.
+  Stop-on-fail can hide joint outcomes.
+  Export all included pairs as CSV or HTML, or download the current page of parts.
+- **Target**: tests ranked by their correlation with fail or with another test.
+  It starts with Spearman and offers Pearson.
+
+### ANOVA
+
+One-way ANOVA (F, p, eta squared), Kruskal-Wallis and Brown-Forsythe/Levene for every test, against site, head, wafer, file, bin, X, Y, the loadboard or any test's value.
+P-values are corrected with Benjamini-Hochberg.
+**Factor** starts at site and **Min parts / group** at 5.
+Click a test for its group means and box plots.
+
+### Gage R&R
+
+It opens on the runs of the active lot.
+Choose up to 32 files in trial order, then **Run study** to separate measurement variation from part variation.
+The part filter applies first.
+Auto uses wafer and die coordinates when available in every file, otherwise part text.
+A lot result cannot be part of a study, as it repeats the readings of its runs.
+Choose a matching key explicitly for logged IDs or other identifiers.
+Each identity test must match by number and name in every file.
+Only use part ID if its numbers really identify the same parts across trials.
+Group by file, tester node, load board, site or custom label (equal labels combine files), up to 32 appraisers.
+One appraiser measures repeatability alone.
+
+By default a part must pass every trial.
+For each numeric test, keep the first r finite readings per part and appraiser, in file and test order.
+Choose r ≥ 2 to retain the most readings with at least two complete parts, breaking ties toward more trials.
+Fewer than ten parts or three trials triggers a warning.
+Functional tests, missing tests and incompatible units are skipped.
+Gage uses the limits shared by the retained readings.
+If they vary, the warning shows the nominal limits used for tolerance.
+These come from the first file unless it states a different unit, in which case they come from the first retained reading’s file.
+
+**ANOVA** fits crossed random effects with p parts and a appraisers.
+Repeatability variance EV² is the error mean square E.
+With interaction mean square I, interaction variance is (I − E)/r, appraiser variance is (MS appraiser − I)/(p × r) and part variance PV² is (MS part − I)/(a × r).
+Negative estimates become zero.
+When the interaction F test gives a probability above 0.25, combine its sum of squares and degrees of freedom with error, use that pooled mean square for E and I, and set interaction variance to zero.
+With one appraiser use E for I.
+Reproducibility AV² adds appraiser and interaction variances.
+
+**Average and range** uses EV = mean cell range / d2(r), AV² = max(0, (range of appraiser means / d2*(a))² − EV²/(p × r)) and PV = range of part means / d2*(p).
+For a normal sample with unit variance, d2 and d3 are the mean and standard deviation of its range, and d2* = √(d2² + d3²).
+The range chart upper control limit is mean range × (1 + 3 × d3(r)/d2(r)).
+
+GRR² = EV² + AV² and total variation TV² = GRR² + PV².
+Percentages use 100 × k × component / tolerance or 100 × component / TV.
+Set k to 6 (default), 5.15 or another positive value.
+Tolerance is high minus low, or twice the absolute distance from the mean to a lone limit.
+Without positive tolerance the grade uses total variation.
+By default GRR through 10% is acceptable, through 30% marginal and above that unacceptable.
+Change both bounds under **Result thresholds**.
+Distinct categories (NDC) = max(1, floor(1.41 × PV / GRR)), blank when GRR is zero.
+
+The worst test opens first; tests without a tolerance come after the others.
+Select a result count to filter the tests, or a test row to inspect its charts.
+The reading, range and box charts show up to 60 parts, spread evenly from the lowest mean to the highest, while the estimates use all retained parts.
+Crossing mean lines suggest interaction.
+Click a part marker to look it up in Part Trace.
+
+### Abnormal Part
+
+Five detectors combined into one score per part: robust z (median and MAD), static PAT limits, wafer nearest-neighbour residual, Mahalanobis distance and Isolation Forest.
+Each detector starts enabled; robust k, PAT k, NNR k and the forest cutoff start at 6, 6, 5 and 0.62.
+Turn on **passing parts only** to screen just the good parts, then click **Detect**.
+Each part lists its top contributing tests.
+Pick a wafer for the anomaly map when several are available, or click a flagged part for its results.
+The **Unit** column shows CWXY when the configured tests have results for the part, then ULT (part text) or another configured identity.
+It shows **No ID** when the row has no usable identity.
+The Part ID index is available separately through **Columns**.
+Use the table's **Columns** menu to show the individual identifiers.
+For Wafer, X and Y, **Coordinates** can use CWXY with STDF records as a fallback, or use the STDF records throughout.
+Choose a **Chart test** for its histogram, trend, box plot and probability plot by site.
+Tick one or more rows and click **Mark selected**, or click **Mark shown** to mark all rows matching the table search, up to the session's 50-part limit.
+The marks appear under **Marked parts** in Pages in Workspace or in the side panel in Classic.
+**Use as filter** immediately applies a part filter for the listed flagged parts.
+
+### Abnormal Test
+
+**Site score** shows the worst Site misalignment score against the first eligible head and site.
+**Repeated readings** lists unusually long runs of identical numeric readings at a head and site in one file.
+Missing readings and other sites do not interrupt a run.
+The minimum length is 5 and can be lowered to 3.
+The check skips values that are common in the file, constant tests and tests whose readings often repeat by nature, such as a wafer number or die position.
+Click a run to open the test.
+You can also add this table to a report.
+
+The tests where one part reads off from the other parts, or one site from the other sites, also in a file of a few parts.
+
+- **A part** is held against the other parts of its site, or of the whole file when its site has fewer parts than **Parts a site needs** (5 by default): its distance from their median, in their sigma.
+  Each part is left out of what it is measured against, so in a file of six parts the odd one does not hide itself.
+  **Part σ** is that distance made fair across file sizes: with few parts to go by it counts for less (a Student t prediction), and among many parts the largest by chance is not off (the chance is scaled by the number of parts of the test, also when each part is read against its own site, so more sites do not mean more flags).
+  Among many parts, the sigma is that of the bulk of them, so a few far parts (opens, shorts) do not widen it and hide themselves.
+  So 2.5 means about the same in a file of six as in one of thousands; plain parts flag a test about once in a hundred.
+- **A site** is held against the other sites: its median's shift from the median of the other sites' medians, in the sigma within a site; **Spread ×** shows when a site spreads more than the others.
+- A part is off past **Part off at, σ** (2.5 by default), a site past **Site off at, σ** (1.5), and both only when the gap is at least **Least gap, % of limits** (1%) of the limit range, so a tight test does not flag a wobble no one would see.
+  A test without both limits takes the gap as a % of its median, or of the spread of its values when the median is 0.
+
+**Within the limits only** (off by default) takes only the results inside the limits that apply to each part, so the page finds passing parts that read a bit off rather than the parts the tester already failed; left off, every result counts.
+**Defaults** restores the four thresholds and the limits-only choice.
+The tests list shows, for each test, the **Odd part ID** and **Its site**, and the **Odd site**; filter **Its site** with `=7` for the tests whose odd part is on site 7.
+It puts flagged tests first (**Flag**: PART, SITE or both) and shows only those at first; its filter under Flag shows them all.
+Click a test to open four chart cards by site with the same controls as Test (This file).
+The trend rings the parts furthest off, and right-clicking a point marks it across the app.
+
+### Match Part
+
+Finds the same physical parts in two files by part text, wafer and X/Y, or datalogged tests, and makes a `$name` part set in both.
+The key picker also offers PRR Part ID as a manually selected file index.
+If the file has no usable identity, pick one in **Settings > Part identification**.
+Pick each file, its ID and its filter separately.
+A repeated ID is a retest of one part, and its last test is paired.
+An ID that several dies of one file share, such as wafer, X and Y tests read without their offset tests, names no single part: those parts are left unpaired, and a note says how many.
+Such dies are told apart by the wafer, X and Y of their part records, so a file without them, such as most final test files, cannot be checked this way.
+Correlation, Bad Candidate, Failure Investigation and Kill & Catch leave them out too.
+From there: find marker tests, make matched and unmatched datasets, open Split with the groups filled in, the **dual view** (test X of file A against test Y of file B over the same units), and all results of one matched unit side by side.
+The dual view starts by colouring parts by A's pass or fail and lets you change the field and which file supplies it.
+
+### Marker Search
+
+Which tests set one population apart from another: file A against file B, or a group of parts against the rest of one file (optionally with drift against a second file of the same units).
+It starts in file mode if several datasets are open and group mode otherwise.
+Use separate filters for A and B, or enter the group and an optional reference filter in group mode.
+Tests match by number and name by default; you can match by number alone or name alone.
+**Marker candidates** ranks every test by several signals at once: separation, tails, PAT, ANOVA, drift, correlation break and a random forest. Tick the **Score methods** that count; the ranking follows at once without running again.
+Below it: box plots of the top tests, a volcano plot, bin deltas and the full two-way table (mean and median shift in sigma and in % of the limit range, sigma ratio, Welch t-test, Kolmogorov-Smirnov and Benjamini-Hochberg q-values).
+
+### Signature Check
+
+Learns a failure signature from the bad candidates and screens other files with it.
+Pick the first file, candidate set and population filter, or carry them over from Bad Candidate.
+**Leave out $marginal** omits that set from the analysis.
+Each test gets the threshold rule that best separates the candidates from normal parts.
+A **reference pool** of good parts (clean lots, parts that stayed good on a 100% retest, confirmed good parts) prunes rules that raise false alarms.
+All three sources start enabled and can be unticked separately.
+Add clean lots, run and retest pairs, or files to screen as needed.
+**Rules in the signature (max)** starts at 5.
+The signature is built step by step and never does worse than its best single rule.
+Rules are also shown as part filters, such as `t[1290] > 20.723`.
+
+## Predict
+
+### Limit Screening
+
+Which tests can take a tighter limit, or a relative test, without losing yield, and whether the relative tests a program already has are right.
+**Yield loss** finds the tests worth it over many lots; **Validate** checks the tests once they are in the program.
+**Report** and **Excel** save each of them, and Reports, **From a page**, makes the same from the setup of the page.
+
+### Limit Screening, yield loss
+
+Shows which tests survive new limits before anyone sets them: every test is judged by one method, and the page shows how much yield each would take over many lots.
+Open the lots first; 50 or more with a good population give a reliable answer.
+
+The work goes in this order.
+
+1. Choose the method, then set **K** and the **Target loss %**, for example 0.1 or 0.3.
+2. Choose **Pick within target**, or tick tests one by one.
+3. Read the yield loss of the picked tests together, above the chart. A part that several tests reject counts once.
+4. Put the limits or the relative tests in the program. **Validate** checks relative tests and names the picked ones that have none yet.
+
+| Method | How a reading is judged |
+|---|---|
+| Static PAT | Median ± K robust sigma of the good readings of all these lots together. |
+| Dynamic PAT | The same for each lot, each wafer or each site of a lot. |
+| Mean ± K sigma | Mean and sample sigma of the good readings of all these lots together. |
+| Johnson | The points of a fitted curve that match ± K sigma, from the good readings of all these lots together. |
+| Dynamic PAT, all units so far | Against the running mean and sigma of its file and site, as a relative test (pseudo ESD) does in a test program. |
+
+[How values are calculated](10-calculations.md) gives the formulas.
+Each method keeps its own settings and picks.
+The limits are judged on the lots they were set from, so later lots can lose more.
+
+| Setting | What it does |
+|---|---|
+| Files | The files counted. Unless you choose others, the first runs (mode T, R or C) of the program in view. |
+| K | The sigma multiplier. A test can have its own in the K column. |
+| Compare K | Up to 8 more K, each with its loss in a column of its own. |
+| Not judged | All units so far: how many good parts at the start of each file only build the mean and sigma. |
+| Min readings | The other methods: the fewest good readings that limits are set from. |
+| By site, By file | All units so far: whether each site keeps a mean and sigma of its own. Both start again at each file. |
+| Good parts, All parts | All units so far: the parts that enter the mean and sigma. Only good parts are ever counted as lost. |
+
+With all units so far, a part is rejected when it lies K sigmas or more from the running mean, itself included, and a rejected part does not enter the mean and sigma of later parts.
+A reading outside the recorded limits of its test does not enter them either.
+With the other methods, a reading already outside its recorded limits is not counted as a loss, and a new limit looser than the recorded one keeps the recorded one.
+
+| Column | What it shows |
+|---|---|
+| Result | **Within** or **Above** the target, or **Cannot judge** when no part could be rejected: too few parts, readings that never change, or no curve that fits. Rest the pointer on it for the reason. |
+| New LL, New UL | The limits, where all lots share them. |
+| Loss % | The good parts the test would reject, as a share of all parts. |
+| Loss % at 9, 12, … | The loss at each K compared. A dash means that no part could be rejected at that K. |
+| Lowest K in target | The lowest K tried that could reject parts and whose loss meets the target. |
+| Worst lot | The lot that loses most. Click it to list the tests that reject parts in it, or click a lot in the chart. |
+| Judged % | The share of readings that could be rejected: for all units so far those late enough in their file and site for that K, for the others those in a group that has limits. At a low share, a small loss says little. |
+
+With all units so far, at K 6 the 38th part of a site is the first that can be rejected, at K 15 the 227th.
+Click a test to see its trend, with the rejected parts marked, in its worst lot.
+
+The chart shows the loss by lot, by site, or as a map of both; the dashed line is the target.
+
+**Export CSV** saves two files, for the picked tests or for all when none is picked: one with a row for each test and a column for each site, one with a row for each lot and site and a column for each test.
+Methods with one pair of limits for all lots add a third file with the new and the recorded limits of each test.
+**HTML report** saves one page with the charts, the summary, the lots above the target and the tests, and the trend of the worst test in up to ten of those lots.
+Print that page from a browser to get a PDF.
+
+### Limit Screening, validate
+
+Checks all relative tests of a file at once, in place of a spreadsheet for each.
+Every unit of every test is compared with the correct result, worked out here from the readings of its reference test.
+
+The list fills itself.
+A test is taken as a relative test when its name holds the word *relative*, when *REL* stands beside the name of another test, or when its readings are the correct result of another test.
+Its reference is found the same way, by name and by readings.
+
+| Column | What it shows |
+|---|---|
+| Result | **Matches** when every unit agrees, **Differs** when one or more do not, **No reference** when none was found, **No readings** when no unit has both. |
+| Reference | The test it was checked against. Click it to choose another; the arrow button beside a chosen one pairs automatically again. |
+| K | The K of the running set, from the test's own limits, or 6 when it has none. Type another to replace it. |
+| Units, Differ | How many units were compared, and how many of them do not agree. |
+| First wrong part | The first unit that differs, with its recorded and its correct value. A running value goes wrong from one unit on, so look here first. |
+| Largest Δ | The largest difference of any unit. |
+| Note | **Follows** names the test the readings really come from, when the program computed a relative test from another reference than its name says. |
+
+A unit agrees within 0.002, or within what the rounding of its reading can do where that is more.
+
+**All**, **Differ**, **Match** and **Not checked** choose the rows shown.
+**Relative tests** adds tests the list did not find: type a number or part of a name, tick the tests, or choose **Add all** to take every match.
+The cross at the end of a row takes a test out.
+Click a test's name to open it on the Scenario tab, with its chart, its running mean and every unit.
+
+**By site** starts the running mean again at each site, **By file** only at each file.
+The list, the references and the K values are kept for this test program, so the next STDF of the same program is checked as it opens.
+A filter that leaves out units also leaves them out of the running mean; a note says so.
+
+### Simulate
+
+**Scenario** simulates one result, **Formula** builds a formula from blocks, **Yield loss** shows what new limits on every test would cost over many lots, **Validate** checks every relative test the program recorded, and **All tests** tries new limits on many recorded tests.
+Neither changes the file, its results or any other page.
+
+### Simulate, scenario
+
+A scenario is a result, the limits that judge it and, if you want, a recorded test to check it against.
+
+**Result** is one of these.
+
+| Result | What it computes for each part |
+|---|---|
+| Recorded test | The readings of one test. |
+| Delta (A − B) | Test A minus test B; the arrow button swaps them. |
+| Matching (max − min) | The largest minus the smallest reading of 2 to 8 tests. |
+| Formula | Arithmetic on tests, such as `max(T1010, T1020) - T1030`, written as for a calculated test; `min` and `max` take two or more values. |
+| Running deviation (σ) | How many running sigmas each unit of a reference test lies from the running mean. |
+| Predicted (experimental) | A straight-line fit of one test from 1 to 5 others. |
+
+A part that lacks one of the readings has no result and counts as **Missing**.
+Units are never converted, and a note says when the inputs have different units.
+Under **From**, a formula can start from a formula saved on the Formula tab or from one of the window's calculated tests.
+**Edit as blocks** opens it on the [Formula tab](#simulate-formula).
+
+A formula can also be several lines of plain steps that carry values from one unit to the next:
+
+```text
+keep n, sum
+
+n = n + 1
+sum = sum + T1000
+
+if n < 10
+    return 0
+end
+
+return T1000 - sum / n
+```
+
+**Running deviation example** fills in the correct running deviation of the current test and checks it against itself, so every later change to it shows as differing units, from the first one on.
+
+* `keep` names the values that carry over; they start at 0, for each site or, with **By** set to File, for each file. `keep n = 1` starts at 1.
+* `if`, `else if`, `else` and `end` choose between steps; `and`, `or`, `not`, `==`, `!=`, `<`, `<=`, `>` and `>=` compare.
+* `^` is a power, and `abs`, `sqrt`, `log10`, `log` (natural), `exp`, `min` and `max` are available; loops are not.
+* `#` starts a comment.
+* The steps end with `return` and the result.
+
+Lines of a C++ test program can be pasted as well, with their types, `;`, `{ }`, `&&`, `||`, `? :`, `+=` and comments.
+An index such as `mean[site][i]` is ignored, because each site has values of its own, and all numbers are decimals, so `1 / 2` is 0.5.
+
+**Run** or Ctrl+Enter applies a change; a mistake is named with its line.
+A unit without a reading of one of the tests is skipped and changes nothing.
+
+**Save as calculated test** below the statistics keeps a delta, a matching result or a formula as a calculated test.
+
+**Running deviation (σ)** makes a new test from a reference test, as a test program does with a relative test (pseudo ESD).
+Its value is (reading − running mean) / running sigma, with the unit itself in the mean and sigma; it is 0 for the first unit and while all readings are equal.
+A unit whose value reaches **K** stays out of the running set, and so does a unit outside the limits of the reference test.
+Leave **K** blank to use the limit of the check test, or 6 without one.
+**By** starts a new set at each site or only at each file.
+**Units** says which units enter the set: **As tested**, also those that fail a later test, because a running program cannot know that yet, or only **Passing parts**.
+The trend draws the reference test above, with its running mean and the range in which a unit is accepted, and the relative test below, with ± K.
+To validate a relative test that the program records, choose it under **Check against**.
+A blank tolerance is 0.002, or more for a unit whose reading is too coarse for that.
+**First at** names the first unit that differs, because a wrong mean or sigma carries on to the units after it.
+The **Units** tab lists the reading, running mean, running sigma, relative and recorded value of each unit, and marks it **Correct** or **Incorrect**; it can be saved as CSV.
+The **Formula** tab works the formula through with the numbers of one part, and **Copy code** copies the steps.
+With n units in the set before, the steps are:
+
+```text
+newMean  = (1 - 1/(n+1)) * mean + x/(n+1)
+newSigma = sqrt((n-1)/n * sigma^2 + (x - mean)^2 / (n+1))
+relative = (x - newMean) / newSigma, or 0 when newSigma is 0
+```
+
+Parts left out by a filter are left out of the running set too, so compare without a filter.
+
+A prediction is fitted on every second complete part and scored on the others, so **R²** and **RMS error** come from parts the fit has not seen.
+It needs at least 30 complete parts.
+
+**Check against** compares the result with a recorded test, for example the delta that the program already measures.
+Set to **Running deviation (σ)**, it compares with the correct running deviation of the test you choose, worked out here with your **K**, so nothing needs to be recorded.
+Set to **Saved formula**, it compares formula with formula on the same readings; they count as equal when only the last digits of the arithmetic differ.
+The line above the chart then says **Matches** or how many parts differ, the largest difference with its part, and how many verdicts change.
+Leave **Tolerance** blank to allow only what rounding can explain, because STDF stores readings in single precision.
+Each part is then compared within its own rounding, carried through the formula; the field shows that of the median part.
+Where rounding can bring a divisor or a logarithm to 0, a part counts as equal only without any difference, and a note gives the number of such parts.
+For a prediction a blank tolerance is 3 times its RMS error.
+The recorded limits of the check test apply, and the simulated verdict takes the place of that test's own.
+
+**Limits** has eleven methods: as set, static (limits that stay fixed) and dynamic (limits that follow the lot).
+Static limits are meant for past lots; fitted on the lot they judge, they learn from that lot too.
+[PAT and its other names](10-calculations.md#pat-and-its-other-names) explains the terms.
+
+| Method | Limits |
+|---|---|
+| Recorded | Those in the file. |
+| Typed | Your own; blank keeps the recorded side and `none` removes it. |
+| Static PAT | Median ± K robust sigma of all passing parts. |
+| Mean ± K sigma | Mean and sample sigma of the passing parts. |
+| Johnson | The points of a fitted curve that match ± K sigma of a normal distribution. |
+| Percentiles | The low and high percentiles you set. |
+| Target Cpk | Limits that give the Cpk you ask for. |
+| Dynamic PAT | Median ± K robust sigma for each lot, wafer or site with enough passing parts. |
+| Dynamic PAT, last 30 units | The mean of the last 30 good units ± K of their sigma. |
+| Dynamic PAT, all units so far | The mean of all good units so far ± K sigma, in test order. |
+| Moving mean, % of limits | The mean of the last 10 good units ± a percentage of UL − LL. |
+
+Limits are fitted on the passing parts in view, and every part in view is judged by them.
+K goes up to 1000.
+A computed side that would be looser than the recorded side keeps the recorded value, and a note says so, with the lots, wafers or sites it holds for when not all.
+Typed limits are used as they are.
+In a histogram, drag **LL** or **UL**, move the focused handle with the left and right arrow keys, or right-click to set a limit; the method becomes **Typed**.
+
+**Moving mean, % of limits** and **Dynamic PAT, last 30 units** go through the parts in test order, for each site or, with **By** set to File, for each file.
+They compare a unit with the **Last** good units before it, 10 or 30 unless you change it (2 to 200), and start once there are that many.
+The unit itself is not in the mean, a rejected unit does not enter it, and neither does a unit outside the recorded limits.
+**Moving mean, % of limits** needs both recorded limits, because its limit is a percentage of the range between them.
+After a lasting shift, both can go on rejecting, because no rejected unit moves the mean.
+
+**Dynamic PAT, all units so far** goes through the parts in test order and starts again at each source file, or at each site of a file with **By** set to Site.
+It keeps the mean and sigma of the units that passed and rejects a unit whose distance from the mean is K sigma or more.
+A rejected unit leaves the running set, and so does a unit outside the recorded limits.
+By default the unit being judged counts in its own mean and sigma.
+Its distance can then never exceed (n − 1) / √n sigma, so with K = 6 no unit before the 38th can be rejected.
+Clear **Unit in its own mean and sigma** to judge each unit against the earlier ones only, from the third unit on.
+The recorded limits hold throughout, and the trend draws the limits each part was judged by.
+A red cross marks each part outside its limits on every simulated trend.
+
+**Johnson** suits skewed or bounded results, where mean ± K sigma fits badly.
+It fits the bounded, the unbounded and the lognormal curve of the Johnson family and keeps the one nearest to the data.
+It needs at least 100 readings.
+No limits are given when the data has two clear peaks, when readings lie outside the fitted range, or when the largest distance between the curve and the data (the Kolmogorov-Smirnov distance) is more than 0.9 / √n, or 0.02 for large samples; the recorded limits then stay.
+The distance is taken at both edges of each value, which reach halfway to its nearest neighbour, so many readings held at one value count against the fit while a coarse resolution alone does not.
+A note says when the limits lie beyond the readings and are extrapolated, which is usual at 6 sigma.
+
+**Yield** counts as on **All tests**: a part is lost, recovered or unproven, and the range excludes and includes unproven parts.
+A new result without a check adds a test, so it can only lose parts.
+
+The tabs below the chart hold the rest.
+
+- **Statistics**: the simulated and the recorded result side by side, then one row for each site or lot when the chart is split, and one for each group of fitted limits.
+- **Differing parts** or **Changed parts**: up to 200 parts, the largest differences first.
+  Click a part to open it in Part Trace, or choose **Mark shown**.
+- **Compare limits**: every method on this result, with the limits, the parts lost, the parts outside, Cpk and yield; click a row to use it.
+- **Saved scenarios**: the scenarios kept with **Save…** for this test program.
+  Click one to open it, or tick two or more to compare them.
+
+Saved scenarios are kept in Settings under the program name, and a saved session holds those of every open file's program.
+Ctrl+Z and Ctrl+Y undo and redo each change.
+
+**Add to dashboard** puts the scenario on the active dashboard as a **Simulated test** card with its own copy.
+Select a word in the card's heading to change the result, the tests, the check, the limits, the chart or the split.
+The card follows the dashboard's slicers and covers all open files.
+**Open in Simulate** in its More menu loads the card's scenario, and **Update card** then writes your changes back.
+
+### Simulate, formula
+
+Builds a formula from blocks, with the simulated result and the same formula as text beside it.
+It has a scenario of its own, so nothing on the Scenario tab changes until you choose **Use in Simulate**.
+
+| Block | What it does |
+|---|---|
+| Set value | Gives a name a value, such as `delta` the value `T1010 - T1020`. |
+| If, If / else | Runs the blocks inside it only when the condition holds. |
+| Keep value | Names the values that carry over to the next unit; they start at 0, or at the number given. |
+| Return | Ends the steps with the result. |
+| Note | A comment. |
+
+Click a block in the list to add it, or drag it into place.
+Drag a block by its name to move it, also into or out of an If; from the keyboard, Alt+Up and Alt+Down move it, Alt+Right and Alt+Left move it into and out of an If, and Delete removes it.
+Click a block's name to choose it, and new blocks go after it; choose an empty place in an If to fill it.
+
+**Examples** fill in a complete formula on the test in use: delta, matching, ratio, offset and gain, mean of tests, drift from the first unit, step from the last unit, running mean, smoothed value and the three dynamic limits that work from unit to unit.
+Moving mean, % of limits and Dynamic PAT, last 30 units keep the last 10 and 30 good units in `u1`, `u2` and so on, and open with ± 10% and ± 6 as limits; change those under **Limits** too when you change them in the formula.
+The Dynamic PAT, all units so far example is checked against the correct result, so a change that makes it wrong shows at once.
+
+**Math as** shows the arithmetic inside the blocks as text or as blocks of its own, with a choice for each sign and test.
+
+**Text** holds the same formula as Pseudocode, C, C++, Java or VB.
+It can be edited there too: a change reaches the blocks and the chart shortly after you stop typing, or at once with Ctrl+Enter.
+A mistake is named with its line, and the last good formula stays in use.
+A unit whose arithmetic has no answer, such as the root of a negative number, gets no result.
+To bring in code from a test program, paste its lines without the function around them and without loops, then choose its style.
+Every style gives the same result, because the formula always runs as the same plain steps.
+
+**By site** starts the kept values again at each site, **By file** only at each file.
+**Save…** keeps the formula by name for this test program, under **Saved**.
+A saved formula can be the result of a scenario, or its check: open one formula, turn on **Check against** and choose another under **Saved formula** to see which units differ.
+
+### Simulate, all tests
+
+**All tests** is the former **Test > What-if limits**.
+Use it to try limits on many tests at once without changing the file, its results or any other page.
+
+Choose **Dynamic PAT** in **Mode**, then **Run dynamic PAT** to check every numeric test independently of your editable proposals.
+Split by wafer (default), lot or site, or use **None** to fit all selected parts together.
+The current filter and population apply, with each selected part record counted once, including any retained retests.
+Each group uses finite readings from passing parts, with limits at the median ± K × 1.4826 × median absolute deviation (K defaults to 6).
+The limits shown never go beyond the widest logged limits of the group's passing parts, and each part also keeps its own logged limits when they vary.
+The filter and population decide which parts set the limits, are judged and count in the yield, so with good parts only **Yield now** is always 100%.
+Groups with fewer than the minimum readings (default 100), at most eight distinct values, zero spread, missing group identity or incompatible limits are skipped.
+Tests with conflicting units are skipped.
+Avoid small groups and coarse tests, and check for real wafer shifts that the specification already allows.
+
+**Tail gap** is off by default.
+Beyond either quartile, a gap toward the centre strictly greater than 1, 2 or 3 interquartile ranges flags that reading and all readings farther out on that side.
+Flags alone never change limits or yield.
+Yield uses all selected records as its denominator and subtracts each newly rejected pass once across tests.
+Unjudged passes retain their recorded outcome and are counted separately.
+These parts passed the program; whether they are bad is not known.
+
+Select a test to inspect its groups, then select a flagged part to mark it.
+The parts list shows the first rejecting test and first detached reading in test order.
+The CSV buttons and HTML report include all results for the run, regardless of table search or the selected test.
+For scripts, use `stdf-cypher ops run limits_dpat lot.stdf -s split=wafer -s minimum=100 -s k=6 -s tail=0`.
+
+Return to **Edit and suggest** to change static limits.
+The part filter and **Filter by** apply together.
+Every pass through the tester counts separately unless you pick the first or last test of each part.
+
+Edit **New low** or **New high** in the test list, or the two fields above the chart, and press Enter or leave the field.
+The page opens on the test most parts fail.
+Escape restores the applied value, blank keeps the logged side and `none` removes it.
+Equal readings are inside, with limits rounded to the same precision as the readings.
+For varying limits an edited side applies to every part and the untouched side follows each part.
+Cp and Cpk use the limits shared by the selected readings.
+If the logged or proposed limits vary, the corresponding capability values are blank.
+MultiPin pins are separate tests and functional tests have no editable limits.
+If selected readings have different units, suggestions skip the test and manual changes are refused.
+When you change the filter, a proposal applies only to the same test key and units.
+**Alone** shows the yield change in percentage points if only that test changed.
+**Lost only here** counts good parts that would stay good if you switched off just this change.
+When several changes lose the same part, the first new failure in test order gets the first-failure count and none gets an exclusive loss.
+
+In **Suggest limits**, leave **Round outward by** blank for automatic rounding or enter a positive step in each test's units.
+For example, a step of 0.05 rounds a proposed low of 1.23 down to 1.20 and a high of 1.87 up to 1.90.
+The same step applies to every selected test, so check the units before applying it across tests.
+
+1. In **Suggest limits**, choose **Static PAT** and **All tests**, then **Apply**.
+   PAT uses the median ± N × robust sigma of selected good parts (N defaults to 6 and robust sigma is 1.4826 × the median absolute deviation from the median).
+   It rounds outward, adds missing limits and keeps any tighter logged side across the whole dataset, including parts outside the filter.
+   Applying PAT replaces earlier proposals for the requested tests, clearing those it skips.
+   One **Undo** restores all of them.
+   Tests with no tighter proposal count as **logged limits are tighter**.
+2. Edit limits or clear **Use** beside the chart or in the table to keep a proposal out of the calculation without losing its values.
+   **Use none** and **Use all** affect only changes in the rows shown.
+3. Read **Yield loss** by file, lot, wafer or site and choose **Save limits** to write the changes to CSV.
+   Multiple source files default to file groups, a single file to no grouping.
+   Wafer groups distinguish lots as in Summary.
+   The first 2,000 groups appear in selection order, with a total over all groups.
+   Select a group to narrow the listed changes together with the outcome filter, and click its chip to clear it.
+
+| Outcome | What it means |
+|---|---|
+| Lost | A passing part falls outside a new limit. |
+| Recovered | Every recorded failure clears and all expected results are present. |
+| Unproven | Every recorded failure clears but expected results are missing. |
+| No change | All other parts, including those without a verdict or with a fail verdict and no recorded failing test. |
+
+A failure clears only if a reading outside its logged limits comes inside.
+A tester flag inside the logged limits remains a failure.
+Testing may have stopped at the first failure, so a cleared part cannot be assumed to pass the missing tests.
+Expected tests have results on at least 95% of passing parts in the same source file before filtering, or on any part if none passed.
+A result needs a finite reading or an executed test with a known verdict.
+Yield divides good parts by all selected parts.
+The lower end excludes unproven parts and the upper end includes them.
+Click an outcome to filter the first 2,000 changes, then click a part to mark it and open Part Trace.
+**Estimated bin changes** lists the hard (H) and soft (S) bins whose count changes.
+They use the most common bins for the first failing test, or for good parts on recovery.
+The bins and Pareto use the recorded first failure if it still fails, otherwise the first failure in test order.
+Missing evidence gives **No bin known** and unproven parts keep their bins.
+
+Select a test to see readings inside both sets of limits, newly outside, newly inside and outside both.
+Right-click the histogram to set a side at that point.
+For other rules, use **Suggest limits** for this test, the filtered list, changed tests or all tests, using good parts or all selected parts.
+Choose median ± 6 robust sigma, mean ± 6 sigma, target Cpk (mean ± 3 × target × sigma, default 1.33), percentiles (default 0.1 and 99.9), or move both sides by a percentage of the range (default 5%, negative tightens).
+Suggestions round outward using four significant digits of sigma or range.
+Cpk in the list covers all selected parts, so limits suggested from good parts can show a little less than the target.
+Except for PAT, only logged sides are filled unless you choose a single unlimited test.
+Skipped counts explain missing limits, functional tests, fewer than 20 readings or zero sigma.
+Moving both sides by a percentage needs both limits but no readings.
+
+**Undo** keeps 20 steps, including resets and a whole import.
+Edits follow matching test keys and units in this window until it closes.
+**Save limits** writes a CSV of changes with columns `test,name,units,low,high,new low,new high,use`.
+The last column is `yes` or `no`, with older seven-column files treated as all `yes`.
+**Load limits** matches by key, then number and name, and lists unused rows including units mismatches.
+The same blank and `none` rules apply to the new columns.
+
+### Statistical Bin Limits
+
+Assign whole lots to history or independent evaluation.
+Use files from one product, program, revision, step and mode.
+Select a saved lot result for custom retest assignments.
+Choose yield, hard bins or soft bins, then choose a lot or wafer and first or final pass.
+Preview the population to check exclusions and available bins.
+Automatic bin selection covers rejects.
+For a pass or unclassified bin enter its number and choose a direction.
+
+Each eligible group contributes one rate.
+Estimation settings control the historical yield floor, minimum groups, percentile, outlier multiplier, resampling count and seed.
+The default minimum is 50 groups.
+Compare the full and trimmed history estimates before reviewing evaluation flags.
+The floor applies to whole historical lots before the part filter, and trimming applies only to history.
+Zero median absolute deviation leaves a series untrimmed.
+**Outlier cut-off (robust σ)** sets how far from the median a lot must be to be left out of the trimmed estimate; the default is 6, the usual practice, and a larger value keeps more unusual lots.
+Margins are observed rate minus limit in percentage points.
+The experimental defaults are unvalidated and resampling cannot establish an unseen tail.
+Use CSV for limits or observations and HTML for the settings, exclusions and results.
+
+#### Control chart
+
+In Statistical Bin Limits, set **View** to **Control chart** and select whole lots for history and later evaluation.
+Choose pass yield, one hard or soft bin number, or a numeric test from the first history file, then **Draw chart**.
+The same run selection, part filter, exclusions and historical yield floor apply.
+Each point counts equally, even when the number of parts differs.
+For a test mean, n counts finite readings with matching units and Parts counts all selected parts.
+Groups without readings are excluded.
+
+Points are equally spaced in order of earliest contributing file start (UTC), with ties ordered by history before evaluation, lot ID and wafer ID.
+Wafers from the same file share its start time.
+Groups with a missing contributing start time are counted and excluded.
+The upper chart shows individuals and the lower chart shows absolute differences between neighbours.
+The first history point has no moving range (MR).
+The first evaluation MR uses the last history point, and runs continue across the dotted boundary.
+Only history sets the mean and sigma (mean historical MR divided by 1.128).
+Individual limits are the mean ± 3 sigma and MR limits are zero and 3.267 times mean MR.
+Rate limits beyond 0–100% show as **none**.
+Below 20 history points the limits are provisional.
+Below two or with zero mean MR there are no limits or flags.
+
+Only **Beyond 3σ** starts on for individuals.
+Enable nine on one side of the mean, six rising or falling, or two of three beyond 2 sigma on the same side.
+Comparisons are strict, so equality with a threshold never counts as beyond it.
+A point on the mean breaks a side run and equal neighbours break a trend.
+Crosses mark the last point of each matching window and any MR above its upper limit.
+Hover or read the table for the rule names.
+**Points CSV** exports all plotted points and **HTML report** includes settings and exclusions.
+For scripts, run `stdf-cypher ops run control_chart synthetic_samples/plain/demo/synthetic_demo_lotA.stdf -s ids=0 -s group=wafer -s floor=0`.
+
+### Bad Candidate
+
+Parts good in file 1 that are bad in file 2 (optionally failing one test), matched by part text, become `$bad_candidate` in file 1 and are profiled against the other good parts.
+A file-1 filter defines good parts (hard bin 1 by default), and you can pick an ID for each file.
+For a failing test, choose fails it, fails it first or fails only it.
+A value range for the failing test (in the test's display unit, such as `10..20` mA) keeps only hard fails; fails outside it are `$marginal`.
+**Include marginal fails as candidates** is off by default.
+Good parts that pass file 2 become `$confirmed_good`.
+Use **Extra filter** to narrow file 2 further and **Mark them as** to change the candidate set's name.
+**Die X/Y** uses PRR coordinates when available by default and can use coordinates from tests instead.
+The page ranks focus tests and shows outlier indicators, common factors and a wafer map of the candidate rate.
+
+### Machine Learning
+
+PCA with k-means clustering, and a class-balanced random forest that predicts pass and fail, hard bin, soft bin, site or a test value.
+PCA starts coloured by cluster, with automatic cluster count and up to 150 features.
+You can set a cluster count or colour by pass or fail, site, hard bin, wafer or file.
+The forest starts with pass as the target, 100 trees and a maximum depth of 12.
+It shows feature importance, ROC AUC, a decision threshold tuned on out-of-bag data and a confusion matrix or predicted-versus-actual plot.
 
 ## Data
 
@@ -1098,30 +1858,88 @@ Without AI, the explanations shown are built in.
 
 ### Datalog
 
-The results of the parts and tests you pick, with their limits, as text or CSV; a page of its own under Data.
+The results of the parts and tests you pick, with their limits, shown as you pick them.
+
+**Parts** takes a part ID, a chip ID (`W24X111Y146`, `24, 111, 146`, or part of it: `Y146`, `X111 Y146`, `W24 Y146`), part text, a WXY code or PRR X/Y (`3,-2`, `W01 3,-2`); click a match to add it.
+Paste a list with one part on each line to add them all.
+**First 5 fails** adds the first failing parts, and **Marked** every marked part of this file.
+Drag the parts into the order they are printed in, and type a mark for the label on the unit.
+**Search in** picks the IDs the search looks in, in the order PID, CWXY, ULT, TWXY, PXY (the short names of Settings, Part identification); PID, CWXY and ULT are on at first.
+
+**Tests** are all, only those a chosen part fails, or the ones you pick.
+
+The result is shown side by side with one column for each part, one part each, or as text; a failing reading is red and bold.
 In the text, each part also lists the datalog records (DTR, GDR) that belong to it: the part of the site a record names, or every part being tested when it was written; an alarm shows the test it names.
-**Match by** picks the IDs the search looks in, in the order PID, CWXY, ULT, TWXY, PXY (the short names of Settings, Part identification); PID, CWXY and ULT are on at first.
-Type a part ID, a chip ID (`W24X111Y146`, `24, 111, 146`, or part of it: `Y146`, `X111 Y146`, `W24 Y146`), part text, a WXY code or PRR X/Y (`3,-2`, `W01 3,-2`), and click a match to add the part; or paste a list.
-The first three matches show under the box; with more, **Show all matches…** under them lists them all.
-While parts are marked, **Marked parts** lists them: click one to add it, or **Add all marked** for every marked part in this file (each test of it).
-Give each part a mark and set the order with the arrows.
-Pick tests the same way; a test a part lacks prints as N/A.
-**Save as…** asks where to put the datalog: readable text (one block per part), CSV with one row per part, or CSV with one row per result.
-When merged files give a test different units, the CSV writes the unit beside each value.
+**Save** writes text, a CSV with a row for each part, or a CSV with a row for each result.
+A long result is cut on the page and says so; the saved file has everything.
+When merged files give a test different units, the unit stands beside each value.
 
 ### File Tools
 
-Two tabs for working with files: **Edit & Trim** and **Merge, Split & Export**.
-The source file is never changed.
+Makes new files from the open ones; the file you opened is never changed.
+Each tab reads from left to right: the files, what to do, and what comes out, before anything is saved.
+The save buttons ask where to put the file, in the last folder used; **Save and open** also opens it.
 
-### Edit & Trim
+### File Tools, edit
 
-Every part of one file is listed.
-Pick parts by click, Ctrl+click or Shift+click, by typed IDs or rows (`1-3,5,2000-2012`), by rules (filter, result, sites, and touchdown once **Touchdown and loop per part** is ticked above the list; off by default) or by a quota (N good parts from each ticked site).
-Each pick is previewed and applied with Replace, Add to selection or Take out of selection.
-Keep or remove the selection, keep the part IDs or number them 1 to N, and save a new STDF (or save and open it).
-The page starts by keeping selected parts and their IDs, with all parts shown.
-The list can also show just the selected or unselected parts.
+Tick one or more files and change them in one go; each gives one new STDF.
+
+- **Parts**: **All**, **Remove fails**, **Choose parts** or **Good per site**. The last two work on one file at a time.
+  - **Choose parts** lists the parts. Find them by part ID or row (`1-3, 5, 2000-2012`), part text, result, filter or site, tick them, and remove them or keep only these. Shift+click ticks a range. A site button shows its yield.
+  - **Good per site** keeps the first good parts of each site, as many as you type; **Leave out sites with fewer** drops a site that cannot give that many.
+- **Part IDs** stay as they are, or are numbered 1 to N.
+- **Lot details (MIR)** and **Equipment (SDR)** show each field's value now and take a new one. The × empties a field. The SDR of one site group can be changed alone.
+
+**Result** shows the parts, the fails removed and the yield before and after, for every file.
+Several files go into one folder, with the text of **Added to the name** behind each name.
+Records that are not changed stay as they are, and an ATR in the new file says what was changed.
+When parts are left out, the bin and pass or fail counts are written again for the parts that stay, and the test synopsis (TSR) is left out.
+Touchdowns can be chosen too, once **Touchdown and loop per part** is ticked on Records.
+
+The `edit` command does the same: `--good-only`, `--mir lot_id=LOT2`, `--sdr hand_id=H9`, or `--sdr 2:hand_id=H9` for site group 2 alone.
+
+### File Tools, merge
+
+Files of the same lot and test step are offered with one button; any others can be ticked.
+Drag the files into order, or use the arrows: the header of the first one opens the merged file.
+Part IDs stay, or continue from file to file.
+**Result** says how many parts two files share, each part once however many files hold it; a merge keeps both results.
+Parts are compared by PRR wafer and X/Y, else by the W, X and Y tests set in **Settings > Part identification**, else by part text.
+With the W, X and Y tests, the page also says how many parts have no reading, as those cannot be compared.
+**Combine in the app** makes one dataset without a new file.
+
+### File Tools, split
+
+Writes one STDF for each hard bin, soft bin, site, head, wafer, pass or fail, part ID, part text, X/Y or result of a test, for a pasted list of parts, or for groups of your own.
+A part goes to the first group it matches.
+Only the parts of the part filter are written.
+
+### File Tools, convert
+
+- **ATDF, CSV or Excel to STDF**: choose the file with the button under the list.
+- **STDF to ATDF**, the readable text form of an STDF: choose an open file.
+
+STDF stays the only format the app opens; the others are turned into a new STDF first.
+
+A table has one row a part with a column for each test, or one row a reading.
+The page works out the headings and what each column holds; correct any of them in **Columns**, or leave a column out.
+Rows with the test numbers, units and limits are found too.
+The columns are kept when you save, and the next table with the same headings is read the same way.
+Lot details above the table are used; type the ones it lacks.
+
+Nothing is made up: **Not in the file** lists what the table lacks and how that is written, before you save.
+A cell without a number stays without a reading, and the page counts these cells after saving.
+In a table with one row a reading, a part whose test comes a second time is written as a part tested again.
+Part and wafer IDs must use Latin characters, as STDF holds no others; in other texts such a character becomes `?` and is counted.
+
+An STDF comes back from ATDF with the same readings.
+What ATDF cannot say is counted after saving: the number of a reading marked invalid, a limit taken away within the run, and the record types added in 2007.
+
+The `convert` command does the same: `stdf-cypher convert lot.csv -o lot.stdf --mir lot_id=LOT2`, with `--show` to see how a table is read and `--match FILE` to give the columns.
+
+### File Tools, export
+
+A CSV with all or chosen tests, one row for each part, or the parts of the part filter as a new STDF.
 
 ### Reports
 
@@ -1227,334 +2045,3 @@ Each value map shows the first wafer with readings for that test.
 Stacked maps count distinct wafers per die position and bin, using the union of tested positions for each lot and product.
 Files without lot IDs stay separate.
 Files without coordinates omit maps and explain why in Messages.
-
-### Merge, Split & Export
-
-- **Merge**: files of the same lot and test step, in the order you set, into one dataset or one merged STDF. Parts the files share are reported, each part once however many files hold it.
-  Parts are compared by PRR wafer and X/Y, else by the W, X and Y tests set in **Settings > Part identification**, else by part text.
-  With the W, X and Y tests, the page also says how many parts have no reading, as those cannot be compared.
-  Part IDs can be renumbered to continue from file to file.
-- **Export**: a link to **Reports**, a CSV with all or selected tests, or the filtered parts as a new STDF.
-- **Split**: by hard bin (the default), soft bin, site, head, wafer, pass or fail, part ID, part text, X/Y, a test's value, a pasted list of parts or your own groups.
-  A named group gets each part it matches first.
-
-Save buttons open the Windows save dialog in the last folder used, as every CSV, PNG and export button in the app does.
-In a dashboard opened from another PC, files are saved on that PC through its browser.
-
-## Experimental
-
-These pages are still being tried out; Settings, Pages, hides any of them.
-
-### Failure Investigation
-
-#### Quick leads
-
-Open **Quick leads** to compare parts without setting up a case.
-It starts with the open raw files, the current part filter and bad versus good parts.
-Choose files, a hard bin, a soft bin or a failed test number (all pins), or enter your own group filters and press **Rank leads**.
-Use a lot result on its own, without its source files.
-Clear the part filter if it leaves only good parts.
-
-The last attempt wins before filtering, using wafer and X/Y or, failing that, part text.
-Rows without either identity stay separate.
-Runs follow file start time, run name and original row order.
-Distinct first runs keep same-named wafers separate, while a declared retest can replace a matching part in the same lot.
-The failing group wins ties between filters.
-Earlier attempts, cut-off records, filtered rows, missing verdicts and parts outside both groups make up **Neither**.
-Ranking needs 5 failing and 20 reference parts.
-
-Each row compares the failing share for one value with the share among other known values.
-Run order uses up to 20 equal slices of the compared parts.
-Test rows compare each outer 5% of the pooled readings with the rest, keeping ties together.
-Only recorded readings or known functional verdicts enter that comparison.
-Missing readings can reflect stop-on-fail.
-AUC is the chance a failing reading exceeds a reference reading, giving half credit for ties.
-An AUC near 0.5 can still go with extra failures in both tails.
-
-**Strong** lists increased shares by the lower end of their 95% Newcombe-Wilson interval in percentage points.
-Intervals describe individual comparisons.
-The adjusted p value uses Benjamini-Hochberg across all one-sided Fisher comparisons, including both test directions.
-**Weak** keeps increases with adjusted p above 0.05, a lower bound at or below zero, or fewer than 5 failing or 10 reference observations.
-Tests used by the filters, failures sharing the chosen hard or soft bins and the first failing test appear apart from the ranking.
-**Joined leads** compares strong leads sharing at least 80% of the smaller set of failing parts.
-Within-group notes describe the observed direction only when every level allows a comparison.
-These are leads to check, not proof.
-
-Select a lead for a page of supporting parts from both groups.
-**Set part filter** uses all supporting source rows, including other pages, and opens the current page of parts' first dataset.
-**Open Site**, **Open Wafer** or **Open Test** takes you to that dataset for inspection.
-The **CSV** and **HTML report** beside the counts include all results, group definitions, files, exclusions, method and overlap notes.
-If the scan exceeds 200 million part/test pairs or the overlap checks are too large, choose fewer files.
-
-#### Case steps
-
-One case for a failure that spans lots: issue lots, clean lots, files to screen, the failing test, the part identity and the loadboard test.
-Set the issue lot's first run, the retest on which good parts failed and any retests of those rejects.
-**Good parts are** starts at `pass`.
-The recovery window starts at the lot with the most hard-bad parts and uses its observed range.
-You can choose a lot, widen its range to the nearest recovered part or add a tolerance.
-**Save** keeps the case in app settings, and **Save as…** writes it as a file where you choose.
-**Load** can reopen its files from a saved case or a case file path.
-Five steps reuse it: the retest and recovery window, bad candidates, commonality across lots, a signature learned from the first issue lot, and a screen of the other files.
-
-### Bad Candidate
-
-Parts good in file 1 that are bad in file 2 (optionally failing one test), matched by part text, become `$bad_candidate` in file 1 and are profiled against the other good parts.
-A file-1 filter defines good parts (hard bin 1 by default), and you can pick an ID for each file.
-For a failing test, choose fails it, fails it first or fails only it.
-A value range for the failing test (in the test's display unit, such as `10..20` mA) keeps only hard fails; fails outside it are `$marginal`.
-**Include marginal fails as candidates** is off by default.
-Good parts that pass file 2 become `$confirmed_good`.
-Use **Extra filter** to narrow file 2 further and **Mark them as** to change the candidate set's name.
-**Die X/Y** uses PRR coordinates when available by default and can use coordinates from tests instead.
-The page ranks focus tests and shows outlier indicators, common factors and a wafer map of the candidate rate.
-
-### Signature Check
-
-Learns a failure signature from the bad candidates and screens other files with it.
-Pick the first file, candidate set and population filter, or carry them over from Bad Candidate.
-**Leave out $marginal** omits that set from the analysis.
-Each test gets the threshold rule that best separates the candidates from normal parts.
-A **reference pool** of good parts (clean lots, parts that stayed good on a 100% retest, confirmed good parts) prunes rules that raise false alarms.
-All three sources start enabled and can be unticked separately.
-Add clean lots, run and retest pairs, or files to screen as needed.
-**Rules in the signature (max)** starts at 5.
-The signature is built step by step and never does worse than its best single rule.
-Rules are also shown as part filters, such as `t[1290] > 20.723`.
-
-### Retest Recovery
-
-Follows parts through a chain of runs (R1, a retest of its rejects, and so on; R01, R02… with ten runs or more), matched by part text by default.
-Choose and reorder the runs.
-**Then link by** starts at part text and can use another ID or be turned off.
-**Start with** takes the rejects of run 1 by default, or all its parts, fails of the traced test or a custom filter.
-**Trace test(s)** can follow several tests.
-It shows per run how many parts were due, retested, recovered or failed, a Sankey of where run 1's fails went, a trajectory chart and a run-to-run scatter.
-The **ID audit** finds IDs shared by different parts and placeholder values.
-**Recovery by failing value** finds a hard-bad zone, which **Use as hard-bad range** sends to Bad Candidate.
-It starts with the first failing value, at most 10% recovery and at least 10 parts per zone.
-You can use each retest value and keep the observed range, widen it to the nearest recovered part or add a tolerance.
-
-### Correlation
-
-- **Unit correlation**: the same parts on two testers, paired by their IDs. Tests with different units are named and skipped without conversion. Eligible tests are CORRELATED, OFFSET or UNCORRELATED, with a bin-agreement matrix.
-  Pick an ID for each file; the starting thresholds are r of 0.9 and offset of 5% of the limit range.
-- **Test-to-test**: a Pearson or Spearman matrix with the strongest pairs.
-  It starts with Pearson, up to 60 tests and a minimum absolute r of 0.7; you can supply a test list.
-  Any scatter of two tests also offers **Parts ellipse** (off, 90%, 95% or 99%) in its chart options under **Statistics**, drawing a bivariate normal region expected to hold that share of parts (one per group in its colour) from all shown pairs when at least 10 non-singular pairs are present.
-- Choose **Functional failure matrix** under **Analysis** for the current dataset and part filter.
-  The initial selection takes up to 30 functional tests by failure count.
-  Choose up to 100 and set the minimum number of complete rows with both verdicts known.
-  A recorded failure wins over a repeated pass.
-  The conditional percentage uses rows where A failed and B had a verdict.
-  Phi measures association from −1 to 1 and is unavailable for a constant outcome.
-  A dash means unavailable or below the minimum, and zero is an observed value.
-  Select a cell to inspect parts, swap direction, check missing verdicts or mark a part.
-  Vector names come from recorded failures and may be absent.
-  Expand **Failure coverage** to rank tests by sole failures across the applied selection, even when the minimum jointly tested hides all pairs.
-  A failure is **sole** if every other selected test passed, **shared** if another failed, and **unresolved** if no other failure was recorded and at least one verdict is missing.
-  The three counts add up to the test's failures.
-  Stop-on-fail can hide later outcomes, so zero sole failures cannot establish that a test is safe to remove.
-  Select a nonzero count to see matching parts, mark a part or download the current page.
-  **Coverage CSV** exports all selected tests and their counts, and the HTML report includes both coverage and pairs.
-  Expand **Test redundancy & skip replay** (collapsed by default) to inspect parametric and functional tests together for unique, shared and unresolved catches, greedy covering sets, and skip replay with per-test time savings pre-filled from TSR `TEST_TIM` when the file carries it (typed values override the file).
-  Pins of one multi-pin record count as one test record (shown with its pin count), so pins never cover each other and skipping any pin skips the record.
-  A failing result on a good-binned part is not a catch; catches and replay outcomes count only bad parts, and every test is judged against all non-ambiguous tests in each file even when the table is narrowed by kind.
-  A test with zero unique catches, at least the minimum failing bad parts (default 5) and complete evidence is labelled caught nothing alone in these files, never safe to remove; stop-on-fail gaps are counted as not enough evidence in the same summary line.
-  Tick tests to replay skipping them on the same or separate check files (changing **Choose from** clears ticks until redundancy is run again); skipped keys missing from a check file are reported per file, and parts caught only by a same-name test under another number are counted as unknown.
-  Replay checks each source in a merged file separately and lists renumbered catches in the table and exports.
-  A renumbered test contributes no time saving unless you tick its own key.
-  Optionally enter per-test times in ms (one box per ticked test, or paste/load two-column text by test key or unique test number; window-only, since STDF stores no per-test time) to compute per-part time removed from what each replayed part actually executed, total and mean per part, share of recorded part test time over timed parts, lower-bound notices for untimed skipped tests, warnings when entered times exceed recorded part test time, and a parallel-site note when several sites are present.
-  Enter one time for a multi-pin record, shared by all pins.
-  A test that ran with an unknown verdict still contributes time, without changing which tests count as catches.
-  Separate the key and milliseconds with a tab, semicolon or comma and quote fields containing the separator.
-  Use a tab or semicolon for decimal commas.
-  Changing **Choose from** or **Check on** clears entered times.
-  Changing ticks keeps the times and clears the old replay.
-  Review escaped and unknown bad parts page by page, and export full matching parts (up to 10,000) with all warnings and entered times as CSV or HTML reports.
-  Stop-on-fail can hide joint outcomes.
-  Export all included pairs as CSV or HTML, or download the current page of parts.
-- **Target**: tests ranked by their correlation with fail or with another test.
-  It starts with Spearman and offers Pearson.
-
-### Statistical Bin Limits
-
-Under **Experimental**, assign whole lots to history or independent evaluation.
-Use files from one product, program, revision, step and mode.
-Select a saved lot result for custom retest assignments.
-Choose yield, hard bins or soft bins, then choose a lot or wafer and first or final pass.
-Preview the population to check exclusions and available bins.
-Automatic bin selection covers rejects.
-For a pass or unclassified bin enter its number and choose a direction.
-
-Each eligible group contributes one rate.
-Estimation settings control the historical yield floor, minimum groups, percentile, outlier multiplier, resampling count and seed.
-The default minimum is 50 groups.
-Compare the full and trimmed history estimates before reviewing evaluation flags.
-The floor applies to whole historical lots before the part filter, and trimming applies only to history.
-Zero median absolute deviation leaves a series untrimmed.
-**Outlier cut-off (robust σ)** sets how far from the median a lot must be to be left out of the trimmed estimate; the default is 6, the usual practice, and a larger value keeps more unusual lots.
-Margins are observed rate minus limit in percentage points.
-The experimental defaults are unvalidated and resampling cannot establish an unseen tail.
-Use CSV for limits or observations and HTML for the settings, exclusions and results.
-
-#### Control chart
-
-In Statistical Bin Limits, set **View** to **Control chart** and select whole lots for history and later evaluation.
-Choose pass yield, one hard or soft bin number, or a numeric test from the first history file, then **Draw chart**.
-The same run selection, part filter, exclusions and historical yield floor apply.
-Each point counts equally, even when the number of parts differs.
-For a test mean, n counts finite readings with matching units and Parts counts all selected parts.
-Groups without readings are excluded.
-
-Points are equally spaced in order of earliest contributing file start (UTC), with ties ordered by history before evaluation, lot ID and wafer ID.
-Wafers from the same file share its start time.
-Groups with a missing contributing start time are counted and excluded.
-The upper chart shows individuals and the lower chart shows absolute differences between neighbours.
-The first history point has no moving range (MR).
-The first evaluation MR uses the last history point, and runs continue across the dotted boundary.
-Only history sets the mean and sigma (mean historical MR divided by 1.128).
-Individual limits are the mean ± 3 sigma and MR limits are zero and 3.267 times mean MR.
-Rate limits beyond 0–100% show as **none**.
-Below 20 history points the limits are provisional.
-Below two or with zero mean MR there are no limits or flags.
-
-Only **Beyond 3σ** starts on for individuals.
-Enable nine on one side of the mean, six rising or falling, or two of three beyond 2 sigma on the same side.
-Comparisons are strict, so equality with a threshold never counts as beyond it.
-A point on the mean breaks a side run and equal neighbours break a trend.
-Crosses mark the last point of each matching window and any MR above its upper limit.
-Hover or read the table for the rule names.
-**Points CSV** exports all plotted points and **HTML report** includes settings and exclusions.
-For scripts, run `stdf-cypher ops run control_chart synthetic_samples/plain/demo/synthetic_demo_lotA.stdf -s ids=0 -s group=wafer -s floor=0`.
-
-### Gage R&R
-
-It opens on the runs of the active lot.
-Choose up to 32 files in trial order, then **Run study** to separate measurement variation from part variation.
-The part filter applies first.
-Auto uses wafer and die coordinates when available in every file, otherwise part text.
-A lot result cannot be part of a study, as it repeats the readings of its runs.
-Choose a matching key explicitly for logged IDs or other identifiers.
-Each identity test must match by number and name in every file.
-Only use part ID if its numbers really identify the same parts across trials.
-Group by file, tester node, load board, site or custom label (equal labels combine files), up to 32 appraisers.
-One appraiser measures repeatability alone.
-
-By default a part must pass every trial.
-For each numeric test, keep the first r finite readings per part and appraiser, in file and test order.
-Choose r ≥ 2 to retain the most readings with at least two complete parts, breaking ties toward more trials.
-Fewer than ten parts or three trials triggers a warning.
-Functional tests, missing tests and incompatible units are skipped.
-Gage uses the limits shared by the retained readings.
-If they vary, the warning shows the nominal limits used for tolerance.
-These come from the first file unless it states a different unit, in which case they come from the first retained reading’s file.
-
-**ANOVA** fits crossed random effects with p parts and a appraisers.
-Repeatability variance EV² is the error mean square E.
-With interaction mean square I, interaction variance is (I − E)/r, appraiser variance is (MS appraiser − I)/(p × r) and part variance PV² is (MS part − I)/(a × r).
-Negative estimates become zero.
-When the interaction F test gives a probability above 0.25, combine its sum of squares and degrees of freedom with error, use that pooled mean square for E and I, and set interaction variance to zero.
-With one appraiser use E for I.
-Reproducibility AV² adds appraiser and interaction variances.
-
-**Average and range** uses EV = mean cell range / d2(r), AV² = max(0, (range of appraiser means / d2*(a))² − EV²/(p × r)) and PV = range of part means / d2*(p).
-For a normal sample with unit variance, d2 and d3 are the mean and standard deviation of its range, and d2* = √(d2² + d3²).
-The range chart upper control limit is mean range × (1 + 3 × d3(r)/d2(r)).
-
-GRR² = EV² + AV² and total variation TV² = GRR² + PV².
-Percentages use 100 × k × component / tolerance or 100 × component / TV.
-Set k to 6 (default), 5.15 or another positive value.
-Tolerance is high minus low, or twice the absolute distance from the mean to a lone limit.
-Without positive tolerance the grade uses total variation.
-By default GRR through 10% is acceptable, through 30% marginal and above that unacceptable.
-Change both bounds under **Result thresholds**.
-Distinct categories (NDC) = max(1, floor(1.41 × PV / GRR)), blank when GRR is zero.
-
-The worst test opens first; tests without a tolerance come after the others.
-Select a result count to filter the tests, or a test row to inspect its charts.
-The reading, range and box charts show up to 60 parts, spread evenly from the lowest mean to the highest, while the estimates use all retained parts.
-Crossing mean lines suggest interaction.
-Click a part marker to look it up in Part Trace.
-
-### ANOVA
-
-One-way ANOVA (F, p, eta squared), Kruskal-Wallis and Brown-Forsythe/Levene for every test, against site, head, wafer, file, bin, X, Y, the loadboard or any test's value.
-P-values are corrected with Benjamini-Hochberg.
-**Factor** starts at site and **Min parts / group** at 5.
-Click a test for its group means and box plots.
-
-### Abnormal Test
-
-**Site score** shows the worst Site misalignment score against the first eligible head and site.
-**Repeated readings** lists unusually long runs of identical numeric readings at a head and site in one file.
-Missing readings and other sites do not interrupt a run.
-The minimum length is 5 and can be lowered to 3.
-The check skips values that are common in the file, constant tests and tests whose readings often repeat by nature, such as a wafer number or die position.
-Click a run to open the test.
-You can also add this table to a report.
-
-The tests where one part reads off from the other parts, or one site from the other sites, also in a file of a few parts.
-
-- **A part** is held against the other parts of its site, or of the whole file when its site has fewer parts than **Parts a site needs** (5 by default): its distance from their median, in their sigma.
-  Each part is left out of what it is measured against, so in a file of six parts the odd one does not hide itself.
-  **Part σ** is that distance made fair across file sizes: with few parts to go by it counts for less (a Student t prediction), and among many parts the largest by chance is not off (the chance is scaled by the number of parts of the test, also when each part is read against its own site, so more sites do not mean more flags).
-  Among many parts, the sigma is that of the bulk of them, so a few far parts (opens, shorts) do not widen it and hide themselves.
-  So 2.5 means about the same in a file of six as in one of thousands; plain parts flag a test about once in a hundred.
-- **A site** is held against the other sites: its median's shift from the median of the other sites' medians, in the sigma within a site; **Spread ×** shows when a site spreads more than the others.
-- A part is off past **Part off at, σ** (2.5 by default), a site past **Site off at, σ** (1.5), and both only when the gap is at least **Least gap, % of limits** (1%) of the limit range, so a tight test does not flag a wobble no one would see.
-  A test without both limits takes the gap as a % of its median, or of the spread of its values when the median is 0.
-
-**Within the limits only** (off by default) takes only the results inside the limits that apply to each part, so the page finds passing parts that read a bit off rather than the parts the tester already failed; left off, every result counts.
-**Defaults** restores the four thresholds and the limits-only choice.
-The tests list shows, for each test, the **Odd part ID** and **Its site**, and the **Odd site**; filter **Its site** with `=7` for the tests whose odd part is on site 7.
-It puts flagged tests first (**Flag**: PART, SITE or both) and shows only those at first; its filter under Flag shows them all.
-Click a test to open four chart cards by site with the same controls as Test (This file).
-The trend rings the parts furthest off, and right-clicking a point marks it across the app.
-
-### Abnormal Part
-
-Five detectors combined into one score per part: robust z (median and MAD), static PAT limits, wafer nearest-neighbour residual, Mahalanobis distance and Isolation Forest.
-Each detector starts enabled; robust k, PAT k, NNR k and the forest cutoff start at 6, 6, 5 and 0.62.
-Turn on **passing parts only** to screen just the good parts, then click **Detect**.
-Each part lists its top contributing tests.
-Pick a wafer for the anomaly map when several are available, or click a flagged part for its results.
-The **Unit** column shows CWXY when the configured tests have results for the part, then ULT (part text) or another configured identity.
-It shows **No ID** when the row has no usable identity.
-The Part ID index is available separately through **Columns**.
-Use the table's **Columns** menu to show the individual identifiers.
-For Wafer, X and Y, **Coordinates** can use CWXY with STDF records as a fallback, or use the STDF records throughout.
-Choose a **Chart test** for its histogram, trend, box plot and probability plot by site.
-Tick one or more rows and click **Mark selected**, or click **Mark shown** to mark all rows matching the table search, up to the session's 50-part limit.
-The marks appear in the side panel under **Marked parts**.
-**Use as filter** immediately applies a part filter for the listed flagged parts.
-
-### Machine Learning
-
-PCA with k-means clustering, and a class-balanced random forest that predicts pass and fail, hard bin, soft bin, site or a test value.
-PCA starts coloured by cluster, with automatic cluster count and up to 150 features.
-You can set a cluster count or colour by pass or fail, site, hard bin, wafer or file.
-The forest starts with pass as the target, 100 trees and a maximum depth of 12.
-It shows feature importance, ROC AUC, a decision threshold tuned on out-of-bag data and a confusion matrix or predicted-versus-actual plot.
-
-### Marker Search
-
-Which tests set one population apart from another: file A against file B, or a group of parts against the rest of one file (optionally with drift against a second file of the same units).
-It starts in file mode if several datasets are open and group mode otherwise.
-Use separate filters for A and B, or enter the group and an optional reference filter in group mode.
-Tests match by number and name by default; you can match by number alone or name alone.
-**Marker candidates** ranks every test by several signals at once: separation, tails, PAT, ANOVA, drift, correlation break and a random forest. Tick the **Score methods** that count; the ranking follows at once without running again.
-Below it: box plots of the top tests, a volcano plot, bin deltas and the full two-way table (mean and median shift in sigma and in % of the limit range, sigma ratio, Welch t-test, Kolmogorov-Smirnov and Benjamini-Hochberg q-values).
-
-### Match Part
-
-Finds the same physical parts in two files by part text, wafer and X/Y, or datalogged tests, and makes a `$name` part set in both.
-The key picker also offers PRR Part ID as a manually selected file index.
-If the file has no usable identity, pick one in **Settings > Part identification**.
-Pick each file, its ID and its filter separately.
-A repeated ID is a retest of one part, and its last test is paired.
-An ID that several dies of one file share, such as wafer, X and Y tests read without their offset tests, names no single part: those parts are left unpaired, and a note says how many.
-Such dies are told apart by the wafer, X and Y of their part records, so a file without them, such as most final test files, cannot be checked this way.
-Correlation, Bad Candidate, Failure Investigation and Kill & Catch leave them out too.
-From there: find marker tests, make matched and unmatched datasets, open Split with the groups filled in, the **dual view** (test X of file A against test Y of file B over the same units), and all results of one matched unit side by side.
-The dual view starts by colouring parts by A's pass or fail and lets you change the field and which file supplies it.

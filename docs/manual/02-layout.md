@@ -1,39 +1,54 @@
 # The window
 
-The window has five parts: the side bar on the left, the banner at the top, the page in the middle, the side panel on the right and the status bar at the bottom.
-The banner only names the page and its tab; the active dataset and the filters in use are at the top of the side panel.
+The page sits between the side bar on the left and the side panel on the right.
+The banner names the page and its tab, and the status bar runs along the bottom.
+The active dataset and filters stay at the top of the side panel.
 
 ## Workspace and Classic
 
 The app has two layouts, switched at the bottom of the side bar (or with Ctrl+K, *Switch to the Classic layout*).
 Your choice is kept, and your dashboard, filters and files stay as they are.
 
-- **Workspace**, the default, keeps your files, the open lot and the settings on the left, and the dashboards, pages and insights on the right, under Chipper.
-- **Classic** lists every page in the side bar, as earlier versions did.
+**Workspace** is the default layout.
+It starts with **Files**, **Data** and **Appearance** on the left and **Chipper**, **Pages** and **Insight** on the right.
+**Classic** lists the pages in the side bar and has no movable sections.
 
-In Workspace:
+### Workspace sections
 
-- **Side bar:** under the File list are the **Lot** card (step, program, yield and files of the lot; its **⋯** has the lot's actions), **Records**, **Datalog** and **File Tools**, then **Recent files**, the watched folder and **Sessions…**, each shown only while it has something to show.
-  At the bottom are the theme, how numbers are written, whether AI is on, and the gear for all settings.
-- **Chipper** stays at the top of the side panel, above the tabs, with a small button in the corner of its bubble for the full page.
-- **Pages** tab: the dashboards, the ones you kept under **Mine**, then the other pages in their groups.
-- **Insight** tab: what stands out in the lot, told step by step (see [Insight steps](#insight-steps)).
+- **Files** lists open datasets, groups and lot results.
+- **Data** opens Records, Datalog and File Tools, with the watched folder and saved sessions when available.
+- **Appearance** holds the colour theme, light and dark switch, number format, AI and settings shortcuts, and the Workspace/Classic layout switch.
+- **Chipper** shows tips and answers questions when AI is on.
+  The button in its bubble opens the full page.
+- **Pages** lists your dashboards and groups of pages.
+- **Insight** shows what stands out in the lot (see [Insight steps](#insight-steps)).
+
+Drag a section's grip or heading to change the order or move it to another edge of the page, including an empty or collapsed bar (which opens while you hover over it).
+A line shows where the section will land; press Escape to cancel.
+You can also focus a section's grip and use the arrow keys to move it, or right-click the heading or open **…** and choose **Move to** or a direction.
+The top and bottom strips appear only when you put sections there.
+Drag the divider beside a section to size it, or drag the edge of a strip to change its height.
+Double-click the divider for the default size.
+Click a heading to fold or open the section, or drag the divider until it folds.
+Sections in the same top or bottom strip fold together.
+Choose **Reset layout** in a heading menu to restore the six sections to their starting places and sizes and open them all.
+
+### Dashboard tools
 - **Over the Dashboard**, a strip adds a chart with one click; hover a chart's button to see it with your data first.
   A dimmed button says why when you hover it, for example when the files have no wafers.
   **More…** lists every chart, table and card, and **Worth a look** opens the insights that need attention.
   **Slicers** shows the slicers, chart clicks, hidden widgets and the other tools of the dashboard; they always show while a slicer is in use.
 
-### Dashboards to look at
+### Dashboards
 
 **Dashboard** is your own: what you change on it is kept, as in Classic.
-**Summary**, **Yield**, **Bin**, **Test**, **Site** and **Wafer** are ready-made, with the main chart largest.
-Looking at one, or changing it, never touches your own dashboard.
-Changes to a ready-made one last until you open other files or close the app: **Keep** saves it under **Mine**, and **Reset** puts it back.
+**Add** makes another one (up to 24): blank, a copy of the one on screen, or started from **Summary**, **Yield**, **Bin**, **Test**, **Site** or **Wafer** with the charts your files can fill, the main one largest.
+It works with any file, and changing it never touches your own dashboard.
+**Keep** on an insight step adds that view the same way.
 
-**Keep** saves a copy of any dashboard under **Mine** (up to 24), which works with any file.
-Changes to a kept dashboard are saved as you make them.
+Changes to an added dashboard are saved as you make them.
 Its slices and filter are not, as they belong to one lot, and its test charts show each lot's worst test.
-Its **⋯** renames, duplicates or deletes it.
+The **⋯** of a dashboard renames, duplicates or deletes it; your own can be renamed and duplicated.
 The button with a large and two small boxes on a smaller chart, or **Make this the main chart** in its **⋯** menu, makes that chart the largest.
 Ctrl+Z undoes each of these.
 
@@ -75,19 +90,21 @@ Review the text before sharing.
 
 ## Side bar
 
-In Classic, the side bar lists the pages in groups: Explore, Investigate, Data and Experimental; in Workspace they are in the side panel.
+In Classic the side bar lists the pages in groups.
+In Workspace the **Pages** section lists them.
 Click a group heading to fold or unfold it; the app remembers each group.
-The **File** list under Home stays at the top while the pages under it scroll; it takes at most half the window's height and scrolls its files on its own. Fold it to free the room.
+A flask beside a page means it is still being tried out; Settings, Pages, hides any page.
+In Classic the file list under Home takes up to half the window height and scrolls on its own.
 Home is at the top, with the version on the same line: click the version to check for a new one. It shines with a dot while a newer version is out.
 A narrow sidebar hides the version first and keeps Help and Report a problem in reach.
-The **?** button at the top right opens this manual at the page you are on (F1 does the same).
+The **?** button beside the app name opens this manual at the current page, as does F1.
 Hover or select the lightbulb beside a heading or setting for its explanation.
 **Report a problem**, beside Help, opens a new issue draft in your browser.
 Settings is at the bottom.
-**Open files** under them opens the Windows file dialog; to open whole folders, drag them onto the window.
+**Open files** opens the Windows file dialog.
 You can also drop files and folders directly onto the window.
 
-The arrow at the bottom shrinks the side bar to one icon per group.
+The arrow at the bottom shrinks the side bar to icons for sections in Workspace or groups in Classic.
 Hover or click a group icon to open its pages in a flyout; the arrow keys and Escape also work there.
 
 Drag the inner edge to change the width, or focus the edge and use the arrow keys.
@@ -139,7 +156,8 @@ With no filter in use there is no chip.
 A filter can also come from **Filter to these** or from Search's recent filters.
 Search also switches good parts only on or off.
 
-Under them are small widgets (in Workspace, Chipper and then the **Pages** and **Insight** tabs):
+In Classic, widgets sit below the filters.
+In Workspace, Chipper and Insight have their own sections and Marked parts appears in Pages.
 
 - **Chipper**: a helper that shows facts about the data, tips about the app and sections of this manual (**Read more** opens them).
   Its messages all take the same room: a longer one scrolls inside its bubble, so the panel below stays put.
@@ -150,12 +168,14 @@ Under them are small widgets (in Workspace, Chipper and then the **Pages** and *
   When the marks hold more than one kind of ID (wafer, X, Y and part text, say), **Name by** picks the one each part is named by, on its chip and on the charts, for example CWXY or ULT; a part without that ID keeps its first. Right-click a chip for the same choice, to copy its IDs, find it in the files, show it on another page or unmark it.
 - **Insight**: ranked facts about the parts in scope, each from a fixed rule with its number: yield, top fail bin, most frequent first fail, a site or wafer at least 2 points under the rest, and tests under the Cpk warning threshold. Each has a button to the page that shows more and, where it fits, **Filter to these**.
 
-The arrow at the bottom collapses the panel to a thin rail with icons for search and help, the number of filters in use and a **×** that clears them, then one per widget; click one, or the rail, to open it again.
+The arrow at the bottom collapses the panel to a rail of icons.
+Click an icon to open its section or widget.
 A window 1,100 pixels wide or less starts with the panel closed, and opened there it floats above the page; click outside it or press Escape to close it.
 
 ## Status bar
 
 The status bar lists what is open: STDF files, parts, tests, size on disk, lots and test steps, and the filter in use.
+When part IDs repeat within a run, it starts with their number; click it to open [ID Check](04-pages.md#id-check).
 
 At the right, the resource monitor shows the CPU, memory and GPU the app uses, and the free share of the disk.
 Hover a chip for a short pause, or focus or click it, for system figures and app storage.
@@ -214,7 +234,7 @@ Site and Part Trail keep their workbench layouts and use the same card header on
 
 ### Leave out parts
 
-Right-click a reading chart in Test (This file, Compare or What-if limits) or a single-test Dashboard chart and choose **Leave out parts**.
+Right-click a reading chart in Test (This file or Compare), in Simulate, All tests or a single-test Dashboard chart and choose **Leave out parts**.
 With the keyboard, open **More** (⋯) and choose the same menu.
 On a scatter chart choose the X or Y test by name.
 The part filter leaves out the whole part and all its results from every page, yield count and filtered report.
@@ -236,7 +256,7 @@ Use the entries ending in **…** to enter other bounds and see a fresh count.
 
 Remove an individual chip with **×**, or choose **Put all parts back** to remove only the chart exclusions.
 **Undo** in the notification or menu and **Ctrl+Z** outside fields and dialogs step back through the last 20 chart exclusions across pages.
-On What-if limits, **Ctrl+Z** still undoes limit changes.
+On Simulate, All tests, **Ctrl+Z** still undoes limit changes.
 
 ### Chart grid and size
 
@@ -414,16 +434,16 @@ Closing a file drops its steps, and a step that no longer applies is skipped wit
 
 | Key | Does |
 |---|---|
-| Ctrl+Z | Undo the last analysis change outside text fields (on Test, What-if limits, undoes limit edits while any are on its stack). |
+| Ctrl+Z | Undo the last analysis change outside text fields (on Simulate, All tests, undoes limit edits while any are on its stack). |
 | Ctrl+Y / Ctrl+Shift+Z | Redo the last undone change outside text fields. |
 | `[` / `]` | Previous / next test in the selected list’s displayed order, or by test number on dashboard charts. Inactive while typing, with modifiers or with a dialog open. |
 | `Q` | With the chart card focused, open Quick controls. Use Tab or Shift+Tab to move, Space or Enter to choose and Escape to close. |
 | `L` | From the focused card, go to the layer checkboxes or the chart's Layers settings. Use Tab to move and Space to toggle a layer. |
 | `J` / `K` | From the focused card, move to the next or previous visible chart. Use Tab to focus a card. |
 | `[` / `]` in Gage R&R | Step through the filtered tests in table order and update the study charts. |
-| Enter / Escape | In Test, What-if limits, apply the edited limit / restore its last value. Leaving the field also applies it. |
-| Space | In Test, What-if limits, toggle a focused **Use** checkbox. |
-| Ctrl+Z | In Test, What-if limits, undo a step outside input fields, including **Use none** and **Use all** (last 20 steps). |
+| Enter / Escape | In Simulate, All tests, apply the edited limit / restore its last value. Leaving the field also applies it. |
+| Space | In Simulate, All tests, toggle a focused **Use** checkbox. |
+| Ctrl+Z | In Simulate, All tests, undo a step outside input fields, including **Use none** and **Use all** (last 20 steps). |
 | Ctrl+O | Open files |
 | Ctrl+Shift+N | New window (desktop app) |
 | Ctrl+K | Search |

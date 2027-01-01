@@ -8,10 +8,14 @@ Once every byte is read, the bar stays full while the dataset is built.
 
 ## File pane
 
-The **File** group in the side bar lists the open datasets.
-A dataset of several files shows them under its arrow, and the active dataset is marked.
+**Files** lists the open datasets.
+A lot result is one row, with its runs under its arrow, whichever folder they came from.
+Another dataset of several files shows them under its arrow, and the active dataset is marked.
 Click a dataset to switch to it: it becomes the active dataset, named at the top of the side panel, and the pages show it.
-The list stays at the top of the side bar while the pages under it scroll, and takes at most half the window's height; a longer list scrolls on its own.
+The Dashboard covers every open file, so it stays as it is, unless its filter names a file or it shows an insight step.
+In Workspace you can move and size [Files](02-layout.md#workspace-sections).
+In Classic the list stays above the pages and takes up to half the window height.
+A longer list scrolls on its own.
 
 ## Order
 
@@ -30,7 +34,7 @@ Your order lasts while the app window is open.
 - **Ctrl+click** adds a dataset to the selection or takes it out; **Shift+click** adds every dataset between the last one picked and this one.
 - **Select**, next to the filter box, shows a tick box on every dataset and group.
   **Done** hides the boxes.
-- **Ctrl+click**, **Shift+click** or the group tick box selects all datasets in the group.
+- **Ctrl+click**, **Shift+click** or the group tick box selects every row of the group.
   Repeat the action to clear the group from the selection.
 - With two or more selected, a bar above the list offers **Compare** and **Merge into one dataset**; **…** adds **Group them**, **Close** and **Clear the selection**, and so does a right click on any selected dataset.
 - Compare takes the selection as its entries, in the order they were picked.
@@ -40,15 +44,15 @@ The environment (such as `AMB` or `QA-HOT85`) comes from the step name or the fl
 **Info** above the File list or Home's **Open datasets** opens the same field picker, with Lot first when selected.
 Click outside the picker or press **Esc** to close it.
 **Default** goes back to the five, and **Clear all** shows none.
-The narrower the side bar, the fewer of them it shows; the first two always stay.
+A narrow list shows fewer fields but keeps the first two.
 Hover a dataset for all of them in full.
 
 The filter box matches file names, paths, lots, steps and group names.
-The **Recent** group starts folded and remembers whether you expand it for the rest of the session.
+In Classic, the **Recent** group starts folded and remembers whether you expand it for the rest of the session.
 Filtering reveals matching items even while the group is folded.
 Reopen up to five recent files and five recent folders from the group, or forget them from their right-click menu.
 The same menu and **Show all > Clear recent** on Home empty the whole list without touching files on disk.
-In the shrunk side bar, the Files icon opens the pane in a flyout.
+When the side holding Files is collapsed, use its Files icon to reach the list.
 
 ## Groups
 
@@ -63,6 +67,8 @@ Turning it off restores the file names of datasets named automatically.
 The gear opens Settings at [Auto lot](07-settings.md#auto-lot) when there is room for it.
 Each file, group or lot result that Compare compares carries its tag (D1, D2… for files, G1, G2… for groups, L1, L2… for lot results) left of its name; one taken out of Compare loses it, and the others are numbered again.
 A file opened on its own, from another folder or dragged in later, joins the group of the open files of its lot ID; without a lot ID in common, the group of the file it shares the most part texts with.
+A folder's group keeps the name you give it: files opened from that folder later join it.
+A lot result and its runs stay together: moving one moves them all.
 Files of one lot that are each on their own form a group named after the lot.
 A file you placed or took out by hand stays where you put it.
 **Merge into one dataset** makes a group of the merged dataset, listed first, and the files it was made of; no lot result is built for that group.
@@ -80,6 +86,7 @@ An F2 dataset name takes precedence over Auto rename.
 A file's tooltip names its run type.
 For an unmapped code, click **Choose run type** or use **Run type** in the dataset's right-click menu.
 That menu also lets you override a mapped code for an individual run.
+An **ID** badge means that part IDs repeat within a run; its tooltip gives the number, and [ID Check](04-pages.md#id-check) lists the parts.
 
 ## Lot results
 
@@ -130,7 +137,7 @@ Another app window uses the new values for files it opens after the change.
 ## Combining and merging
 
 Files opened together can be combined into one dataset under **Opening options** on Home.
-Files of the same lot and test step are offered for merging on **Merge, Split & Export**, where they can also be saved as one merged STDF.
+Files of the same lot and test step are offered for merging on **File Tools, Merge**, where they can also be saved as one merged STDF.
 See [Pages](04-pages.md#merge-split--export).
 
 ## Order of opened files
@@ -141,7 +148,7 @@ Part Trace starts with the runs from Compare, which follows the File list in aut
 ## Renaming
 
 The pencil button next to the Dataset picker, or *Rename* on Home or in the File pane, renames a dataset.
-The new name shows wherever the app names the dataset or its file: the File pane, chart titles and legends, Compare, Match Part, Summary, lot results built from it, the Drift Report and exported tables.
+The new name shows wherever the app names the dataset or its file: the File pane, chart titles and legends, Compare, Match Part, Summary, lot results built from it, Drift and exported tables.
 The file on disk keeps its name, and so do the recent files on Home.
 Renaming a dataset of several files names the dataset only; each file in it keeps its own name.
 

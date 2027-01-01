@@ -128,7 +128,7 @@ Use `--filter-a` and `--filter-b` to scope `compare` and put the filter in each 
 | `endurance FILE -o out.xlsx` | Endurance check of a looped file |
 | `watch FOLDER [--subfolders] [--once] [--min-yield N] [--settle-ms MS] [--max-mb MB]` | Watch a folder for newly finished STDF files and print one JSON line per file; `--min-yield N` exits non-zero in `--once` mode when a file is incomplete, still changing or empty, and when a file is below yield or unreadable |
 | `loop-compare OLD NEW -o out.xlsx` | Loop compare of an old and a new test program |
-| `synthetic-sample OUT` | A made-up STDF file for demos and tests. `--stop-before-id N` makes `N` parts fail before the traceability ID tests and is unavailable with `--touchdowns`. With `--retest-bins`, use `--first-stop-before-id N` to match a different early-stop count in the first run. |
+| `synthetic-sample OUT` | A made-up STDF file for demos and tests. `--stop-before-id N` makes `N` parts fail before the traceability ID tests and is unavailable with `--touchdowns`. With `--retest-bins`, use `--first-stop-before-id N` to match a different early-stop count in the first run. `--pins N` writes a file with pin records, a channel per pin and site, and tests linked to pins (`--pin-channels digits` for five-digit channel names). |
 | `ops list [--json]` | The app's operations, for scripts and AI agents |
 | `ops describe NAME` | One operation: its parameters (JSON Schema), effect and an example |
 | `ops run NAME [FILES...] [-s KEY=VALUE]... [--params FILE\|-] [--compact] [--html FILE] [--png FILE] [--bundle FILE]` | Run one operation, print JSON and optionally export a visual report |
@@ -318,6 +318,23 @@ stdf-cypher synthetic-sample lotA.stdf
 stdf-cypher synthetic-sample lotB.stdf --lot SYNTH_B --seed 2 --shift 0.6
 stdf-cypher synthetic-sample lotA_t2.stdf --meas-noise 0.3 --tester-offset 1.5
 ```
+
+## Ask Chipper
+
+`ask` puts one question to Chipper and prints the answer.
+
+```
+stdf-cypher ask "How is dynamic PAT calculated here?"
+stdf-cypher ask "Which test costs the most yield, and at which site?" lot.stdf
+stdf-cypher ask "What changed between these two lots?" lotA.stdf lotB.stdf --json
+```
+
+It uses the provider, model and agreement of **Settings, AI** in the app, and stops with a message when AI is off or not agreed to.
+What it sends is the same as in the app: the question, a summary of the first file, and the lookups the AI asks for.
+Lookups need **Let Chipper change the app** and the agreement that covers them; on the command line nothing is ever changed.
+The answer goes to standard output, and the names of the lookups to standard error.
+
+Without AI, `stdf-cypher ops run manual -s about="dynamic PAT"` finds the same text of the manual on your PC.
 
 ## Operations for scripts and agents
 

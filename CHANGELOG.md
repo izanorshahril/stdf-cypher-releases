@@ -2,6 +2,41 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.33: Simulate limits, edit files, relative tests (2027-01-01)
+
+### Added
+- **Simulate** is a new page that shows what a limit would do before you use it. Judge a recorded test, a delta, a matching or a formula by static PAT, four kinds of dynamic limits (by lot, last 30 units, all units so far, moving mean), Johnson, sigma, Cpk or your own limits.
+  The same simulation fits on a dashboard as a card.
+- **Yield loss** runs one limit method over all tests and many lots, and shows which tests survive and what they would cost in good parts.
+- **Limit Screening** is a new page. It shows the yield loss of new limits on every test, finds recorded relative tests, pairs each with its reference, checks them all at once and saves an Excel report.
+- **Formula** builds a calculated test from blocks or text, with ready-made examples to change and try on your data.
+- **Pins** and **Instruments** (experimental) show rejects by pin, channel and instrument, from the pin records in your file.
+- **File Tools** can edit an STDF: take out failing or chosen parts, and change part IDs, lot and site fields.
+  **Convert** turns ATDF, CSV and Excel into STDF, and STDF into ATDF.
+- **ID Check** shows part IDs that repeat in a run, and whether the run is clean, repeated or looped.
+- **Dashboard cards** read as a sentence whose words are menus. New cards and options: site map, volume map, named bin groups, rejects by bin, and grouping by day, week, month or quarter.
+- **Excel reports** sit beside the HTML ones.
+- **Pictures in Chipper:** paste or attach a screenshot to a question, if your AI provider takes pictures.
+- **Chipper** explains how a value is calculated, and can change display and file settings with **Undo**. AI settings, updates and profiles stay yours.
+- **Command line:** `edit`, `convert` and `ask` are new, and `ops run simulate` runs a simulation.
+- **How values are calculated** is a new chapter of the manual.
+
+### Changed
+- **Pages** are grouped as Overview, Diagnose, Predict and Data.
+- **File Tools, Datalog and Drift** are rebuilt and read from left to right: files, what to do, result.
+- **Workspace** sections can be moved, resized and folded. **Reset layout** puts them back.
+- **Files** shows a lot as one row with its runs folded under it.
+- **Dashboards:** have as many of your own as you like, and rename them.
+- **Long names** stay on one line and run to their end and back. Settings, Appearance sets how often.
+- **What-if limits** moved from Test to Simulate, **All tests**.
+- **Files with many tests** open faster.
+
+### Fixed
+- **Feedback in Chipper** keeps your own words, and lists names from your files so you can take them out before the issue page opens.
+- **Two windows** or a profile no longer put back each other's older layout.
+- **Final yield** counts a retest under the lot's first run, so it no longer stands as a bar near 0 %.
+- **The wafer card** no longer stacks dies of different wafers on one map.
+
 ## v0.4.32: Insight compares and exports (2026-12-30)
 
 ### Added

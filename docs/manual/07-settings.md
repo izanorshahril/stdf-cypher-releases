@@ -216,7 +216,7 @@ A saved profile from an older build that kept the old default loadboard test `51
 
 ## Pages
 
-Untick a page or tab to remove it from the side bar.
+Untick a page or tab to hide it in **Pages** in Workspace or in the side bar in Classic.
 Pages that depend on it leave with it, and Home, Help and Settings are always available.
 
 ## Appearance
@@ -317,23 +317,42 @@ The **Model** box fills automatically for a signed-in command-line provider or a
 **Load the models** refreshes the list, and you can also type a model.
 Model discovery sends no question, and the API's `/models` list leaves out a model id that contains the key.
 The reasoning-effort list asks for an effort (none to ultra), or leaves it to the model; a provider that does not take one ignores it.
-Chipper's panel has the same model box and effort list under **Ask**, and **↻ models**; changing them there needs no new agreement.
+Chipper offers the same model and effort choices under **Ask**, along with **↻ models**.
+Changing them there needs no new agreement.
 A question sends the question and a summary of the parts in view: the number of parts and the yield, the bins, the sites, the tests that fail most and the lowest Cpk, by test name, with their counts (a wafer is not named).
 The initial summary omits file names, lot or wafer IDs, part IDs and measured values.
 Changing the provider, any part of its address (scheme, host, port or path) or **Connect directly (no proxy)** asks you to agree again.
 For HTTP, Settings and Chipper show the full address and explain that the API key, question summary and lookup data travel unencrypted on the network.
+A picture goes to the provider only when you attach it, with that one question and each lookup round of its answer.
+The first picture for a provider asks you to confirm where it goes, and changing the provider takes an attached picture out.
+A question from the search box (**Ctrl+K**) never takes the picture along.
+The picture is drawn anew and made smaller when needed, so details hidden in the file, such as its name or location, do not go along.
+Everything visible in the picture does, including names and values.
+The signed-header custom API takes no pictures, and some models read only text: describe what the picture shows in words instead.
 **Show what a question sends** previews the initial request with the key left out, and **Test the connection** sends only "Reply with the word OK.".
-**Let Chipper change the app** lets an answer open a page, change the theme, light or dark, the part filter, the dashboard (add, update in place, take out, move, resize, hide, show or slice widgets), the Auto slicer **Fields**, or mark parts with instrument alarms, and rename or close the dataset in view or open a drafted issue in your browser after you confirm.
+**Let Chipper change the app** lets an answer open a page, change the theme, light or dark, a display or file list setting (below), the part filter, the dashboard (add, update in place, take out, move, resize, hide, show or slice widgets), the Auto slicer **Fields**, or mark parts (with instrument alarms, by a filter, by their IDs, or those whose ID repeats in the run), and rename or close the dataset in view or open a drafted issue in your browser after you confirm.
+Ask for a setting in your own words, for example "run long names every 15 seconds", "write results with metric prefixes" or "hide the Gage R&R page".
+Chipper may change these, each with Undo:
+
+- The look: fonts, accent, glow, glass, corners, background, chart effect and fill, chart and gradient colours, cell colours and the bad, warning and good levels of Cpk, yield and bad parts.
+- How often long names run, the number format, the order of the files, the layout, the side bar, and which pages show.
+- Auto rename, whether identification tests are ignored, and the resource warnings.
+- Auto group and Auto lot, after you confirm.
+
+It cannot change the AI settings, profiles, updates, folder watch, lot history, or how parts and lots are matched, and it cannot reset anything.
+
 When you specify both a test and an alarm ID, Chipper marks only parts with both on the same record.
 Alarm records identify tests by number, so Chipper cannot distinguish tests that share a number.
 Choose **Draft feedback locally** or begin a question with `/feedback`, for example `/feedback blank histogram after a site filter`.
 Chipper processes this request locally and leaves it out of later questions to the AI provider.
 Ordinary AI questions still use the provider and the sharing settings above.
-The draft uses general descriptions, suggested steps with synthetic data, app version, operating system and counts of files, parts, tests and observed sites.
-It can include recognized public equipment names you mention.
-Private names, IDs, file paths and free text are excluded from the draft.
-Check the preview before confirming because opening the browser shares the displayed text with the issue site.
-You can edit the issue before submitting it.
+The draft keeps your own words and adds the app version, operating system and counts of files, parts, tests and observed sites.
+When the request only points back, as in "report this issue", the draft starts from your question before it.
+Edit the title and text in the dialog before anything opens: the issue page is public.
+The dialog lists names in the text that come from your open files (such as file, lot, product, program, tester, operator, wafer and test names), file paths and mail addresses, and **Take them out** replaces each with "[name]".
+It cannot recognize names that are not in the open files or names of one or two letters, so read the text once yourself.
+Opening the browser shares the text with the issue site, and you submit it there.
+To add a picture to an issue, paste it into the text box of the issue page.
 Under an agreement that covers lookups, it can also open a file of **Recent** after you confirm: Chipper is sent the names of your recent files that are not open, never their folders, and **Undo** closes the file again.
 With app changes on, a question also sends the names of the pages and themes and the dashboard's widgets.
 Under the new agreement, Chipper can run up to six read-only lookups per question on open datasets.
@@ -401,7 +420,7 @@ A program name that leads to a script or any other file than a program is refuse
 If the settings change while a question is out (here or in another window, even AI turned off and on again), it is not sent if it has not gone yet, its answer changes nothing, and a rename you confirm later checks them again; once one does not hold, the rest of that answer is not done either.
 An answer that comes after you went to another page (or left it and came back, or opened another of its tabs), or shut Chipper, changes nothing; the answer is still shown.
 A window that shows AI settings older than the ones saved (another window changed them) saves nothing, agrees to nothing and asks nothing until it shows the new ones, which it then does.
-With AI off, the side panel keeps the Ask box hidden and Chipper may mention AI settings in its rotating tips.
+With AI off, Chipper hides **Ask** and may mention AI settings in its tips.
 After enabling AI, check the connection status in Settings if the Ask box needs more setup.
 If the provider answers with a redirect to another address, the request stops there and says so: set that address and agree again.
 An answer that comes back after you opened another file, or changed the dashboard, does nothing; it lists what it would have done.

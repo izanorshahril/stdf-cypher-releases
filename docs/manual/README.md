@@ -17,3 +17,4 @@ In the app, press F1 or use the help button at the top of the side bar or side p
 7. [Settings](07-settings.md): part identification, labels, die coordinates and the other shared settings.
 8. [Command line](08-command-line.md): commands, options and examples.
 9. [Troubleshooting](09-troubleshooting.md): common problems, where files are kept and how to report a bug.
+10. [How values are calculated](10-calculations.md): the formula behind each common value.
