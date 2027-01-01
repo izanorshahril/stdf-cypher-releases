@@ -223,6 +223,14 @@ Pages that depend on it leave with it, and Home, Help and Settings are always av
 
 Theme, mode, type, accent, effects, chart colours and gradients (see [Look and themes](06-look.md)).
 
+The desktop app fits the screen by default.
+On a 1920 × 1080 screen it uses 100% even if Windows uses 200%.
+Tick **Follow the Windows display scale** to use the Windows size on every screen.
+The desktop window changes at once.
+A separate app window opened by the browser uses the new size the next time it starts.
+This choice applies to all profiles and **Reset app settings** turns it off.
+In a browser tab, use the browser's zoom instead.
+
 ## Formatting
 
 ### Numbering
@@ -242,9 +250,12 @@ Your last choice is kept for each of the two, also after a restart.
 ## Resource monitor
 
 The monitor at the right of the status bar is always shown (see [Layout](02-layout.md)).
+Click it for details at any time.
+Hover or tab to it for details only when a low resource or a count of other copies shows in amber.
 
 - **Look for other copies of the app when it opens** is on by default.
   In the desktop app it searches the fixed drives in the background and warns about older, preview or several copies; the resource monitor lists them.
+  Turning the search off hides the count.
 - **Warn when free falls under** sets a separate threshold from 0 to 50% for CPU, memory, GPU and disk, each starting at 5%.
 
 ## Lot history

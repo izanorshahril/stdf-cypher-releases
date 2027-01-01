@@ -253,6 +253,9 @@ They read that exact test or pin and exclude parts with no numeric reading.
 Filter by applies to every widget and the slicer counts.
 Starting the app clears Filter by, chart selections, slicer values, and focused tests while keeping the widget layout.
 When the open files change, the Dashboard keeps selections whose targets still exist and shows a toast for any that it clears.
+A chart whose own test is in none of the open files takes one of the tests most parts fail, also when the app starts again.
+A dashboard you kept under a name keeps its tests; only the one on screen changes.
+The other pages let go of a test or a filter in the same way, and the part filter is cleared when no part of any open file matches it.
 Clear it from its chip alongside the slicer chips.
 Remove individual slicer chips with **×**, or select **Clear all** to drop the dashboard slice.
 Click a hard bin, soft bin, site, wafer, file or lot yield bar to select its parts within the current slice.
@@ -467,7 +470,8 @@ Calculated readings do not change verdicts, failure counts, bins, yield or writt
 The tests on the left, the charts of one test in the middle and the statistics of each layer on the right.
 
 - **Lock test** (on by default) keeps the chosen test and the filters of the test list when you open another file.
-  When that file has no such test, a **no test** warning says so; the test stays locked for the files that have it.
+  When that file has no such test, a **no test** note says so and the page shows the test most of its parts fail; the locked test comes back with a file that has it.
+  When no open file has the test any more, as after changing to another product, the page starts again on the new file.
   Untick it to open each file on the test most of its parts fail, with the list filters cleared.
 - The Cpk column is shaded by the Cpk rule (see [Look and themes](06-look.md#conditioning)); failing tests are red.
 - Four chart cards: histogram, trend, box plot and normal probability plot.
@@ -832,6 +836,34 @@ Choose **All tests** to inspect an unchanged test or select a row to see its sou
 Check population warnings before interpreting changes in coverage, test time or capability.
 **Bins** compares hard and soft bin definitions and counts, with percentages taken over complete binned parts (excluding partial records and, for soft bins, missing soft bins).
 CSV exports the visible rows and HTML includes the complete comparison and mapping decisions.
+
+Choose **Show → Release check** to see which tests need review before replacing the reference program.
+The check uses the same pair decisions, part filter and retest rules as **Impact**.
+Product, step, mode and run basis must match.
+The reference pools all its lots, while each candidate lot is checked separately, up to ten lots.
+Files with the same lot ID share a result, and each file without a lot ID counts as a separate lot.
+
+**Fail %** is 100 × parts flagged as failing this test / parts tested on it.
+**Fail rate** flags a candidate rate above 0.2% when **Fail drift %** = 100 × (candidate rate − reference rate) / reference rate also exceeds 30%.
+At zero reference failures, drift is undefined and any positive candidate rate meets the drift condition.
+Functional tests use only the fail rate.
+
+**Mean** and **Sigma** use finite readings from parts that passed the program, converted to reference units.
+For each statistic the change is 100 × |candidate − reference| / reference width, with sample sigma using divisor n − 1.
+The width is upper minus lower limit, or twice the distance from the reference mean to a single limit.
+Either change above **Shift %** (10 by default) flags the test.
+Missing, varying or nonpositive reference widths prevent these checks.
+**Min readings** defaults to 30 tested parts on each side for fail rate and 30 good readings on each side for shifts.
+Sigma always needs at least two readings.
+The four settings last for this window.
+
+**Check** means at least one lot raised a flag.
+Otherwise an incomplete comparison shows **Cannot compare** (including different kinds or incompatible units) or **Too few**.
+Only fully judged pairs without flags show **OK**.
+The table puts the most flags first and breaks ties among flagged lots by the largest candidate fail percentage or shift.
+**Limits changed** covers all candidate lots.
+Select a pair to see its recorded details and the result for each lot.
+Ask Chipper “Which candidate lots need review before release compared with the reference file?”
 
 ### Part Trail
 
@@ -1333,9 +1365,9 @@ Rules are also shown as part filters, such as `t[1290] > 20.723`.
 
 ### Limit Screening
 
-Which tests can take a tighter limit, or a relative test, without losing yield, and whether the relative tests a program already has are right.
-**Yield loss** finds the tests worth it over many lots; **Validate** checks the tests once they are in the program.
-**Report** and **Excel** save each of them, and Reports, **From a page**, makes the same from the setup of the page.
+Which tests can take a tighter limit, or a relative test, without losing yield.
+**Yield loss** finds the tests worth it over many lots; **Validate**, under Simulate, checks the tests once they are in the program.
+**Report** and **Excel** save it, and Reports, **From a page**, makes the same from the setup of the page.
 
 ### Limit Screening, yield loss
 
@@ -1347,10 +1379,11 @@ The work goes in this order.
 1. Choose the method, then set **K** and the **Target loss %**, for example 0.1 or 0.3.
 2. Choose **Pick within target**, or tick tests one by one.
 3. Read the yield loss of the picked tests together, above the chart. A part that several tests reject counts once.
-4. Put the limits or the relative tests in the program. **Validate** checks relative tests and names the picked ones that have none yet.
+4. Put the limits or the relative tests in the program. **Validate**, under Simulate, checks relative tests and names the picked ones that have none yet.
 
 | Method | How a reading is judged |
 |---|---|
+| From a file | Check good parts against imported limits, keeping any tighter recorded side. |
 | Static PAT | Median ± K robust sigma of the good readings of all these lots together. |
 | Dynamic PAT | The same for each lot, each wafer or each site of a lot. |
 | Mean ± K sigma | Mean and sample sigma of the good readings of all these lots together. |
@@ -1368,10 +1401,26 @@ The limits are judged on the lots they were set from, so later lots can lose mor
 | Compare K | Up to 8 more K, each with its loss in a column of its own. |
 | Not judged | All units so far: how many good parts at the start of each file only build the mean and sigma. |
 | Min readings | The other methods: the fewest good readings that limits are set from. |
-| By site, By file | All units so far: whether each site keeps a mean and sigma of its own. Both start again at each file. |
-| Good parts, All parts | All units so far: the parts that enter the mean and sigma. Only good parts are ever counted as lost. |
 
-With all units so far, a part is rejected when it lies K sigmas or more from the running mean, itself included, and a rejected part does not enter the mean and sigma of later parts.
+For Static and Dynamic PAT, **Robust sigma** uses 1.4826 × median absolute deviation (MAD) by default or (Q3 − Q1) / 1.349 for IQR.
+Earlier setups and scenarios keep MAD.
+
+Choose **K from data** for Static PAT or Mean ± K sigma to pool finite readings from passing parts in the selected files.
+**Normal** uses the Anderson-Darling test at 5%, with too few readings or distinct values marked as unavailable.
+The center and sigma are the median and selected robust sigma for Static PAT or the mean and sample sigma for Mean ± K sigma.
+For each s from 3 to 6, p is the probability below −s on the standard normal curve.
+With q the linearly interpolated sample quantile, K low = (center − q(p)) / sigma and K high = (q(1 − p) − center) / sigma.
+A dash means fewer than 1 / p readings or no usable spread.
+**Furthest** uses the minimum and maximum instead, so the fitted limits include every good reading before rounding and capping.
+Click either number to apply both sides to that test, or use Undo to restore the previous K.
+The table stays open while you set more tests.
+The **K** column shows low / high when they differ.
+Typing one number sets both sides and clearing it restores the common K.
+**Lowest K in target** compares only equal-sided settings.
+Ask Chipper “What low and high K match the three-sigma tails of my passing readings with Static PAT and IQR?”
+
+With all units so far, each site of a file keeps a mean and sigma of its own, and only good parts enter them.
+A part is rejected when it lies K sigmas or more from the running mean, itself included, and a rejected part does not enter the mean and sigma of later parts.
 A reading outside the recorded limits of its test does not enter them either.
 With the other methods, a reading already outside its recorded limits is not counted as a loss, and a new limit looser than the recorded one keeps the recorded one.
 
@@ -1390,45 +1439,22 @@ Click a test to see its trend, with the rejected parts marked, in its worst lot.
 
 The chart shows the loss by lot, by site, or as a map of both; the dashed line is the target.
 
+**Load limits** switches to **From a file** and picks the enabled tests that matched.
+Each new lower limit is the greater of the file and recorded lower limits, and each new upper limit is the lesser of the two upper limits.
+A blank or open side keeps any recorded bound.
+Loss % = 100 × distinct passing parts newly outside at least one picked limit / selected parts.
+**Save limits** writes the picked tests, or all judged tests if none are picked, for methods with fixed limits.
+Ask Chipper “How many passing parts would be lost with a new low of 2 and high of 4 on test 1:T?”
+
 **Export CSV** saves two files, for the picked tests or for all when none is picked: one with a row for each test and a column for each site, one with a row for each lot and site and a column for each test.
 Methods with one pair of limits for all lots add a third file with the new and the recorded limits of each test.
 **HTML report** saves one page with the charts, the summary, the lots above the target and the tests, and the trend of the worst test in up to ten of those lots.
 Print that page from a browser to get a PDF.
 
-### Limit Screening, validate
-
-Checks all relative tests of a file at once, in place of a spreadsheet for each.
-Every unit of every test is compared with the correct result, worked out here from the readings of its reference test.
-
-The list fills itself.
-A test is taken as a relative test when its name holds the word *relative*, when *REL* stands beside the name of another test, or when its readings are the correct result of another test.
-Its reference is found the same way, by name and by readings.
-
-| Column | What it shows |
-|---|---|
-| Result | **Matches** when every unit agrees, **Differs** when one or more do not, **No reference** when none was found, **No readings** when no unit has both. |
-| Reference | The test it was checked against. Click it to choose another; the arrow button beside a chosen one pairs automatically again. |
-| K | The K of the running set, from the test's own limits, or 6 when it has none. Type another to replace it. |
-| Units, Differ | How many units were compared, and how many of them do not agree. |
-| First wrong part | The first unit that differs, with its recorded and its correct value. A running value goes wrong from one unit on, so look here first. |
-| Largest Δ | The largest difference of any unit. |
-| Note | **Follows** names the test the readings really come from, when the program computed a relative test from another reference than its name says. |
-
-A unit agrees within 0.002, or within what the rounding of its reading can do where that is more.
-
-**All**, **Differ**, **Match** and **Not checked** choose the rows shown.
-**Relative tests** adds tests the list did not find: type a number or part of a name, tick the tests, or choose **Add all** to take every match.
-The cross at the end of a row takes a test out.
-Click a test's name to open it on the Scenario tab, with its chart, its running mean and every unit.
-
-**By site** starts the running mean again at each site, **By file** only at each file.
-The list, the references and the K values are kept for this test program, so the next STDF of the same program is checked as it opens.
-A filter that leaves out units also leaves them out of the running mean; a note says so.
-
 ### Simulate
 
-**Scenario** simulates one result, **Formula** builds a formula from blocks, **Yield loss** shows what new limits on every test would cost over many lots, **Validate** checks every relative test the program recorded, and **All tests** tries new limits on many recorded tests.
-Neither changes the file, its results or any other page.
+**Scenario** simulates one result, **Formula** builds a formula from blocks, **Validate** checks every relative test the program recorded, and **All tests** tries new limits on many recorded tests.
+None of them changes the file, its results or any other page.
 
 ### Simulate, scenario
 
@@ -1466,15 +1492,19 @@ return T1000 - sum / n
 ```
 
 **Running deviation example** fills in the correct running deviation of the current test and checks it against itself, so every later change to it shows as differing units, from the first one on.
+**Spreadsheet example** fills in the formula of the spreadsheet once used for this check, column by column, against the correct running deviation.
+Checked against a recorded relative test, a formula with steps follows the units that the program counted, when that agrees better; a note gives their number.
 
-* `keep` names the values that carry over; they start at 0, for each site or, with **By** set to File, for each file. `keep n = 1` starts at 1.
+* `keep` names the values that carry over; they start at 0 for each site of each file. `keep n = 1` starts at 1.
 * `if`, `else if`, `else` and `end` choose between steps; `and`, `or`, `not`, `==`, `!=`, `<`, `<=`, `>` and `>=` compare.
+* A unit that fails the program gets its result but changes no kept value.
 * `^` is a power, and `abs`, `sqrt`, `log10`, `log` (natural), `exp`, `min` and `max` are available; loops are not.
 * `#` starts a comment.
 * The steps end with `return` and the result.
 
 Lines of a C++ test program can be pasted as well, with their types, `;`, `{ }`, `&&`, `||`, `? :`, `+=` and comments.
 An index such as `mean[site][i]` is ignored, because each site has values of its own, and all numbers are decimals, so `1 / 2` is 0.5.
+Two numbered places of one name, such as `a[0]` and `a[1]`, are refused, as are casts that drop decimals, such as `(int)`.
 
 **Run** or Ctrl+Enter applies a change; a mistake is named with its line.
 A unit without a reading of one of the tests is skipped and changes nothing.
@@ -1483,13 +1513,15 @@ A unit without a reading of one of the tests is skipped and changes nothing.
 
 **Running deviation (σ)** makes a new test from a reference test, as a test program does with a relative test (pseudo ESD).
 Its value is (reading − running mean) / running sigma, with the unit itself in the mean and sigma; it is 0 for the first unit and while all readings are equal.
-A unit whose value reaches **K** stays out of the running set, and so does a unit outside the limits of the reference test.
-Leave **K** blank to use the limit of the check test, or 6 without one.
-**By** starts a new set at each site or only at each file.
-**Units** says which units enter the set: **As tested**, also those that fail a later test, because a running program cannot know that yet, or only **Passing parts**.
-The trend draws the reference test above, with its running mean and the range in which a unit is accepted, and the relative test below, with ± K.
+**K** stands under **Limits**: a unit whose value reaches it is rejected and stays out of the running set, and so does a unit outside the limits of the reference test.
+Leave **K** blank to use the limit of the test in **Check against**, or 6 without one.
+Each site of a file has a set of its own, because sites vary in their own way.
+Only units that pass the program enter the set; the others still get a value.
+The reference test has a chart of its own above, whose trend shows the running mean and the range in which a unit is accepted; the relative test stands below, with ± K.
 To validate a relative test that the program records, choose it under **Check against**.
-A blank tolerance is 0.002, or more for a unit whose reading is too coarse for that.
+A running program cannot know yet which units fail a later test, so some of them can be in its set.
+When the recorded values show that, the result counts the units that the program counted, and a note gives their number.
+Values count as equal within 0.002, or more for a unit whose reading is too coarse for that.
 **First at** names the first unit that differs, because a wrong mean or sigma carries on to the units after it.
 The **Units** tab lists the reading, running mean, running sigma, relative and recorded value of each unit, and marks it **Correct** or **Incorrect**; it can be saved as CSV.
 The **Formula** tab works the formula through with the numbers of one part, and **Copy code** copies the steps.
@@ -1506,14 +1538,24 @@ Parts left out by a filter are left out of the running set too, so compare witho
 A prediction is fitted on every second complete part and scored on the others, so **R²** and **RMS error** come from parts the fit has not seen.
 It needs at least 30 complete parts.
 
+The tests a result is made from stand above it, each in a small chart of its own: A and B of a delta, every test of a matching or a formula, and the tests of a prediction.
+They follow the chart type and the split.
+Drag a chart by the handle before its name to the left, right, top or bottom of another, or focus the handle and use the arrow keys; a row holds up to four.
+The arrangement is kept, and a double-click on a handle puts all charts back.
+**Add to dashboard** keeps the charts in the same arrangement.
+**Update card** changes the cards added together, or just the one card for older dashboards.
+Both buttons wait for a result from the current scenario.
+In the trend of a running deviation, its test shows the running mean and the range in which a unit is accepted.
+
 **Check against** compares the result with a recorded test, for example the delta that the program already measures.
-Set to **Running deviation (σ)**, it compares with the correct running deviation of the test you choose, worked out here with your **K**, so nothing needs to be recorded.
-Set to **Saved formula**, it compares formula with formula on the same readings; they count as equal when only the last digits of the arithmetic differ.
-The line above the chart then says **Matches** or how many parts differ, the largest difference with its part, and how many verdicts change.
-Leave **Tolerance** blank to allow only what rounding can explain, because STDF stores readings in single precision.
-Each part is then compared within its own rounding, carried through the formula; the field shows that of the median part.
+Choose the test; the two then have a chart each, **Simulated result** and **Against**.
+They sit beside each other when there is room, otherwise one below the other.
+When the units differ, the line above the chart says **Units differ**, because such values cannot be equal; units are not converted.
+Otherwise the line above the chart then says **Matches** or how many parts differ, the largest difference with its part, and how many verdicts change.
+Two values count as equal when rounding alone can explain their difference, because STDF stores readings in single precision.
+Each part is compared within its own rounding, carried through the formula; point at **Equal** to see the usual size.
 Where rounding can bring a divisor or a logarithm to 0, a part counts as equal only without any difference, and a note gives the number of such parts.
-For a prediction a blank tolerance is 3 times its RMS error.
+A prediction counts as equal within 3 times its RMS error.
 The recorded limits of the check test apply, and the simulated verdict takes the place of that test's own.
 
 **Limits** has eleven methods: as set, static (limits that stay fixed) and dynamic (limits that follow the lot).
@@ -1535,18 +1577,22 @@ Static limits are meant for past lots; fitted on the lot they judge, they learn 
 | Moving mean, % of limits | The mean of the last 10 good units ± a percentage of UL − LL. |
 
 Limits are fitted on the passing parts in view, and every part in view is judged by them.
+For Static and Dynamic PAT, choose **MAD** (default) or **IQR** under **Robust sigma**, with the same formulas as Yield loss.
 K goes up to 1000.
 A computed side that would be looser than the recorded side keeps the recorded value, and a note says so, with the lots, wafers or sites it holds for when not all.
 Typed limits are used as they are.
+For a recorded test, **Load limits** sets that test’s limits to **Typed** in one undo step.
+**Save limits** writes that test alone.
+A moving or grouped fit needs a single pair of limits to save.
 In a histogram, drag **LL** or **UL**, move the focused handle with the left and right arrow keys, or right-click to set a limit; the method becomes **Typed**.
 
-**Moving mean, % of limits** and **Dynamic PAT, last 30 units** go through the parts in test order, for each site or, with **By** set to File, for each file.
+**Moving mean, % of limits** and **Dynamic PAT, last 30 units** go through the parts in test order, for each site of each file.
 They compare a unit with the **Last** good units before it, 10 or 30 unless you change it (2 to 200), and start once there are that many.
 The unit itself is not in the mean, a rejected unit does not enter it, and neither does a unit outside the recorded limits.
 **Moving mean, % of limits** needs both recorded limits, because its limit is a percentage of the range between them.
 After a lasting shift, both can go on rejecting, because no rejected unit moves the mean.
 
-**Dynamic PAT, all units so far** goes through the parts in test order and starts again at each source file, or at each site of a file with **By** set to Site.
+**Dynamic PAT, all units so far** goes through the parts in test order and starts again at each site of each source file.
 It keeps the mean and sigma of the units that passed and rejects a unit whose distance from the mean is K sigma or more.
 A rejected unit leaves the running set, and so does a unit outside the recorded limits.
 By default the unit being judged counts in its own mean and sigma.
@@ -1577,7 +1623,7 @@ The tabs below the chart hold the rest.
 Saved scenarios are kept in Settings under the program name, and a saved session holds those of every open file's program.
 Ctrl+Z and Ctrl+Y undo and redo each change.
 
-**Add to dashboard** puts the scenario on the active dashboard as a **Simulated test** card with its own copy.
+**Add to dashboard** puts the scenario on the active dashboard as **Simulated test** cards, one for each chart, with their own copy.
 Select a word in the card's heading to change the result, the tests, the check, the limits, the chart or the split.
 The card follows the dashboard's slicers and covers all open files.
 **Open in Simulate** in its More menu loads the card's scenario, and **Update card** then writes your changes back.
@@ -1609,12 +1655,60 @@ The Dynamic PAT, all units so far example is checked against the correct result,
 It can be edited there too: a change reaches the blocks and the chart shortly after you stop typing, or at once with Ctrl+Enter.
 A mistake is named with its line, and the last good formula stays in use.
 A unit whose arithmetic has no answer, such as the root of a negative number, gets no result.
-To bring in code from a test program, paste its lines without the function around them and without loops, then choose its style.
+To bring in code from a test program, paste its lines without the function around them and without loops, then choose its style: it is read in the style you choose.
 Every style gives the same result, because the formula always runs as the same plain steps.
 
-**By site** starts the kept values again at each site, **By file** only at each file.
+Kept values start again at each site of each file, and a unit that fails the program does not change them.
 **Save…** keeps the formula by name for this test program, under **Saved**.
-A saved formula can be the result of a scenario, or its check: open one formula, turn on **Check against** and choose another under **Saved formula** to see which units differ.
+A saved formula can be the result of a scenario, and **Check against** holds it against a recorded test.
+
+### Simulate, validate
+
+Checks that a program follows the formula: all relative tests of a file are checked at once, in place of a spreadsheet for each.
+Every unit of every test is compared with the correct result, worked out here from the readings of its reference test.
+
+The list fills itself.
+A test is taken as a relative test when its name holds the word *relative*, when *REL* stands beside the name of another test, or when its readings are the correct result of another test.
+Its reference is found the same way, by name and by readings.
+
+| Column | What it shows |
+|---|---|
+| Result | **Matches** when every unit agrees, **Differs** when one or more do not, **No reference** when none was found, **No readings** when no unit has both. |
+| Reference | The test it was checked against. Click it to choose another; the arrow button beside a chosen one pairs automatically again. |
+| K | The K of the running set, from the test's own limits, or 6 when it has none. Type another to replace it. |
+| Units, Differ | How many units were compared, and how many of them do not agree. |
+| First wrong part | The first unit that differs, with its recorded and its correct value. A running value goes wrong from one unit on, so look here first. |
+| Largest Δ | The largest difference of any unit. |
+| Spreadsheet | What the spreadsheet formula says of the same units: **Matches**, **Differs** with the number of units, or **#DIV/0!** with the number of rows that have no value. Click it to open that formula against the recorded test on the Scenario tab. |
+| Note | **Follows** names the test the readings really come from, when the program computed a relative test from another reference than its name says. **Failed left out** counts the units that the program had already failed, so they are not in the running mean. |
+
+**Tolerance** is the largest difference that still matches.
+Leave it empty for the usual one: 0.002, or what the rounding of the reading can do where that is more.
+A file keeps each reading and each result rounded to about 7 digits, while the program works out its result before that, so a correct test can still be a very small amount off.
+With the usual tolerance, a reading at least one rounding step from the earlier mean cannot give a result more than 0.002 on the other side of zero.
+Type a larger one when the program rounds its results further, or 0 to see every difference; **Largest Δ** shows how much a test needs.
+It is kept for the test program, and a test opened from the list is checked with it too.
+
+Some programs keep one count for all their relative tests: a unit that fails one of them, or fails before them, is in the running mean of none.
+Others count for each test alone.
+Each test is checked both ways when it has such units, and the way that agrees with more of the recorded values is shown.
+
+A difference in the spreadsheet alone need not mean the program is wrong.
+The sheet decides which readings to keep using every reading so far, including those it rejected.
+It leaves a rejected unit out of its own average.
+After a rejection it can keep a unit that the correct calculation rejects, so later units can differ too.
+Two equal readings in a row at a site give #DIV/0! on that row and every row after it.
+It uses the tolerance you type, otherwise 0.002, and the K of the row.
+On the Scenario tab, **no result** counts units with a recorded value and all inputs present where the formula gave no number.
+
+**All**, **Differ**, **Match** and **Not checked** choose the rows shown.
+**Relative tests** adds tests the list did not find: type a number or part of a name, tick the tests, or choose **Add all** to take every match.
+The cross at the end of a row takes a test out.
+Click a test's name to open it on the Scenario tab, with its chart, its running mean and every unit.
+
+Each site has a running mean of its own, which starts again at each file.
+The list, the references and the K values are kept for this test program, so the next STDF of the same program is checked as it opens.
+A filter that leaves out units also leaves them out of the running mean; a note says so.
 
 ### Simulate, all tests
 
@@ -1709,12 +1803,38 @@ Except for PAT, only logged sides are filled unless you choose a single unlimite
 Skipped counts explain missing limits, functional tests, fewer than 20 readings or zero sigma.
 Moving both sides by a percentage needs both limits but no readings.
 
+#### Target Cpk in All tests
+
+With all three options off, Target Cpk keeps the original calculation, including suggestions wider than the recorded limits.
+With any option on, it only tightens recorded sides.
+**Only above Cpk** compares each side separately, using Cpl = (mean − low) / (3 × sample sigma) and Cpu = (high − mean) / (3 × sample sigma).
+A side at or below the threshold stays recorded.
+Leave it blank to consider every side.
+Under **Smallest half width**, add a unit and a positive value for each minimum to keep in settings.
+The half width is the larger of 3 × target × sample sigma and the largest matching minimum after SI conversion.
+Under **Same limits for**, choose **Tests of a family** to use the pattern from Test > Compare, or **Every file** to fit matching test keys separately across open files with the same filter.
+Sharing takes the lowest proposed low and highest proposed high, converting compatible units first.
+The common pair rounds outward in the first member's units, using the smallest converted sigma for automatic rounding.
+Members keep their own suggestions if units or sides differ, a protected or recorded side would be violated, or a shared side would finish above **Only above Cpk**.
+The table shows why, with the deciding rule in low / high order and each side's old and new capability.
+Recorded limits take precedence over width and outward rounding.
+**Undo** restores all proposals together.
+Ask Chipper “Which sides would change at a target Cpk of 1.33 with Only above Cpk set to 2 and a minimum half width of 50 mV?”
+
 **Undo** keeps 20 steps, including resets and a whole import.
 Edits follow matching test keys and units in this window until it closes.
 **Save limits** writes a CSV of changes with columns `test,name,units,low,high,new low,new high,use`.
 The last column is `yes` or `no`, with older seven-column files treated as all `yes`.
-**Load limits** matches by key, then number and name, and lists unused rows including units mismatches.
-The same blank and `none` rules apply to the new columns.
+All tests, Scenario and Yield loss read the same CSV, including quoted cells and files separated by semicolons or tabs.
+Column order and capitalization do not matter.
+The new sides can also be called `New LL` and `New UL`, `NewLSL` and `NewUSL`, or `new_lsl` and `new_usl`.
+**Load limits** matches by test key, then number and name, then number alone if unique in both lists.
+An omitted unit uses the recorded unit, and compatible SI prefixes convert automatically.
+A blank keeps the recorded side and `none` removes it, subject to the recorded bounds in Yield loss.
+The count shows enabled rows used.
+Open **Unused rows** for reasons, including ambiguous tests, duplicates, incompatible units, invalid numbers, reversed bounds and switched-off rows.
+All tests keeps switched-off proposals for later use.
+Undo restores the previous limits in one step.
 
 ### Statistical Bin Limits
 

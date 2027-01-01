@@ -6,7 +6,8 @@ The active dataset and filters stay at the top of the side panel.
 
 ## Workspace and Classic
 
-The app has two layouts, switched at the bottom of the side bar (or with Ctrl+K, *Switch to the Classic layout*).
+Choose **Classic View** in **Appearance** at the bottom of the left bar, or press Ctrl+K and choose *Switch to the Classic layout*.
+In Classic, choose **Workspace** to switch back.
 Your choice is kept, and your dashboard, filters and files stay as they are.
 
 **Workspace** is the default layout.
@@ -178,7 +179,9 @@ The status bar lists what is open: STDF files, parts, tests, size on disk, lots 
 When part IDs repeat within a run, it starts with their number; click it to open [ID Check](04-pages.md#id-check).
 
 At the right, the resource monitor shows the CPU, memory and GPU the app uses, and the free share of the disk.
-Hover a chip for a short pause, or focus or click it, for system figures and app storage.
+Click the monitor or press Enter or Space to pin the details open.
+Do the same again to close them.
+Hovering for half a second or tabbing to the monitor opens the details only when a chip is amber.
 A chip turns amber when the PC's free share of that resource falls under its limit (5% by default, set in Settings, Resource monitor).
 Resource counters work on Windows; other systems show `n/a`.
 
@@ -329,7 +332,10 @@ Clicking a point or bar on a chart filters the first matching table right under 
 Charts with no matching table under them in their section (such as Test in its docked workbench) keep their own click behaviour.
 Non-bar charts (scatter, trend, box, probability, wafer and site maps, Sankey) stay 2D.
 
-The resource monitor at the right of the status bar opens a small window with a card per resource: a bar of this app's share and the whole PC's, a mark at the low limit, and a sparkline of the last two minutes.
+Click the resource monitor at the right of the status bar to see a card for each resource.
+Each card shows the app's share, the whole PC's share, the low limit and a graph of the last two minutes.
+When the app warns about other copies, their count appears in amber before CPU.
+As with a low resource, you can then hover over the monitor or tab to it for details.
 Under the cards, **Housekeeping** lists what the app keeps on this PC, its settings and its cache, each with its size and **Open folder**.
 It also lists other copies of the app on the PC's fixed drives: each one's version (older, same, newer or a preview build), its drive and folder, its size and date, **Open folder** and **Delete**.
 Release zips (`stdf-cypher-0.4.15-windows-x64.zip`) older than this version, or of a preview build, are listed too, marked **zip**, when they hold the app's exe; the zip of this version or a newer one is never listed.
@@ -430,6 +436,14 @@ Each step belongs to its file and page.
 Undoing a step made on another page or file shows a short toast and stays on the current page.
 Closing a file drops its steps, and a step that no longer applies is skipped with a plain message.
 
+## Small screens
+
+On a page up to 1,600 px wide, such as a full HD laptop at 125% or 150%, the side bar and the side panel start as icons.
+The panels beside the charts fold to a strip when the charts would have less than about 1,000 px; click a strip to open it.
+What you open or fold there is kept apart from a larger screen, so a laptop on a dock keeps both arrangements.
+**Charts**, at the right of the page title, or Ctrl+\, folds both bars and the page's panels; the same button, Ctrl+\ or Escape brings them back.
+`[` and `]` still step through the tests while their list is folded.
+
 ## Keyboard
 
 | Key | Does |
@@ -447,7 +461,8 @@ Closing a file drops its steps, and a step that no longer applies is skipped wit
 | Ctrl+O | Open files |
 | Ctrl+Shift+N | New window (desktop app) |
 | Ctrl+K | Search |
+| Ctrl+\ | Charts: fold both bars and the page's panels, or bring them back |
 | F1 | Help for this page |
 | F2 | Rename the file or group in Files, or the active dataset |
-| Escape | Close a menu, the search, a flyout or the floating side panel |
+| Escape | Close a menu, the search, a flyout or the floating side panel, or leave Charts |
 | Arrow keys | Move in menus, flyouts and the search; resize a focused pane edge |

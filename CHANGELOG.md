@@ -2,6 +2,34 @@
 
 Each release, newest first. Downloads are on the [releases page](https://github.com/izanorshahril/stdf-cypher-releases/releases).
 
+## v0.4.34: The real New Year edition (2027-01-01)
+
+### Added
+- **Small screens:** on a laptop the side bars and the panels beside the charts fold by themselves, so the charts get most of the window. What you open or fold there is kept apart from a large screen.
+- **Charts** at the top right (Ctrl+\) folds everything around the charts, and brings it back.
+- **Release check** in Revision Comparison judges a new test program against your reference lots. It flags each test whose fail rate grew, or whose mean or sigma moved too far, and you can change all four limits.
+- **K from data** in Limit Screening, Yield loss suggests K for each test, apart for the low and the high side, and shows the K at which no good reading is lost.
+- **One limits file** works on every limits page. Save it on one page and load it on another: columns are found by name, units are converted, and rows that cannot be used are listed with the reason.
+  Yield loss can also show what the limits in a file would cost.
+- **Target Cpk** in Simulate, All tests can leave tests alone that are not above a Cpk, keep a smallest limit width, and give a family of tests, or every open file, the same limits.
+- **A chart for each test:** Simulate shows the simulated result, the test you check against and every test it is made from in charts of their own. Drag them where you like; Add to dashboard keeps the arrangement.
+- **IQR** can be used instead of MAD for static and dynamic PAT.
+- **Windows scale:** the desktop window keeps its full room when Windows is set to 150 or 200 %. Settings, Appearance can follow the Windows scale instead.
+
+### Changed
+- **Validate** moved from Limit Screening to Simulate, with one tolerance that is kept for each test program. It now follows how the program counts units, and shows the older spreadsheet formula beside it.
+- **Check against** in Simulate is one test picker, with no other choices to make. Running formulas always go by site and keep passing parts only.
+- **Classic View** is the new name of the button that changes the layout, and it is easier to spot.
+- **Resource details** at the bottom open on hover only when memory, disk or another copy of the app needs attention. A click always opens them.
+
+### Fixed
+- **Empty charts** after opening another product: a test or filter that the new files do not have is dropped, also after a restart.
+- **Validate** no longer calls a correct program wrong when its relative tests share one count.
+- **Formula** refuses pasted code it cannot follow exactly, such as `a[0]` beside `a[1]`, or a cast to `int`, and names the line.
+- **Formula** keeps your last edit when you click a block button right after typing, reads pasted code in the style you choose, and no longer suggests an earlier formula's name after you pick an example.
+- **Filter by** on the Test page is no longer cut off on a small window, and `[` and `]` step through tests while their list is folded.
+- **Escape** closes one thing at a time.
+
 ## v0.4.33: Simulate limits, edit files, relative tests (2027-01-01)
 
 ### Added
